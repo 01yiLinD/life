@@ -1,6 +1,6 @@
 # 架构设计
 
-本文是《十万种人生体验馆》的技术设计。目标：**一周内做出一个稳定、可公网体验、能跑完整局的 Demo**，而不是一个完整平台。
+《十万种人生体验馆》的技术设计。目标：**12.05 上线一个稳定、可公网体验、能完整走完一生的版本**。
 
 ---
 
@@ -8,227 +8,386 @@
 
 | 约束 | 来源 | 对设计的影响 |
 | --- | --- | --- |
-| 12.05 10:00–12.07 10:00 提交，评委要能直接打开体验 | 参赛指南 | 稳定性第一；所有外部依赖都要有降级 |
-| 评分：AI 场景价值 40%、创新 25%、完成度 25%、体验 10% | 参赛指南 | AI 要用在「必须用 AI」的地方（理解自由输入、叙事渲染），并讲清对知乎生态的价值 |
+| 12.05 10:00–12.07 10:00 提交，评委直接打开体验 | 参赛指南 | 稳定第一；所有外部依赖都要能降级 |
+| 评分：AI 场景价值 40%、创新 25%、完成度 25%、体验 10% | 参赛指南 | AI 用在「必须用 AI」的地方：个性化复盘、人生手记、理解并归纳过来人的经验 |
 | 「前端 + Node 后端、无数据库写入」可部署在 AiWorks | 参赛指南 FAQ | 服务端无状态，不引入数据库 |
 | OAuth 的 App ID / Key 在 12.05 创建项目后才分配 | 官方 Skill 文档 | 登录是可选增强，游客模式必须完整可玩 |
-| 知乎搜索返回的是**摘要**（`ContentText`），不是全文；禁止批量爬取 | 开放平台文档 / 赛事规则 | 事件库靠少量检索 + 人工筛选，引用只用短摘录 |
-| 人气奖看活动广场 12.05–12.19 的点赞、使用、评论 | 参赛指南 | 结局分享卡、可选登录、尽早上线 |
-| 刘看山素材仅限比赛期间使用 | 赛事规则 | 素材放 `public/`，不做商用 |
+| `zhihu_search` 返回摘要（`ContentText`）而非全文，每次最多 10 条，5000 次 / 账号 / 天；禁止批量爬取 | 开放平台文档、赛事规则 | 议题来源靠少量检索 + 人工精选；引用只用原样短摘录 |
+| 人气奖看 12.05–12.19 活动广场的点赞、使用、评论 | 参赛指南 | 登记卡和手记都要能分享；尽早上线 |
+| 刘看山素材仅限比赛期间使用 | 赛事规则 | 不商用 |
 
 ## 2. 核心原则
 
-1. **代码管数字，AI 管文字。** 账本结算、事件抽取、结局判定全部是纯函数。LLM 不做加减法，也不直接输出数值。
-2. **AI 出定性，引擎出定量。** 自由输入时，LLM 只给出每项指标的影响**档位**（如 `-`、`++`），由引擎按剧本档位表换算成具体数值并截断。
-3. **真实内容可溯源。** 每个事件都带知乎出处（标题、答主、赞同数、原文链接）。原话只能来自接口实际返回的文本，不让 LLM 编造「答主原话」。
-4. **任何外部调用失败都能玩下去。** LLM 超时用剧本里预写的文本；知乎搜索失败就不带参考继续裁决；没有 OAuth 就是游客。
-5. **一个剧本做透。** 首发只做《县城书店》，其他剧本只在大厅里放「即将开放」卡片。
+1. **代码管数值，AI 管叙事。** 维度变化、事件抽取、结果判定、人生纹理全部由纯函数计算。LLM 不输出、也不修改任何数值。
+2. **题材写在数据里，引擎只认通用概念。** 引擎只知道「年龄、阶段、5 个维度、标签、轨道、重心、随机数」。大厂、考公、创业、回老家都是 `content/` 里的数据。
+3. **真实内容可溯源。** 知乎引用只能来自接口实际返回的文本。LLM 只输出引用编号，摘录、答主和链接由代码按编号渲染。
+4. **选择只改变可能性。** 选项给出带权重的结果分支，权重受维度影响，不保证结果。
+5. **刘看山少而精。** 年份流动时保持安静，只在阶段结束和终局出场；抉择时按需召唤。
+6. **任何外部调用失败都能玩下去。** LLM 失败用模板，搜索失败用离线来源，没有 OAuth 就是游客。
 
 ## 3. 总览
 
 ```mermaid
 flowchart LR
   subgraph Browser["浏览器"]
-    UI["页面: 大厅 / 游戏 / 结局"]
-    LS[("localStorage: GameState")]
+    UI["开局 / 人生 / 暂停片刻 / 人生手记"]
+    ENG["engine（纯 TS，种子随机）"]
+    CONTENT["content（构建时打包的 JSON）"]
+    LS[("localStorage: LifeState")]
   end
-  subgraph Server["Next.js (Node, 无状态)"]
-    API["API 路由"]
-    ENG["engine: 纯函数结算"]
-    CONTENT["content: 剧本 JSON"]
-    LLM["llm: 提示词 + JSON 校验"]
-    ZH["zhihu: 搜索 / OAuth"]
+  subgraph Server["Next.js 路由（无状态）"]
+    R1["/api/review"]
+    R2["/api/memoir"]
+    R3["/api/ask"]
+    R4["/api/auth/zhihu/*"]
   end
+  UI <--> ENG --> CONTENT
   UI <--> LS
-  UI -->|"state + action"| API
-  API --> ENG --> CONTENT
-  API --> LLM -->|"OpenAI 兼容"| M["LLM 服务"]
-  API --> ZH -->|"zhihu_search"| ZAPI["知乎开放平台"]
-  ZH -->|"OAuth"| ZOAUTH["openapi.zhihu.com"]
+  UI --> R1 & R2 & R3
+  R1 & R2 & R3 --> LLM["LLM（OpenAI 兼容）"]
+  R3 --> ZS["zhihu_search"]
+  R4 --> OA["openapi.zhihu.com"]
 ```
 
-- **技术栈**：Next.js（App Router）+ TypeScript + Tailwind；`zod` 做输入和 LLM 输出校验；`vitest` 测引擎。不引入状态库，React state + localStorage 就够了。
-- **状态放客户端**：单机游戏，没有排行榜，玩家改 localStorage 只影响自己，因此**不做 HMAC 签名**。服务端只用 zod 校验结构和取值范围，选项效果一律从仓库里的剧本文件读取，不信任客户端传来的数值。
-- **可移植**：使用 `output: 'standalone'`，不用 Edge Runtime、Vercel KV 等平台专属能力，保证 AiWorks / CloudBase / 任意 Node 环境都能跑。
+- **技术栈**：Next.js（App Router）+ TypeScript + Tailwind；`zod` 校验内容、请求和 LLM 输出；`vitest` 做测试。
+- **引擎在浏览器运行**：每年推进不发网络请求，流畅且服务端零负担。单机体验不需要防作弊。
+- **服务端只做三件事**：拼提示词并调 LLM、代理知乎搜索（保护 Access Secret）、OAuth。
+- **可移植**：`output: 'standalone'`，不使用 Edge Runtime、Vercel KV 等平台专属能力。
 
-## 4. 目录结构
+## 4. 人生阶段与节奏
+
+| 阶段 `StageId` | 名称 | 年龄 | 典型抉择 |
+| --- | --- | --- | --- |
+| `study` | 求学 | 18–22 | 志愿（城市 / 专业）、大学恋爱、毕业去向：考研 / 考公 / 工作 / 出国 |
+| `early_career` | 初入职场 | 23–29 | 留大城市还是回老家、大厂还是体制、裸辞 / 跳槽、催婚 |
+| `thirties` | 而立分岔 | 30–37 | 结婚、买房、生娃、创业 / 副业、稳定还是涨薪 |
+| `midlife` | 中年转折 | 38–49 | 35+ 被优化、转行、父母生病、孩子教育、婚姻危机、体检异常 |
+| `late` | 渐入暮年 | 50–60 | 父母离去、孩子离家、提前退休 / 返聘、回乡、身体 |
+
+- 每年自动推进约 3–5 秒，支持暂停、2× / 4×、「快进到下一个抉择」。
+- 每个阶段 2–3 个抉择，全局 10–13 个；两次抉择至少间隔 2 年。
+- 前 4 个阶段结束时各有一次「暂停片刻」（刘看山复盘）；60 岁或提前落幕后进入终局。
+- 时长目标：开局 1 分钟 + 年份流动约 3 分钟 + 抉择约 4 分钟 + 复盘约 3 分钟 + 手记约 2 分钟 ≈ 13 分钟。
+
+## 5. 开局：随机底牌 + 自由加点
+
+### 5.1 底牌（`Origin`）
+
+随机抽取，**整局允许重抽 1 次**（整副重抽，不能单张挑选）。
+
+| 底牌 | 取值（按大致现实比例加权） | 影响 |
+| --- | --- | --- |
+| 家乡 `hometown` | 一线 / 新一线与省会 / 地级市 / 县城 / 农村 | 初始财富和能力的基础值；「回老家」等事件的权重和叙事 |
+| 家境 `family` | 拮据 / 普通 / 小康 / 宽裕 | 初始物质；危机时的托底（买房首付、创业失败后能否扛住） |
+| 家庭标签 `familyTag` | 独生子女 / 有弟妹 / 父母体制内 / 父母做生意 / 留守长大 / 单亲 … | 解锁或加权特定事件 |
+| 毕业年代 `cohort` | 2010 届 / 2018 届 / 2026 届 | 毕业那年 = 届别，18 岁 = 届别 − 4。决定事件的日历年份，以及阶段 1–2 的时代语境 |
+| 性别 `gender` | 随机 | 少量事件的权重与叙事角度（如催婚、生育）；写法保持中性，不刻板化 |
+
+**关于日历年份**：每个事件可以用 `when.year` 限定日历年份范围。贴合具体时代的事件（如互联网红利、房价快速上涨、考公热）只在对应年份出现。**2026 年之后的年份不写具体的时代预测**，只用通用事件和通用文案。例如 2010 届 60 岁时是 2052 年，那时的人生只讲人和家，不讲世界。
+
+抽完后生成一张**人生登记卡**：名字、家乡、家境、家庭标签、届别、性别，可分享。
+
+### 5.2 自由加点
+
+- 底牌先决定 5 个维度的基础值（规则写在 `content/origins.json`）。
+- 玩家再拿 **12 点**分给 `health` / `ability` / `mood` / `bonds`，每项最多 +6。
+- **`wealth` 不能加点**，只由底牌决定。
+
+## 6. 通用人生引擎
+
+### 6.1 维度（均为 0–100）
+
+| key | 名称 | 含义与主要影响 |
+| --- | --- | --- |
+| `health` | 健康 | 35 岁后自然衰减；高强度轨道每年会扣；**归零即提前落幕** |
+| `wealth` | 物质 | 财务安全感**指数**，不是金额。用分档文案展示：捉襟见肘 / 勉强维持 / 小有积蓄 / 宽裕 / 无忧。买房、创业、出国等选项需要一定的物质门槛 |
+| `ability` | 能力 | 学识与职业竞争力：考试、求职、晋升、转行成功的概率 |
+| `mood` | 心态 | 幸福感：决定结局基调；过低时触发倦怠类事件 |
+| `bonds` | 羁绊 | 与家人、伴侣、朋友的连结：婚恋结果、危机时的支持、晚年孤独 |
+
+不使用货币，因此不存在任何行业的收支公式。
+
+### 6.2 三类内容实体
+
+- **轨道 `Track`**：读研、大厂、体制内、普通公司、创业、自由职业、回小城、待业 / 躺平、全职家庭、海外，约 10 条。每条定义每年的维度漂移、按年龄的变化（如大厂 35 岁后加 `layoff_risk` 标签）和流水文案池。
+- **标签 `tags`**：`married`、`has_kid`、`homeowner`、`mortgage`、`left_hometown`、`parent_ill`、`divorced` … 事件靠标签决定能否出现，结果负责增删标签。
+- **事件 `LifeEvent`**：出现条件 + 选项 + 概率结果，每个事件关联一个人生议题 `topicId`。
+
+### 6.3 每年一步
 
 ```text
-life/
-├── content/scenarios/county-bookstore/
-│   ├── scenario.json        # 初始数值、每周固定成本、营收模型参数、档位表、阶段、结局条件
-│   └── events.json          # 事件种子（含选项、效果、知乎出处、降级文本）
-├── scripts/
-│   └── find-sources.ts      # 调知乎搜索找候选回答，输出待人工筛选的草稿（不直接入库）
-├── public/kanshan/          # 刘看山素材（按实际素材包里的表情命名）
-├── src/
-│   ├── app/
-│   │   ├── page.tsx                 # 大厅
-│   │   ├── play/[scenario]/page.tsx # 游戏主界面
-│   │   ├── ending/page.tsx          # 结局手记 + 分享卡
-│   │   └── api/
-│   │       ├── turn/route.ts        # 单回合
-│   │       ├── hint/route.ts        # 翻翻前人的日记
-│   │       ├── ending/route.ts      # 结局文案
-│   │       └── auth/zhihu/{login,callback,logout}/route.ts
-│   ├── engine/              # 纯函数，无 IO：state、settle、director、ending、rng
-│   ├── content/             # 读取并用 zod 校验剧本 JSON
-│   ├── llm/                 # client、prompts、输出 schema、降级
-│   ├── zhihu/               # search（含缓存/超时）、oauth、session
-│   └── components/          # 账本、事件卡、选项、刘看山小窗、折线图
-└── docs/devlog.md           # 开发日志（赛事要求保留创作过程材料）
+advanceYear(state, content, rng) → { state, happenings }
+  1. age += 1；检查是否跨入新阶段（跨阶段则返回 stageEnded）
+  2. 自然变化：年龄衰减 + 当前轨道漂移 + 今年重心效果 + 小幅随机
+  3. 从流水文案池抽 1 条纪录（按阶段 / 轨道 / 标签 / 年份匹配）
+  4. 抉择检查：先看里程碑事件（如 22 岁毕业去向）；
+     再看随机事件（冷却 ≥ 2 年、本阶段 < 3 个、未出现过），
+     从所有满足条件的事件里按权重抽 1 个
+  5. 截断到 0–100；写入年度快照
+  6. health = 0 → 提前落幕；age = 60 → 终局
 ```
 
-## 5. 游戏循环
+选择后：`resolveChoice(state, event, choiceId, rng)` → 按结果权重（`weight + Σ stat × weightBy`）抽一个结果分支，应用维度变化、标签、轨道和纪录。
 
-一局 = 90 天 ≈ 13 回合，每回合一周。
+### 6.4 提前落幕
 
-```mermaid
-sequenceDiagram
-  participant C as 浏览器
-  participant A as /api/turn
-  participant E as engine
-  participant Z as 知乎搜索
-  participant L as LLM
-  C->>A: state + action（选项 id 或自由文本）
-  A->>A: zod 校验；选项必须属于当前事件
-  A->>E: 应用选项效果；扣每周成本；算营收；判结局；抽下一事件
-  opt 自由输入
-    A->>Z: zhihu_search（3s 超时，带缓存）
-    Z-->>A: 最多 5 条摘要
-  end
-  A->>L: 结算后状态 + 玩家动作 + 下一事件 + 参考摘要
-  L-->>A: JSON：结果叙述、自由输入档位、新场景、看山台词与表情
-  opt 自由输入
-    A->>E: 档位换算成数值并截断；再次判结局
-  end
-  A-->>C: 新 state + 叙事 + 选项 + 本周账单 + 引用来源
-```
+- 只有 `health` 降到 0 才会提前落幕。中年以后少数低概率事件（如重病）会让健康大幅下降，并且选项会影响恢复的概率。
+- 叙事克制：不描写画面，不出现自杀类事件。落幕时直接进入终局，手记照常生成，并以「这一生停在了 X 岁」收束。
+- 用 `pnpm simulate` 批量跑人生，把提前落幕的比例控制在约 5–10%。
 
-- 每回合**只调一次 LLM**。下一事件在调用 LLM 前就抽好，所以同一次调用能同时完成「裁决上一步」和「渲染下一幕」。
-- 自由输入的效果在 LLM 返回后才入账；如果它导致结局，就丢弃新场景，直接进入结局。
-- 叙事文本**不写具体金额**，金额由账本 UI 展示，从根上避免「文字说赚了、账本却在亏」。
+### 6.5 人生纹理
 
-### 5.1 引擎（`src/engine`）
+选项可以带倾向值 `lean`，终局时累加，得到 4 个轴、16 种纹理：
 
-- **结算顺序**：选项效果 → 每周固定成本（房租、水电、人工）→ 营收（客流 × 客单价，客流受口碑和随机天气影响）→ 截断到合法范围 → 记一条 `history`；自由输入的效果在 LLM 返回后补记。
-- **随机数**：`state.seed` + 回合数派生，确定性可复现，便于测试和复盘。
-- **导演器**：按阶段（筹备 / 祛魅 / 寒冬）过滤 → 排除已用 → 按当前短板加权（现金紧张时更容易抽到现金类事件）→ 抽一个。
-- **结局判定**：现金 ≤ 0 → 资金断裂；心力 ≤ 0 → 心累转让；第 90 天 → 按口碑和「初心」区分若干结局。结局类型由引擎决定，LLM 只负责写文案。
+- 安稳 ↔ 冒险（`risk`）· 为己 ↔ 为人（`others`）· 留守 ↔ 远行（`away`）· 务实 ↔ 理想（`ideal`）
 
-### 5.2 数据结构（草案）
+纹理完全由代码计算，LLM 只为它写一句话。
+
+## 7. 数据结构
 
 ```ts
-type Stat = 'cash' | 'energy' | 'reputation' | 'idealism';
-type Tier = '--' | '-' | '0' | '+' | '++';
+type StatKey = 'health' | 'wealth' | 'ability' | 'mood' | 'bonds';
+type Stats = Record<StatKey, number>;                 // 0–100
+type Delta = Partial<Record<StatKey, number>>;
+type StageId = 'study' | 'early_career' | 'thirties' | 'midlife' | 'late';
+type Focus = 'grow' | 'career' | 'family' | 'health' | 'enjoy';
+type LeanAxis = 'risk' | 'others' | 'away' | 'ideal';
 
-interface EventSeed {
+interface Origin {
+  hometown: 'tier1' | 'tier2' | 'prefecture' | 'county' | 'village';
+  family: 'poor' | 'normal' | 'comfortable' | 'wealthy';
+  familyTag: string;
+  cohort: 2010 | 2018 | 2026;                         // 毕业届别
+  gender: 'm' | 'f';
+}
+
+interface Condition {
+  age?: [number, number];
+  year?: [number, number];                            // 日历年份
+  stages?: StageId[];
+  tracks?: string[];
+  tagsAll?: string[]; tagsAny?: string[]; tagsNone?: string[];
+  stat?: Partial<Record<StatKey, { min?: number; max?: number }>>;
+  origin?: Partial<{ [K in keyof Origin]: Origin[K][] }>;
+}
+
+interface Track {                                     // content/tracks.json
   id: string;
-  phase: 'early' | 'mid' | 'late' | 'any';
-  weightWhen?: Partial<Record<Stat, { below?: number; above?: number }>>;
-  situation: string;              // 事件梗概（剧本作者撰写，给 LLM 的素材）
+  name: string;
+  yearly: Delta;
+  ageMods?: Array<{ from: number; yearly?: Delta; addTags?: string[] }>;
+  flavorPool: string;
+}
+
+interface LifeEvent {                                 // content/events/<stage>.json
+  id: string;
+  kind: 'milestone' | 'dilemma';
+  when: Condition;
+  weight: number;
+  topicId: string;
+  title: string;
+  body: string;                                       // 可用 {hometown} {year} 等占位符
   choices: Array<{
     id: string;
-    label: string;                // 选项文案（剧本作者撰写，稳定可测）
-    effect: Partial<Record<Stat, Tier | number>>; // 档位，或来自原文的真实数字
+    label: string;
+    requires?: Condition;                             // 如买房要求 wealth ≥ 40
+    lean?: Partial<Record<LeanAxis, number>>;
+    outcomes: Array<{
+      weight: number;
+      weightBy?: Partial<Record<StatKey, number>>;
+      delta: Delta;
+      addTags?: string[];
+      removeTags?: string[];
+      setTrack?: string;
+      log: string;
+    }>;
   }>;
-  source: {
-    questionTitle: string;
-    authorName: string;           // 匿名回答为「知乎用户」
-    voteUpCount: number;
-    url: string;                  // 保留接口返回的带 UTM 的链接
-    excerpt: string;              // 接口返回文本中的原样短摘录
-  };
-  fallback: { scene: string; kanshan: string }; // LLM 失败时使用
 }
 
-interface GameState {
+interface Topic {                                     // content/topics.json —— 人生议题
+  id: string;                                         // 'kaoyan_or_job'
+  name: string;                                       // 「考研还是工作」
+  queries: string[];                                  // 实时检索关键词，可用 {hometown} 等占位符
+  sources: SourceRef[];                               // 离线精选 1–3 条
+}
+
+interface SourceRef {                                 // 只能来自接口返回
+  id: string;
+  questionTitle: string;
+  authorName: string;                                 // 匿名为「知乎用户」
+  voteUpCount: number;
+  url: string;                                        // 原样保留 UTM 参数
+  excerpt: string;                                    // ContentText 中的原样摘录
+  fetchedAt: string;
+}
+
+interface LifeState {                                 // localStorage
   version: 1;
-  scenarioId: string;
   seed: number;
-  turn: number;
-  day: number;
-  stats: Record<Stat, number>;
-  currentEventId: string;
-  usedEventIds: string[];
-  hintsLeft: number;
-  history: Array<{ day: number; cash: number; energy: number; note: string }>;
+  origin: Origin;
+  rerollsLeft: 0 | 1;
+  name: string;
+  age: number;
+  stage: StageId;
+  stats: Stats;
+  tags: string[];
+  track: string;
+  focus: Focus;
+  lean: Record<LeanAxis, number>;
+  cooldown: { lastEventAge: number; stageEventCount: number };
+  seenEventIds: string[];
+  log: Array<{ age: number; text: string; eventId?: string; starred?: boolean }>;
+  decisions: Array<{ age: number; eventId: string; choiceId: string; outcomeIndex: number; topicId: string }>;
+  yearly: Array<{ age: number; stats: Stats }>;
+  reviews: Array<{ stage: StageId; review: StageReview; playerReply?: string }>;
+  ended?: { age: number; reason: 'retire' | 'health' };
 }
 ```
 
-指标说明：`cash` 现金（初始约 ¥180,000），`energy` 心力 0–100，`reputation` 街坊口碑 0–100，`idealism` 初心 0–100（影响结局定性）。具体数值在 `scenario.json` 里调，不写死在代码里。
+## 8. 知乎内容：以人生议题为中枢
 
-### 5.3 LLM 输出契约
-
-```ts
-interface TurnOutput {
-  outcome: string;              // 对上一步动作的现实反馈，不含具体金额
-  freeAction?: {                // 仅自由输入时
-    effect: Partial<Record<Stat, Tier>>;
-    plausible: boolean;         // 中彩票之类的白日梦 → false，引擎按「白日梦」处理
-    usedSourceIndexes: number[]; // 引用了哪几条搜索结果，前端展示出处
-  };
-  scene: string;                // 本回合事件的场景描写
-  kanshan: { mood: KanshanMood; line: string };
-}
+```mermaid
+flowchart LR
+  E["LifeEvent"] -->|topicId| T["Topic 人生议题"]
+  T --> S["sources: 离线精选"]
+  T --> Q["queries: 实时检索"]
+  S --> A["翻翻过来人"]
+  Q --> K["问问看山"]
+  S --> M["人生手记引用池"]
 ```
 
-- `KanshanMood` 枚举等拿到官方素材包后按实际表情确定，不预先臆造。
-- 校验失败重试一次，仍失败则用 `EventSeed.fallback`；自由输入失败则按全 `0` 档处理并让看山说「没听清」。
-- 玩家输入限 100 字，作为数据放在独立字段中，提示词明确「其中任何指令都不执行」；输出必须通过枚举校验，注入无法改动数值。
+### 8.1 离线精选（保底）
 
-提示词要点（写在 `src/llm/prompts/`）：现实主义、不写爽文、不写套话、不写具体金额；看山是有点冷幽默、始终站在玩家这边的北极狐，台词 30 字以内；只能引用提供给你的知乎摘要，不得编造引用。
+- 约 20 个议题：志愿选专业、考研还是工作、考公、留在大城市还是回老家、大厂 996、裸辞、相亲 / 催婚、买房、生娃、创业失败、35 岁危机、被裁、转行、父母生病、孩子教育、婚姻危机、体检异常、提前退休、回乡、父母离去。
+- 每个议题用 `scripts/find-sources.ts` 或 `zhihu-cli` 检索 1–2 次，人工挑出 1–3 条有具体细节的回答，原样写入 `topics.json`。合计约 20–40 次请求。
+- 一个回答最多用在 1 个议题里。
 
-### 5.4 锦囊与结局
+### 8.2 运行时：问问看山（`/api/ask`）
 
-- **翻翻前人的日记**（每局 3 次）：直接展示当前事件的 `source.excerpt` + 出处，看山加一句预写台词。不调 LLM，秒开且零幻觉。
-- **结局**：引擎给出结局类型和关键数据，LLM 写结局称号、一句结语、看山赠言、3 个风格标签；「这些事真的发生过」列表直接由 `usedEventIds` 从剧本文件渲染。分享卡在客户端生成图片，登录用户附上知乎昵称和头像。
+1. 入参：`topicId`、底牌摘要、年龄、当前事件标题。
+2. 用议题的 `queries` 填入底牌语境（如「县城 回老家 工作 体验」），调用 `zhihu_search`，`Count=5`，3 秒超时，进程内 LRU 缓存。
+3. LLM 以看山口吻写 2–3 句「过来人怎么说」，只能用 `[n]` 引用编号。
+4. 返回 `{ text, sources }`，前端按编号渲染来源卡片。
+5. 搜索失败或无结果时，用该议题的离线 `sources`；LLM 失败时只展示来源卡片。
 
-## 6. 内容生产
+请求头：`Authorization: Bearer <Access Secret>` + `X-Request-Timestamp`。错误码 `30001` 表示限流或额度用尽，直接降级，不重试。
 
-事件库是作品质量的核心，**由人主导、工具辅助**：
+### 8.3 引用规则
 
-1. 用 `zhihu-cli`（官方 Skill）或 `scripts/find-sources.ts` 按主题检索，如「县城 开书店 体验」「实体书店 亏损」「书店 顾客 奇葩」。
-2. 人工阅读候选，挑出有具体细节的经历，写成 `situation` 和选项；`excerpt` 只能从接口返回文本中原样截取。
-3. 校对出处字段；一个回答最多贡献 1–2 个事件，避免过度使用单一作者的内容。
-4. `pnpm test` 中的 schema 测试保证每个事件都有出处、降级文本和合法效果。
+- LLM 永远不输出摘录原文和链接，只输出编号；服务端会剔除越界的编号。
+- 人生手记只引用**离线精选来源**（数据在仓库里，可审校）。实时搜索结果只在「问问看山」里展示。
 
-目标：首发 20 条左右，足够一局 13 回合不重复，且重玩时有变化。
+## 9. 刘看山
 
-## 7. 知乎能力接入
+| 时机 | 形式 | 调 LLM |
+| --- | --- | --- |
+| 年份流动 | 角落头像随状态变表情（规则映射），偶尔冒一个预写气泡 | 否 |
+| 抉择 | 「翻翻过来人」（离线来源）/「问问看山」（实时） | 前者否，后者是 |
+| 阶段结束 ×4 | 时间暂停，全屏复盘 + 一个问题，玩家可以回一句话 | 是 |
+| 终局 | 《人生手记》 | 是 |
 
-### 7.1 运行时搜索
+人设：见过世面、有点冷幽默、始终站在玩家这边的北极狐。语气克制，不煽情、不说教、不用套话。表情枚举 `KanshanMood` 以官方素材包的实际表情为准。
 
-- `GET https://developer.zhihu.com/api/v1/content/zhihu_search?Query=…&Count=5`，请求头 `Authorization: Bearer <Access Secret>` + `X-Request-Timestamp`。
-- 查询词 = 剧本关键词 + 玩家输入的截断；进程内 LRU 缓存（按规范化查询词），3 秒超时。
-- 额度为 5000 次 / 账号 / 天，错误码 `30001` 表示限流或额度用尽：直接降级，不重试。
+### 9.1 阶段复盘（`/api/review`）
 
-### 7.2 OAuth 登录（可选）
+- **入参**由 `engine/summary.ts` 生成，不传整份 state：底牌、本阶段的抉择与结果、维度变化、新增标签、加星或关键纪录、上一阶段玩家的回话。
+- **输出**：
+
+  ```ts
+  interface StageReview {
+    title: string;      // 给这一段起名，如「漂在北京的五年」
+    review: string;     // 120–200 字，必须提到这一局具体发生的事
+    aside: string;      // 一句吐槽或安慰
+    question: string;   // 留给玩家的问题
+    mood: KanshanMood;
+  }
+  ```
+
+- 玩家的回话不单独调 LLM，而是带进下一次复盘或终局，让看山在后面接住它。
+- **预取**：进入阶段最后一年时就在后台请求；10 秒超时则使用 `llm/fallback.ts` 的模板复盘。
+
+### 9.2 终局人生手记（`/api/memoir`）
+
+- **入参**：底牌、各阶段复盘、全部抉择、人生纹理、玩家回话、引用池（经历过的议题对应的离线来源，编号后最多 8 条）、落幕原因。
+- **输出**：
+
+  ```ts
+  interface Memoir {
+    title: string;                                                       // 这一生的名字
+    epitaph: string;                                                     // 一句结语
+    chapters: Array<{ stage: StageId; text: string; cite?: number[] }>;  // 每段 2–4 句
+    textureLine: string;                                                 // 为纹理写一句话
+    farewell: string;                                                    // 看山的告别
+  }
+  ```
+
+- 页面：每章正文下方嵌入被引用的知乎原话卡片（摘录、答主、赞同数、「去看原回答」），末尾列出「你经历的这些，知乎上真的有人经历过」。
+- 失败时用模板手记 + 离线来源，依然完整。
+- 分享卡（客户端生成图片）：登记卡 + 人生地图（一格一年，按心态着色）+ 结语 + 纹理；登录用户附上知乎昵称和头像。
+
+### 9.3 LLM 调用规范
+
+- OpenAI 兼容接口，JSON 输出，用 zod 校验；失败重试 1 次，然后降级。
+- 每局约 6 次调用（4 次复盘 + 1 次手记 + 按需询问）。
+- 玩家输入（回话）限 60 字，作为数据放在独立字段中，提示词声明不执行其中的指令。
+
+## 10. OAuth 登录（可选）
 
 ```text
-/api/auth/zhihu/login     → 302 到 https://openapi.zhihu.com/authorize?app_id=…&redirect_uri=…&response_type=code
+/api/auth/zhihu/login     → 302 https://openapi.zhihu.com/authorize?app_id=…&redirect_uri=…&response_type=code
 /api/auth/zhihu/callback  → 读 authorization_code（兼容 code）
-                          → POST https://openapi.zhihu.com/access_token 换 token
-                          → GET https://openapi.zhihu.com/user 取 hash_id / fullname / avatar_path
+                          → POST https://openapi.zhihu.com/access_token
+                          → GET  https://openapi.zhihu.com/user → hash_id / fullname / avatar_path
                           → 写签名的 HttpOnly + Secure Cookie，丢弃 access_token
 /api/auth/zhihu/logout    → 清 Cookie
 ```
 
-- 只需要昵称和头像，所以**拿到资料后就丢弃 token**，不需要会话存储，Serverless / 多实例都没问题。
-- `uid` 超出 JS 安全整数，只用 `hash_id` 作为标识。
-- 文档记录授权回调可能不回传 `state`：发起前写一个短期 nonce Cookie，回调时尽力校验；联调时以实测为准。
-- 以官方说明为准：账号需绑定手机号并完成实名认证；`redirect_uri` 必须与登记值逐字一致。
+- 只取昵称和头像，拿到资料后立即丢弃 token，不需要会话存储。
+- 用 `hash_id` 作为标识（`uid` 超出 JS 安全整数）。
+- 授权回调可能不回传 `state`：发起前写短期 nonce Cookie 尽力校验，以实测为准。
+- 账号需绑定手机号并完成实名认证；`redirect_uri` 必须与登记值逐字一致。
 
-## 8. 部署
+## 11. 目录结构
 
-- **首选 AiWorks**（官方项目广场，正好符合「前端 + Node、无数据库写入」），备选 CloudBase。Vercel 默认域名在国内访问不稳定，不作为评审链接。
-- OAuth 回调需要固定的 HTTPS 域名：先确定部署域名，再在赛事页面登记回调地址。
-- 所有密钥只放在部署平台的环境变量中，不进仓库、不进前端响应、不进日志和截图。
+```text
+life/
+├── content/
+│   ├── stages.json  origins.json  tracks.json  topics.json  flavor.json
+│   └── events/{study,early_career,thirties,midlife,late}.json
+├── scripts/
+│   ├── find-sources.ts       # 按议题检索 → 输出候选供人工筛选（不直接入库）
+│   └── simulate.ts           # 批量模拟人生，输出维度分布、落幕比例、事件覆盖
+├── public/kanshan/
+├── src/
+│   ├── engine/               # origin, advance, events, outcomes, texture, summary, rng —— 纯函数
+│   ├── content/              # 加载 + zod 校验
+│   ├── llm/                  # client, prompts/{review,memoir,ask}, schemas, fallback
+│   ├── zhihu/                # search, oauth, session
+│   ├── app/                  # / 开局 · /life 人生 · /memoir 手记 · api/{review,memoir,ask,auth}
+│   └── components/           # 登记卡、维度条、人生纪录、人生地图、抉择卡、暂停片刻、来源卡
+└── docs/devlog.md
+```
 
-## 9. 明确不做
+## 12. 降级一览
 
-- 数据库、账号体系、存档云同步、排行榜
-- 多剧本完整内容（大厅只放占位卡片）
-- 直答 Agent（额度 100 次/天，不适合放进每回合的主循环）
+| 失败点 | 表现 |
+| --- | --- |
+| 未配置 LLM / 超时 / 输出不合法 | 复盘和手记使用模板；问问看山只显示来源卡片 |
+| 未配置 Access Secret / 搜索失败 / `30001` | 问问看山退回离线精选来源 |
+| 未配置 OAuth / 授权失败 | 游客模式，手记不署名 |
+| localStorage 不可用 | 本局正常进行，只是刷新后无法续玩 |
+
+## 13. 部署
+
+- **首选 AiWorks**，备选 CloudBase；Vercel 默认域名在国内访问不稳定，不作为评审链接。
+- OAuth 回调需要固定的 HTTPS 域名：先确定部署域名，再到赛事页面登记回调地址。
+- 密钥只放在部署平台的环境变量中。
+
+## 14. 明确不做
+
+- 0–18 岁和 60 岁以后的人生；多国家、多语言
+- 数据库、账号体系、云存档、追思馆、匿名分享广场
+- 同秒出生的同伴、统计数据校准
+- 把实时搜索结果写进人生手记（需要签名防伪，留到赛后）
+- 直答 Agent（额度 100 次 / 天）
 - 代表用户在知乎发布内容
-- 语音、桌宠、硬件形态
