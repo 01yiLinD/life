@@ -1,0 +1,81 @@
+{
+  "baseStats": {
+    "health": 72,
+    "wealth": 32,
+    "ability": 42,
+    "mood": 56,
+    "bonds": 50
+  },
+  "allocationBudget": 12,
+  "allocationMaxPerStat": 6,
+  "allocatableStats": ["health", "ability", "mood", "bonds"],
+  "initialTrack": "undergrad",
+  "wealthTiers": [
+    { "max": 20, "label": "捉襟见肘" },
+    { "max": 40, "label": "勉强维持" },
+    { "max": 62, "label": "小有积蓄" },
+    { "max": 82, "label": "宽裕" },
+    { "max": 100, "label": "无忧" }
+  ],
+  "focusEffects": {
+    "grow": {
+      "label": "精进自己",
+      "description": "读书、考证或打磨技能，能力稳步提升，也耗费精力",
+      "yearly": { "ability": 1, "mood": -1 }
+    },
+    "career": {
+      "label": "全力搞钱",
+      "description": "多接活、多加班，换取物质积累与一定消耗",
+      "yearly": { "wealth": 2, "health": -1, "bonds": -1 }
+    },
+    "family": {
+      "label": "经营关系",
+      "description": "多陪家人、伴侣与朋友，留住身边的人",
+      "yearly": { "bonds": 1, "wealth": -1 }
+    },
+    "health": {
+      "label": "照顾身体",
+      "description": "早睡、运动、按时体检，稳住健康底盘",
+      "yearly": { "health": 2, "wealth": -1 }
+    },
+    "enjoy": {
+      "label": "放慢生活",
+      "description": "留出喘息空间，保住心态，放缓物质增速",
+      "yearly": { "mood": 1, "wealth": -1 }
+    }
+  },
+  "ageDecay": [
+    { "from": 38, "yearly": { "health": -1 } },
+    { "from": 50, "yearly": { "health": -1 } }
+  ],
+  "hometowns": [
+    { "id": "tier1", "label": "一线城市", "weight": 12, "delta": { "wealth": 10, "ability": 6 } },
+    { "id": "tier2", "label": "新一线与省会", "weight": 22, "delta": { "wealth": 5, "ability": 3 } },
+    { "id": "prefecture", "label": "地级市", "weight": 24, "delta": { "wealth": 0, "ability": 0 } },
+    { "id": "county", "label": "县城", "weight": 24, "delta": { "wealth": -5, "bonds": 4 } },
+    { "id": "village", "label": "农村", "weight": 18, "delta": { "wealth": -10, "health": 3, "bonds": 5 } }
+  ],
+  "families": [
+    { "id": "poor", "label": "拮据", "weight": 18, "delta": { "wealth": -14, "mood": -3 } },
+    { "id": "normal", "label": "普通", "weight": 48, "delta": { "wealth": 0 } },
+    { "id": "comfortable", "label": "小康", "weight": 24, "delta": { "wealth": 14, "mood": 2 } },
+    { "id": "wealthy", "label": "宽裕", "weight": 10, "delta": { "wealth": 28, "ability": 4, "mood": 4 } }
+  ],
+  "familyTags": [
+    { "id": "only_child", "label": "独生子女", "weight": 35, "delta": { "wealth": 3 }, "addTags": ["only_child"] },
+    { "id": "has_siblings", "label": "有兄弟姐妹", "weight": 25, "delta": { "bonds": 4 }, "addTags": ["has_siblings"] },
+    { "id": "parents_civil", "label": "父母体制内", "weight": 14, "delta": { "wealth": 4, "ability": 2 }, "addTags": ["parents_civil"] },
+    { "id": "parents_business", "label": "父母做生意", "weight": 12, "delta": { "wealth": 6 }, "addTags": ["parents_business"] },
+    { "id": "left_behind", "label": "留守长大", "weight": 8, "delta": { "bonds": -4, "ability": 2 }, "addTags": ["left_behind"] },
+    { "id": "single_parent", "label": "单亲家庭", "weight": 6, "delta": { "bonds": 2, "mood": -2 }, "addTags": ["single_parent"] }
+  ],
+  "cohorts": [
+    { "id": 2010, "label": "2010 届", "weight": 30 },
+    { "id": 2018, "label": "2018 届", "weight": 35 },
+    { "id": 2026, "label": "2026 届", "weight": 35 }
+  ],
+  "genders": [
+    { "id": "m", "label": "男", "weight": 50 },
+    { "id": "f", "label": "女", "weight": 50 }
+  ]
+}

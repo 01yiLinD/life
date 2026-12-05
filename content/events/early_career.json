@@ -1,0 +1,185 @@
+[
+  {
+    "id": "early_stay_or_return",
+    "kind": "dilemma",
+    "when": { "age": [24, 28], "stages": ["early_career"] },
+    "weight": 70,
+    "topicId": "stay_or_return",
+    "title": "留在大城市，还是回老家",
+    "body": "租约快到期了，房东又涨了两百块。过年回家时，父母没明说，但把家里空着的房间收拾得很整齐。你在大城市和{hometown}之间来回算账。",
+    "choices": [
+      {
+        "id": "stay_city",
+        "label": "继续留在大城市，趁年轻多攒履历",
+        "lean": { "away": 2, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 55,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "ability": 4, "wealth": 4, "bonds": -2, "health": -2 },
+            "addTags": ["left_hometown"],
+            "setTrack": "regular_corp",
+            "log": "你续签了租房合同，换了份更有挑战的岗位，打算再拼几年看看上限。"
+          },
+          {
+            "weight": 45,
+            "delta": { "ability": 2, "mood": -3, "bonds": -2 },
+            "addTags": ["left_hometown"],
+            "log": "留下来了，但每个深夜坐末班地铁时，你都在问自己这笔账划不划算。"
+          }
+        ]
+      },
+      {
+        "id": "return_home",
+        "label": "打包行李回{hometown}，换回时间和家人",
+        "lean": { "away": -2, "others": 2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "delta": { "bonds": 7, "health": 4, "mood": 3, "wealth": -2 },
+            "removeTags": ["left_hometown"],
+            "setTrack": "small_town",
+            "log": "你把大件家具挂上二手平台，回到熟悉的小城。工资少了一截，晚饭却按时了。"
+          },
+          {
+            "weight": 40,
+            "delta": { "bonds": 4, "mood": -2, "wealth": -3 },
+            "removeTags": ["left_hometown"],
+            "setTrack": "small_town",
+            "log": "回来后才发现本地岗位比想象中窄，适应熟人社会的边界也花了不少力气。"
+          }
+        ]
+      },
+      {
+        "id": "join_family_biz",
+        "label": "回家帮父母打理生意",
+        "visibleWhen": { "origin": { "familyTag": ["parents_business"] } },
+        "lean": { "away": -2, "others": 2, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "wealth": 7, "bonds": 4, "health": -2 },
+            "removeTags": ["left_hometown"],
+            "setTrack": "freelance",
+            "log": "你接手了家里的线上渠道和账目，虽然和父母常为细节吵架，但生意稳住了。"
+          },
+          {
+            "weight": 40,
+            "delta": { "wealth": 2, "mood": -3, "bonds": -1 },
+            "removeTags": ["left_hometown"],
+            "setTrack": "small_town",
+            "log": "家里的小生意这几年利润很薄，你体会到了长辈常年操心的滋味。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "early_overtime",
+    "kind": "dilemma",
+    "when": { "age": [24, 29], "stages": ["early_career"], "tracks": ["bigtech", "regular_corp", "freelance"] },
+    "weight": 65,
+    "topicId": "overtime_health",
+    "title": "高薪与身体的交换",
+    "body": "部门接了年度核心项目，未来半年几乎没有完整周末，但年底晋升和奖金都会优先向这个组倾斜。",
+    "choices": [
+      {
+        "id": "push_hard",
+        "label": "接下核心模块，咬牙扛完这半年",
+        "lean": { "risk": 1, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 55,
+            "weightBy": { "ability": 0.5, "health": 0.4 },
+            "delta": { "wealth": 8, "ability": 5, "health": -7, "bonds": -3 },
+            "setTrack": "bigtech",
+            "log": "项目如期上线，你顺利晋了一级，代价是体检报告上多了两项轻度异常。"
+          },
+          {
+            "weight": 45,
+            "delta": { "wealth": 3, "ability": 2, "health": -9, "mood": -5 },
+            "log": "项目临尾声方向大改，你熬红了眼却没拿到预期的绩效。"
+          }
+        ]
+      },
+      {
+        "id": "set_boundary",
+        "label": "守住工作边界，不拿身体去赌这一把",
+        "lean": { "risk": -1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": { "health": 4, "mood": 4, "bonds": 2, "wealth": -1 },
+            "log": "你婉拒了最拼的那个条线，晋升慢了半拍，但晚上十点前终于能关掉电脑。"
+          },
+          {
+            "weight": 35,
+            "delta": { "health": 3, "mood": -2, "ability": -1 },
+            "log": "你渐渐成了团队里的边缘角色，虽然不累，但也隐约感到了替代风险。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "early_quit_or_hop",
+    "kind": "dilemma",
+    "when": { "age": [25, 29], "stages": ["early_career"] },
+    "weight": 60,
+    "topicId": "quit_or_hop",
+    "title": "倦怠期：裸辞还是骑驴找马",
+    "body": "连续几个月早上醒来就不想打开工作软件。手里的活重复又消耗，你开始动了离开的念头。",
+    "choices": [
+      {
+        "id": "naked_quit",
+        "label": "先裸辞歇两个月，再重新出发",
+        "requires": { "stat": { "wealth": { "min": 25 } } },
+        "requiresHint": "至少需要「勉强维持」以上积蓄才敢裸辞",
+        "lean": { "risk": 2, "ideal": 2 },
+        "outcomes": [
+          {
+            "when": { "origin": { "family": ["comfortable", "wealthy"] } },
+            "weight": 60,
+            "delta": { "mood": 8, "health": 5, "wealth": -5 },
+            "setTrack": "gap",
+            "log": "你递了辞呈，在家和旅途中缓了三个月，心态慢慢回来了。"
+          },
+          {
+            "weight": 45,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "mood": 5, "health": 4, "wealth": -7 },
+            "setTrack": "regular_corp",
+            "log": "休息了一个半月后，你踩着积蓄的底线找到了节奏更合适的新东家。"
+          },
+          {
+            "when": { "origin": { "family": ["poor", "normal"] } },
+            "weight": 45,
+            "delta": { "mood": -4, "wealth": -9, "health": 1 },
+            "setTrack": "gap",
+            "log": "空窗期比预计拉长了两个月，看着余额减少，焦虑慢慢盖过了最初的轻松。"
+          }
+        ]
+      },
+      {
+        "id": "quiet_hop",
+        "label": "稳住现状，利用下班时间悄悄投简历",
+        "lean": { "risk": -1, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 55,
+            "weightBy": { "ability": 0.6 },
+            "delta": { "wealth": 5, "ability": 3, "mood": 2, "health": -2 },
+            "setTrack": "regular_corp",
+            "log": "请了四次年假去面试，你无缝切换了平台，薪资还涨了一小截。"
+          },
+          {
+            "weight": 45,
+            "delta": { "mood": -2, "ability": 1 },
+            "log": "看了一圈外部行情并不比现在好太多，你决定先留下来把今年熬完。"
+          }
+        ]
+      }
+    ]
+  }
+]

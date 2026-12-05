@@ -1,0 +1,131 @@
+import { applyDelta, getCalendarYear } from './conditions';
+import type { Rng } from './rng';
+import type {
+  Delta,
+  GameContent,
+  LifeState,
+  Origin,
+  OriginConfig,
+  StatKey,
+  Stats,
+} from './types';
+
+export function rollOrigin(config: OriginConfig, rng: Rng): Origin {
+  return {
+    hometown: rng.weightedPick(config.hometowns, (o) => o.weight).id,
+    family: rng.weightedPick(config.families, (o) => o.weight).id,
+    familyTag: rng.weightedPick(config.familyTags, (o) => o.weight).id,
+    cohort: rng.weightedPick(config.cohorts, (o) => o.weight).id,
+    gender: rng.weightedPick(config.genders, (o) => o.weight).id,
+  };
+}
+
+export function computeOriginBase(
+  origin: Origin,
+  config: OriginConfig,
+): { stats: Stats; tags: string[] } {
+  let stats: Stats = { ...config.baseStats };
+  const tags = new Set<string>();
+
+  const parts = [
+    config.hometowns.find((h) => h.id === origin.hometown),
+    config.families.find((f) => f.id === origin.family),
+    config.familyTags.find((t) => t.id === origin.familyTag),
+    config.cohorts.find((c) => c.id === origin.cohort),
+    config.genders.find((g) => g.id === origin.gender),
+  ];
+
+  for (const part of parts) {
+    if (!part) continue;
+    stats = applyDelta(stats, part.delta);
+    if (part.addTags) {
+      for (const tag of part.addTags) tags.add(tag);
+    }
+  }
+
+  return { stats, tags: Array.from(tags) };
+}
+
+export function validateAllocation(
+  allocation: Partial<Record<StatKey, number>>,
+  config: OriginConfig,
+): { valid: boolean; reason?: string; total: number } {
+  let total = 0;
+  for (const [k, rawVal] of Object.entries(allocation)) {
+    const key = k as StatKey;
+    const val = rawVal ?? 0;
+    if (!Number.isInteger(val) || val < 0) {
+      return { valid: false, reason: '加点必须为非负整数', total };
+    }
+    if (val > 0 && !config.allocatableStats.includes(key)) {
+      return { valid: false, reason: `维度 ${key} 不可自由加点`, total };
+    }
+    if (val > config.allocationMaxPerStat) {
+      return {
+        valid: false,
+        reason: `单项最多加 ${config.allocationMaxPerStat} 点`,
+        total,
+      };
+    }
+    total += val;
+  }
+
+  if (total > config.allocationBudget) {
+    return {
+      valid: false,
+      reason: `总加点不能超过 ${config.allocationBudget} 点`,
+      total,
+    };
+  }
+
+  return { valid: true, total };
+}
+
+export function createInitialLifeState(params: {
+  seed: number;
+  name: string;
+  origin: Origin;
+  allocation: Delta;
+  content: GameContent;
+}): LifeState {
+  const { seed, name, origin, allocation, content } = params;
+  const check = validateAllocation(allocation, content.origins);
+  if (!check.valid) {
+    throw new Error(check.reason ?? 'Invalid allocation');
+  }
+
+  const base = computeOriginBase(origin, content.origins);
+  const stats = applyDelta(base.stats, allocation);
+  const firstStage = content.stages[0];
+  const startAge = firstStage.ageRange[0];
+  const startYear = getCalendarYear(origin, startAge);
+  const hometownLabel =
+    content.origins.hometowns.find((h) => h.id === origin.hometown)?.label ??
+    origin.hometown;
+
+  return {
+    version: 1,
+    seed,
+    origin,
+    name: name.trim() || '你',
+    age: startAge,
+    stage: firstStage.id,
+    stats,
+    tags: base.tags,
+    track: content.origins.initialTrack,
+    focus: 'grow',
+    lean: { risk: 0, others: 0, away: 0, ideal: 0 },
+    cooldown: { lastEventAge: startAge - 3, stageEventCount: 0 },
+    seenEventIds: [],
+    log: [
+      {
+        age: startAge,
+        year: startYear,
+        text: `${startYear} 年夏天，${startAge} 岁的你从${hometownLabel}出发，站在成年的起点上。`,
+      },
+    ],
+    decisions: [],
+    yearly: [{ age: startAge, stats: { ...stats } }],
+    reviews: [],
+  };
+}

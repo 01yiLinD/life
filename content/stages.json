@@ -1,0 +1,32 @@
+[
+  {
+    "id": "study",
+    "name": "求学",
+    "ageRange": [18, 22],
+    "subtitle": "第一次自己选方向"
+  },
+  {
+    "id": "early_career",
+    "name": "初入职场",
+    "ageRange": [23, 29],
+    "subtitle": "在城市与生计之间落脚"
+  },
+  {
+    "id": "thirties",
+    "name": "而立分岔",
+    "ageRange": [30, 37],
+    "subtitle": "家庭、房子与长期位置"
+  },
+  {
+    "id": "midlife",
+    "name": "中年转折",
+    "ageRange": [38, 49],
+    "subtitle": "上有老、下有小，也面对自己的身体"
+  },
+  {
+    "id": "late",
+    "name": "渐入暮年",
+    "ageRange": [50, 60],
+    "subtitle": "放慢脚步，整理前半生"
+  }
+]

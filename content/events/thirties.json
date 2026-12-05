@@ -1,0 +1,161 @@
+[
+  {
+    "id": "thirties_buy_house",
+    "kind": "dilemma",
+    "when": { "age": [30, 35], "stages": ["thirties"], "tagsNone": ["homeowner"] },
+    "weight": 75,
+    "topicId": "buy_house",
+    "title": "要不要咬牙上车买房",
+    "body": "{year} 年，中介带你看了一套通勤四十分钟的两居室。掏空这几年的积蓄再向家里借一点，刚好够上首付，但接下来二十多年都要背着月供。",
+    "choices": [
+      {
+        "id": "buy_now",
+        "label": "凑齐首付签合同，给自己一个落脚处",
+        "requires": { "stat": { "wealth": { "min": 38 } } },
+        "requiresHint": "需要物质达到「勉强维持」高段（≥38）才能凑齐首付",
+        "lean": { "risk": 1, "away": -1, "ideal": -1 },
+        "outcomes": [
+          {
+            "when": { "origin": { "family": ["comfortable", "wealthy"] } },
+            "weight": 70,
+            "delta": { "wealth": -8, "mood": 6, "bonds": 5 },
+            "addTags": ["homeowner", "mortgage"],
+            "log": "家里帮忙分担了一部分首付，拿到钥匙那天，你第一次觉得在这座城市站稳了。"
+          },
+          {
+            "when": { "origin": { "family": ["poor", "normal"] } },
+            "weight": 70,
+            "delta": { "wealth": -14, "mood": 2, "bonds": 4, "health": -2 },
+            "addTags": ["homeowner", "mortgage"],
+            "log": "签完贷款合同账户几乎清零。虽然心里踏实了一块，但从此不太敢轻易辞职了。"
+          }
+        ]
+      },
+      {
+        "id": "keep_renting",
+        "label": "继续租房，把现金流和选择权留在手里",
+        "lean": { "risk": -1, "away": 1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": { "wealth": 4, "mood": 3, "health": 1 },
+            "log": "你没有背上长债，换了一间采光更好的租屋，手里的现金让你睡得安稳许多。"
+          },
+          {
+            "weight": 35,
+            "delta": { "wealth": 2, "mood": -3, "bonds": -2 },
+            "log": "继续租房省了压力，但每次房东通知收房或谈婚论嫁时，心里还是会顿一下。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_marriage_child",
+    "kind": "dilemma",
+    "when": { "age": [30, 36], "stages": ["thirties"], "tagsNone": ["married"] },
+    "weight": 70,
+    "topicId": "marriage_child",
+    "title": "三十岁后的亲密与家庭",
+    "body": "身边同龄人的朋友圈接连晒出婚礼和满月照。家里的电话频率高了些，你也开始认真想：接下来的几十年，想一个人走，还是找个人一起分担。",
+    "choices": [
+      {
+        "id": "build_family",
+        "label": "定下来，组建自己的小家庭",
+        "lean": { "others": 2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "bonds": 0.6 },
+            "delta": { "bonds": 10, "mood": 6, "wealth": -4, "health": -1 },
+            "addTags": ["married", "has_kid"],
+            "log": "你们办了场不算铺张的婚礼，几年后迎来新生命。日子忙乱，但回家总有灯亮着。"
+          },
+          {
+            "weight": 40,
+            "delta": { "bonds": 5, "mood": 2, "wealth": -2 },
+            "addTags": ["married"],
+            "log": "你和伴侣步入婚姻，决定先过好两个人的日子，不急着按别人的时间表走。"
+          }
+        ]
+      },
+      {
+        "id": "stay_single",
+        "label": "不为了凑合而结婚，按自己的节奏生活",
+        "lean": { "others": -2, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": { "mood": 0.4, "wealth": 0.3 },
+            "delta": { "mood": 4, "wealth": 5, "health": 2, "bonds": -2 },
+            "log": "你把精力留给了工作、朋友和独处。偶尔节日会有些安静，但日子清爽自在。"
+          },
+          {
+            "weight": 35,
+            "delta": { "wealth": 3, "mood": -3, "bonds": -4 },
+            "log": "顶住了家里的催促，只是在生病独自去医院的那天，还是感到了几分孤单。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_side_hustle",
+    "kind": "dilemma",
+    "when": { "age": [31, 37], "stages": ["thirties"] },
+    "weight": 60,
+    "topicId": "side_hustle",
+    "title": "三十出头的第二条路",
+    "body": "主业渐渐摸到了天花板，一位老同事拉你一起做个小而美的细分业务。投入不算小，成了能多一条退路，不成也得自己兜着。",
+    "choices": [
+      {
+        "id": "try_venture",
+        "label": "辞职或重投入试一把创业与自由职业",
+        "requires": { "stat": { "wealth": { "min": 30 } } },
+        "requiresHint": "需要一定积蓄（物质 ≥ 30）作为启动资金",
+        "lean": { "risk": 3, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 40,
+            "weightBy": { "ability": 0.7, "bonds": 0.3 },
+            "delta": { "wealth": 12, "ability": 5, "mood": 5, "health": -4 },
+            "setTrack": "freelance",
+            "log": "前半年很煎熬，但第一个老客户带来转介绍后，你们的现金流终于转正了。"
+          },
+          {
+            "when": { "origin": { "family": ["comfortable", "wealthy"] } },
+            "weight": 35,
+            "delta": { "wealth": -6, "ability": 3, "mood": -3 },
+            "setTrack": "regular_corp",
+            "log": "业务跑了十个月没跑通，好在家里托了底，你及时止损回到职场。"
+          },
+          {
+            "when": { "origin": { "family": ["poor", "normal"] } },
+            "weight": 35,
+            "delta": { "wealth": -14, "mood": -6, "health": -3, "ability": 2 },
+            "setTrack": "regular_corp",
+            "log": "投入的积蓄几乎折损殆尽，你重新投起简历，切身体会了没有退路的重量。"
+          }
+        ]
+      },
+      {
+        "id": "light_side",
+        "label": "保住主业，只用业余时间小步试水",
+        "lean": { "risk": -1, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "wealth": 4, "ability": 3, "health": -2 },
+            "log": "副业赚不到大钱，但每个月多出一笔零花，也让你不再完全依赖单一收入。"
+          },
+          {
+            "weight": 35,
+            "delta": { "health": -3, "mood": -1 },
+            "log": "白天上班晚上接单撑了半年，实在分身乏术，最后还是收手回归主业。"
+          }
+        ]
+      }
+    ]
+  }
+]

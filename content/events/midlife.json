@@ -1,0 +1,163 @@
+[
+  {
+    "id": "midlife_layoff",
+    "kind": "dilemma",
+    "when": { "age": [38, 45], "stages": ["midlife"], "tracks": ["bigtech", "regular_corp", "freelance"] },
+    "weight": 75,
+    "topicId": "midlife_layoff",
+    "title": "组织调整的通知",
+    "body": "周三下午，HR 和主管把你叫进了小会议室。行业周期往下走，部门要裁掉三分之一的人，你的名字在名单上。",
+    "choices": [
+      {
+        "id": "pivot_career",
+        "label": "拿赔偿金，降薪转行或去更稳的中小平台",
+        "lean": { "risk": -1, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 55,
+            "weightBy": { "ability": 0.6 },
+            "delta": { "wealth": -2, "ability": 2, "mood": 1, "health": 2 },
+            "removeTags": ["layoff_risk"],
+            "setTrack": "regular_corp",
+            "log": "放下了过去的光环，你在一家踏实的传统企业落脚，薪水打了折，但晚上能睡着了。"
+          },
+          {
+            "when": { "tagsAll": ["mortgage"] },
+            "weight": 45,
+            "delta": { "wealth": -10, "mood": -6, "health": -3 },
+            "setTrack": "gap",
+            "log": "每个月的房贷还在扣款，简历石沉大海的那两个月，你把开销缩到了最低。"
+          },
+          {
+            "when": { "tagsNone": ["mortgage"] },
+            "weight": 40,
+            "delta": { "wealth": -5, "mood": -2, "health": 2 },
+            "setTrack": "gap",
+            "log": "好在没有房贷压着，你拿着 N+1 赔偿先喘了口气，慢慢找下一份落脚处。"
+          }
+        ]
+      },
+      {
+        "id": "go_independent",
+        "label": "不再挤职场独木桥，靠手艺和人脉单干",
+        "lean": { "risk": 2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 45,
+            "weightBy": { "ability": 0.6, "bonds": 0.5 },
+            "delta": { "wealth": 4, "mood": 4, "ability": 3 },
+            "removeTags": ["layoff_risk"],
+            "setTrack": "freelance",
+            "log": "靠过去积攒的老客户和口碑，你接上了几笔稳定的顾问单，走出了自己的节奏。"
+          },
+          {
+            "weight": 55,
+            "delta": { "wealth": -8, "mood": -4, "health": -2 },
+            "setTrack": "small_town",
+            "log": "单干比想象中难，你干脆调低生活成本，搬回节奏更慢的城市重新规划。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_parent_illness",
+    "kind": "dilemma",
+    "when": { "age": [40, 48], "stages": ["midlife"] },
+    "weight": 75,
+    "topicId": "parent_illness",
+    "title": "医院走廊里的电话",
+    "body": "家里打来电话，父母查出需要住院手术和长期康复。你看着手头的工作排期和往返车票，第一次真切体会到什么叫「中年夹心层」。",
+    "choices": [
+      {
+        "id": "personal_care",
+        "label": "请假回去亲自陪护，工作先往后排",
+        "lean": { "others": 2, "away": -1 },
+        "outcomes": [
+          {
+            "when": { "tagsAll": ["has_siblings"] },
+            "weight": 65,
+            "delta": { "bonds": 8, "mood": 2, "wealth": -4, "health": -3 },
+            "addTags": ["parent_ill"],
+            "log": "你和兄弟姐妹轮班守在病床前，虽然折腾瘦了一圈，但一家人扛过了最难的关口。"
+          },
+          {
+            "when": { "tagsNone": ["has_siblings"] },
+            "weight": 65,
+            "delta": { "bonds": 7, "wealth": -6, "health": -6, "mood": -2 },
+            "addTags": ["parent_ill"],
+            "log": "一个人跑检查、签字、盯输液，你在医院折叠床上熬了半个月，好在老人情况稳住了。"
+          }
+        ]
+      },
+      {
+        "id": "hire_caregiver",
+        "label": "出钱请专业护工并安排好医院，周末往返探望",
+        "requires": { "stat": { "wealth": { "min": 35 } } },
+        "requiresHint": "需要物质达到「勉强维持」高段（≥35）承担护工与医疗支出",
+        "lean": { "others": 1, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 75,
+            "delta": { "wealth": -10, "bonds": 4, "health": -2, "mood": 1 },
+            "addTags": ["parent_ill"],
+            "log": "护工很细心，你每周五晚坐车回去陪两天，工作和家里勉强维持住了平衡。"
+          },
+          {
+            "weight": 25,
+            "delta": { "wealth": -12, "bonds": 1, "mood": -3 },
+            "addTags": ["parent_ill"],
+            "log": "花了不少钱，老人嘴上说没关系，但每次你临走时，眼神里还是藏不住失落。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_health_alarm",
+    "kind": "dilemma",
+    "when": { "age": [42, 49], "stages": ["midlife"] },
+    "weight": 70,
+    "topicId": "health_alarm",
+    "title": "体检报告上的红字",
+    "body": "年度体检复查结果出来了，医生指着几项指标，语气平静但严肃：不能再这么透支下去了。",
+    "choices": [
+      {
+        "id": "treat_and_slow",
+        "label": "立刻听医嘱治疗、戒掉熬夜，把生活节奏降下来",
+        "lean": { "risk": -2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 75,
+            "weightBy": { "health": 0.4, "wealth": 0.3 },
+            "delta": { "health": 10, "mood": 4, "wealth": -5 },
+            "log": "你停掉了一切无意义的应酬，按时吃药复查，一年后各项指标慢慢回到了安全线。"
+          },
+          {
+            "weight": 25,
+            "delta": { "health": -10, "wealth": -8, "mood": -4 },
+            "log": "恢复比预想中慢，你不得不长期服药并减少工作强度，但也真正学会了敬畏身体。"
+          }
+        ]
+      },
+      {
+        "id": "drag_on",
+        "label": "手里正值关键期，先吃药顶着，过阵子再说",
+        "lean": { "risk": 2, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 50,
+            "weightBy": { "health": 0.5 },
+            "delta": { "wealth": 4, "health": -14, "mood": -3 },
+            "log": "这一年勉强扛过去了，但你明显感觉到精力不如从前，爬两层楼就会喘。"
+          },
+          {
+            "weight": 50,
+            "delta": { "health": -28, "wealth": -8, "mood": -6 },
+            "log": "病情在年底突然加重，你被送进医院住了很长一段时间，一切计划被迫按下暂停键。"
+          }
+        ]
+      }
+    ]
+  }
+]

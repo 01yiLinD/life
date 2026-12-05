@@ -1,0 +1,51 @@
+[
+  { "id": "f_study_1", "pool": "study", "text": "图书馆闭馆前的最后半小时，桌上的草稿纸写满又揉掉。" },
+  { "id": "f_study_2", "pool": "study", "text": "宿舍熄灯后的夜谈从专业聊到以后要去哪座城市，没人能给出确定的答案。" },
+  { "id": "f_study_3", "pool": "study", "text": "期末周连着熬了几个通宵，考完走出教学楼，夏天的风扑面而来。" },
+  { "id": "f_study_4", "pool": "study", "text": "第一次拿到兼职或奖学金的钱，给家里打了一通比平时长一点的电话。" },
+  { "id": "f_study_5", "pool": "study", "text": "课表渐渐空下来，身边的人开始分头跑宣讲会、自习室和实习单位。" },
+
+  { "id": "f_bigtech_1", "pool": "bigtech", "text": "十点半打车回家，高架桥上的尾灯连成一条缓慢流动的红线。" },
+  { "id": "f_bigtech_2", "pool": "bigtech", "text": "项目上线那周几乎住在工位上，季度绩效出来时只觉得松了一口气。" },
+  { "id": "f_bigtech_3", "pool": "bigtech", "text": "工牌换了新款，组里新来的实习生比你小了半轮。" },
+  { "id": "f_bigtech_4", "pool": "bigtech", "text": "年终奖到账那天，你在备忘录里算了一遍储蓄和房租。" },
+  { "id": "f_bigtech_5", "pool": "bigtech", "text": "周末补觉到中午，手机里还躺着几条未读的工作群消息。" },
+
+  { "id": "f_civil_1", "pool": "civil", "text": "材料改到第四稿终于定下来，下班时天色还亮着。" },
+  { "id": "f_civil_2", "pool": "civil", "text": "食堂的菜每周轮换，同事之间聊起孩子上学和周末去哪转转。" },
+  { "id": "f_civil_3", "pool": "civil", "text": "这一年波澜不大，工资按时到账，日子像一条走得很稳的河。" },
+  { "id": "f_civil_4", "pool": "civil", "text": "偶尔也会想如果当年去了另一条路会怎样，但很快又合上了文件。" },
+
+  { "id": "f_corp_1", "pool": "corp", "text": "早高峰的地铁换乘通道里，每个人都走得很快，你也习惯了踩点打卡。" },
+  { "id": "f_corp_2", "pool": "corp", "text": "部门换了新主管，手头的活重新分了一轮，你悄悄记下了新的汇报口径。" },
+  { "id": "f_corp_3", "pool": "corp", "text": "年底盘点，收入比去年涨了一点点，刚好盖过房租和日常开销的涨幅。" },
+  { "id": "f_corp_4", "pool": "corp", "text": "周五晚上和老同事在巷口吃了一顿烧烤，聊起各自下一年的打算。" },
+
+  { "id": "f_small_1", "pool": "small_town", "text": "通勤只要十五分钟，傍晚顺路去菜市场买了两把青菜带回家。" },
+  { "id": "f_small_2", "pool": "small_town", "text": "街角的早餐店老板已经认得你，熟人社会既有照应，也少不了几句打听。" },
+  { "id": "f_small_3", "pool": "small_town", "text": "收入不算高，但房租和生活成本低下来，周末终于有了发呆的时间。" },
+  { "id": "f_small_4", "pool": "small_town", "text": "同学聚会上听大家聊大城市的节奏，你端着茶杯听了一会儿，没怎么插话。" },
+
+  { "id": "f_free_1", "pool": "freelance", "text": "这个月接了两个还不错的单子，下个月的排期还空着一半。" },
+  { "id": "f_free_2", "pool": "freelance", "text": "没有固定的上下班时间，但账单和客户反馈比打卡机更准时。" },
+  { "id": "f_free_3", "pool": "freelance", "text": "在咖啡馆改完方案抬头看窗外，忽然意识到自由的代价是自己扛下全部波动。" },
+
+  { "id": "f_gap_1", "pool": "gap", "text": "不用设闹钟的早晨很安静，只是刷招聘软件时心里还是会紧一下。" },
+  { "id": "f_gap_2", "pool": "gap", "text": "趁着空档去了趟公园，把过去几年没看完的书翻开了两本。" },
+  { "id": "f_gap_3", "pool": "gap", "text": "银行卡余额慢慢往下走，你开始认真盘算下一步该往哪落脚。" },
+
+  { "id": "f_gen_early_1", "when": { "stages": ["early_career"] }, "text": "租来的房间换过两次，每次搬家都觉得东西比想象中多。" },
+  { "id": "f_gen_early_2", "when": { "stages": ["early_career"] }, "text": "过年回家时，父母嘴上说别太累，临走又往行李箱塞满特产。" },
+  { "id": "f_gen_30_1", "when": { "stages": ["thirties"] }, "text": "手机通讯录里越来越多人换了头像，朋友圈一半是工作，一半是家庭。" },
+  { "id": "f_gen_30_2", "when": { "stages": ["thirties"] }, "text": "开始认真看体检报告上的箭头，也开始记挂父母的血压和睡眠。" },
+  { "id": "f_gen_30_3", "when": { "tagsAll": ["mortgage"] }, "text": "每月固定扣款的那条短信准时发来，提醒你很多冲动得先放一放。" },
+  { "id": "f_gen_30_4", "when": { "tagsAll": ["married"] }, "text": "晚饭后一起下楼散步，聊的都是水电费、周末安排和琐碎日常。" },
+  { "id": "f_gen_mid_1", "when": { "stages": ["midlife"] }, "text": "这一年没发生什么惊天动地的事，但每个月都有需要你拿主意的小麻烦。" },
+  { "id": "f_gen_mid_2", "when": { "stages": ["midlife"] }, "text": "镜子里多了几根白头发，你没有去染，只是把作息往前调了半小时。" },
+  { "id": "f_gen_mid_3", "when": { "stages": ["midlife"], "tagsAll": ["has_kid"] }, "text": "辅导作业到一半彼此都沉默了一会儿，后来决定先去楼下买根冰棍。" },
+  { "id": "f_gen_mid_4", "when": { "stages": ["midlife"] }, "text": "老朋友一年见不上两次，但真正需要搭把手时，电话依然打得通。" },
+  { "id": "f_gen_late_1", "when": { "stages": ["late"] }, "text": "清晨在公园走完三圈，觉得日子慢下来之后，季节的变化反而更清楚了。" },
+  { "id": "f_gen_late_2", "when": { "stages": ["late"] }, "text": "整理旧书柜时翻出二十多岁记下的本子，很多当年觉得过不去的坎，如今只剩几行字。" },
+  { "id": "f_gen_late_3", "when": { "stages": ["late"] }, "text": "不再急着证明什么，把精力留给还在身边的人和一顿热乎饭。" },
+  { "id": "f_gen_late_4", "when": { "stages": ["late"] }, "text": "这一年平平安安，你学会了把「没有坏消息」当成好消息。" }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "major_choice",
+    "name": "高考志愿与选专业",
+    "queries": ["高考 志愿 选专业 城市 后悔 经验", "{hometown} 选专业 大学 体验"],
+    "sources": []
+  },
+  {
+    "id": "campus_love",
+    "name": "大学恋爱与成长",
+    "queries": ["大学 恋爱 分手 值得吗 过来人", "大学 把时间花在 恋爱 还是 学习"],
+    "sources": []
+  },
+  {
+    "id": "kaoyan_or_job",
+    "name": "考研、考公还是直接工作",
+    "queries": ["毕业 考研 考公 还是 工作 过来人", "{hometown} 毕业 去向 考研 工作 选择"],
+    "sources": []
+  },
+  {
+    "id": "stay_or_return",
+    "name": "留在大城市还是回老家",
+    "queries": ["留在大城市 还是 回老家 真实体验", "{hometown} 回老家 工作 后悔吗"],
+    "sources": []
+  },
+  {
+    "id": "overtime_health",
+    "name": "大厂 996 与健康权衡",
+    "queries": ["大厂 996 加班 身体 值得吗", "高薪 加班 换 健康 过来人"],
+    "sources": []
+  },
+  {
+    "id": "quit_or_hop",
+    "name": "裸辞还是骑驴找马",
+    "queries": ["裸辞 后悔吗 真实经历", "工作 倦怠 跳槽 还是 裸辞"],
+    "sources": []
+  },
+  {
+    "id": "buy_house",
+    "name": "要不要咬牙买房",
+    "queries": ["掏空 积蓄 买房 背房贷 后悔吗", "普通家庭 买房 上车 租房 体验"],
+    "sources": []
+  },
+  {
+    "id": "marriage_child",
+    "name": "婚育与生活节奏",
+    "queries": ["结婚 生娃 生活 变化 真实体验", "三十岁 催婚 结婚 还是 单身"],
+    "sources": []
+  },
+  {
+    "id": "side_hustle",
+    "name": "副业与转轨尝试",
+    "queries": ["上班族 搞副业 创业 真实经历", "三十岁 转行 自由职业 怎么样"],
+    "sources": []
+  },
+  {
+    "id": "midlife_layoff",
+    "name": "35 岁危机与被优化",
+    "queries": ["35岁 被裁 优化 之后 怎么办", "中年 失业 再就业 真实经历"],
+    "sources": []
+  },
+  {
+    "id": "parent_illness",
+    "name": "父母生病与照料",
+    "queries": ["父母 生病 独生子女 陪护 经历", "中年 父母 住院 工作 照顾 两难"],
+    "sources": []
+  },
+  {
+    "id": "health_alarm",
+    "name": "中年体检异常",
+    "queries": ["体检 异常 熬夜 中年 改变 生活方式", "三十多岁 身体 亮红灯 经历"],
+    "sources": []
+  },
+  {
+    "id": "parent_farewell",
+    "name": "送别父母",
+    "queries": ["父母 离世 之后 人生 感受", "五十岁 面对 父母 老去 离开"],
+    "sources": []
+  },
+  {
+    "id": "empty_nest",
+    "name": "家庭变化与重新独处",
+    "queries": ["五十岁 孩子 离家 空巢 生活", "五十岁 之后 如何 和自己 相处"],
+    "sources": []
+  },
+  {
+    "id": "retire_or_return",
+    "name": "提前退休还是继续工作",
+    "queries": ["提前退休 还是 返聘 继续工作 体验", "五十多岁 回老家 养老 还是 留城市"],
+    "sources": []
+  }
+]

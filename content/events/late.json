@@ -1,0 +1,118 @@
+[
+  {
+    "id": "late_parent_farewell",
+    "kind": "dilemma",
+    "when": { "age": [51, 56], "stages": ["late"] },
+    "weight": 75,
+    "topicId": "parent_farewell",
+    "title": "人生的最后一课",
+    "body": "一直站在你前面挡风的老人，还是走完了这一生。办完后事整理旧屋，衣柜里还留着你年轻时寄回来的几件衣服。",
+    "choices": [
+      {
+        "id": "stay_and_mourn",
+        "label": "在老屋多待些日子，把旧物和心绪慢慢理清",
+        "lean": { "others": 1, "away": -1 },
+        "outcomes": [
+          {
+            "weight": 100,
+            "delta": { "mood": -3, "bonds": 4, "health": -1 },
+            "removeTags": ["parent_ill"],
+            "log": "你在老屋住了两周，把相册重新装订好。难过还在，但心里多了份平静。"
+          }
+        ]
+      },
+      {
+        "id": "return_routine",
+        "label": "把思念收进心里，尽快回到日常秩序里照顾好眼前的人",
+        "lean": { "others": 1, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 100,
+            "delta": { "mood": -4, "bonds": 3, "ability": 1 },
+            "removeTags": ["parent_ill"],
+            "log": "回到日常后，你更加珍惜每一次家庭聚餐，也更明白时间留不住任何人。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "late_empty_nest",
+    "kind": "dilemma",
+    "when": { "age": [52, 57], "stages": ["late"] },
+    "weight": 65,
+    "topicId": "empty_nest",
+    "title": "屋子忽然安静下来",
+    "body": "前半生总在赶时间、照顾别人或应付考核。五十多岁的某个傍晚，屋子忽然安静下来，你重新面对大片只属于自己的时间。",
+    "choices": [
+      {
+        "id": "new_hobby",
+        "label": "拾起搁置多年的爱好，去学点和赚钱无关的事",
+        "lean": { "ideal": 2, "others": -1 },
+        "outcomes": [
+          {
+            "weight": 100,
+            "delta": { "mood": 8, "health": 4, "bonds": 3 },
+            "log": "你加入了公园的徒步队和读书小组，认识了几个只聊生活不聊职级的新朋友。"
+          }
+        ]
+      },
+      {
+        "id": "more_family_time",
+        "label": "把重心放在伴侣、亲友和老朋友的走动上",
+        "lean": { "others": 2, "away": -1 },
+        "outcomes": [
+          {
+            "weight": 100,
+            "delta": { "bonds": 8, "mood": 6, "health": 2 },
+            "log": "你和老友约着一年见两次面，家里餐桌上的话又多了起来。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "late_retire_choice",
+    "kind": "dilemma",
+    "when": { "age": [55, 59], "stages": ["late"] },
+    "weight": 75,
+    "topicId": "retire_or_return",
+    "title": "临近六十岁的去留",
+    "body": "再过几年就到六十岁了。单位或老客户问你要不要继续干一阵，你也在想：要不要干脆早点退下来，换座舒服点的城市养老。",
+    "choices": [
+      {
+        "id": "early_retire",
+        "label": "知足停步，提前过上慢节奏的退休生活",
+        "requires": { "stat": { "wealth": { "min": 42 } } },
+        "requiresHint": "需要物质达到「小有积蓄」（≥42）支撑提前退休",
+        "lean": { "risk": -1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 100,
+            "delta": { "health": 6, "mood": 8, "bonds": 4, "wealth": -4 },
+            "setTrack": "small_town",
+            "log": "你退出了最后几个工作群，把闹钟关掉，开始按自己的节气过日子。"
+          }
+        ]
+      },
+      {
+        "id": "keep_working",
+        "label": "趁身体还行，做些低强度的返聘或顾问工作",
+        "lean": { "risk": 0, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "weightBy": { "health": 0.5 },
+            "delta": { "wealth": 5, "mood": 3, "health": -3 },
+            "log": "每周只工作三天，既没和社会脱节，也多攒了一笔让晚年更从容的底气。"
+          },
+          {
+            "weight": 30,
+            "delta": { "wealth": 2, "health": -12, "mood": -2 },
+            "log": "干了一年后精力明显跟不上了，你体面地交接完最后一批工作，决定好好歇着。"
+          }
+        ]
+      }
+    ]
+  }
+]

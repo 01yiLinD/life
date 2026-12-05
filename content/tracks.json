@@ -1,0 +1,56 @@
+[
+  {
+    "id": "undergrad",
+    "name": "大学在读",
+    "yearly": { "ability": 1 },
+    "flavorPool": "study"
+  },
+  {
+    "id": "grad_school",
+    "name": "读研深造",
+    "yearly": { "ability": 2, "wealth": -1, "mood": -1 },
+    "flavorPool": "study"
+  },
+  {
+    "id": "bigtech",
+    "name": "互联网大厂",
+    "yearly": { "wealth": 3, "ability": 1, "health": -1, "bonds": -1, "mood": -1 },
+    "ageMods": [
+      { "from": 35, "yearly": { "health": -1, "mood": -1 }, "addTags": ["layoff_risk"] }
+    ],
+    "flavorPool": "bigtech"
+  },
+  {
+    "id": "civil_service",
+    "name": "体制内",
+    "yearly": { "wealth": 1, "bonds": 1, "ability": -1 },
+    "flavorPool": "civil"
+  },
+  {
+    "id": "regular_corp",
+    "name": "普通公司",
+    "yearly": { "wealth": 1 },
+    "ageMods": [
+      { "from": 38, "addTags": ["layoff_risk"] }
+    ],
+    "flavorPool": "corp"
+  },
+  {
+    "id": "small_town",
+    "name": "回乡发展",
+    "yearly": { "health": 1, "bonds": 1, "ability": -1 },
+    "flavorPool": "small_town"
+  },
+  {
+    "id": "freelance",
+    "name": "自由职业与创业",
+    "yearly": { "wealth": 2, "ability": 1, "mood": -1 },
+    "flavorPool": "freelance"
+  },
+  {
+    "id": "gap",
+    "name": "休整待业",
+    "yearly": { "wealth": -3, "health": 1 },
+    "flavorPool": "gap"
+  }
+]
