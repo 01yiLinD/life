@@ -2,7 +2,20 @@
   {
     "id": "midlife_layoff",
     "kind": "dilemma",
-    "when": { "age": [38, 45], "stages": ["midlife"], "tracks": ["bigtech", "regular_corp", "freelance"] },
+    "when": {
+      "age": [
+        38,
+        45
+      ],
+      "stages": [
+        "midlife"
+      ],
+      "tracks": [
+        "bigtech",
+        "regular_corp",
+        "freelance"
+      ]
+    },
     "weight": 75,
     "topicId": "midlife_layoff",
     "title": "组织调整的通知",
@@ -11,27 +24,55 @@
       {
         "id": "pivot_career",
         "label": "拿赔偿金，降薪转行或去更稳的中小平台",
-        "lean": { "risk": -1, "ideal": -1 },
+        "lean": {
+          "risk": -1,
+          "ideal": -1
+        },
         "outcomes": [
           {
             "weight": 55,
-            "weightBy": { "ability": 0.6 },
-            "delta": { "wealth": -2, "ability": 2, "mood": 1, "health": 2 },
-            "removeTags": ["layoff_risk"],
+            "weightBy": {
+              "ability": 0.6
+            },
+            "delta": {
+              "wealth": -2,
+              "ability": 2,
+              "mood": 1,
+              "health": 2
+            },
+            "removeTags": [
+              "layoff_risk"
+            ],
             "setTrack": "regular_corp",
             "log": "放下了过去的光环，你在一家踏实的传统企业落脚，薪水打了折，但晚上能睡着了。"
           },
           {
-            "when": { "tagsAll": ["mortgage"] },
+            "when": {
+              "tagsAll": [
+                "mortgage"
+              ]
+            },
             "weight": 45,
-            "delta": { "wealth": -10, "mood": -6, "health": -3 },
+            "delta": {
+              "wealth": -10,
+              "mood": -6,
+              "health": -3
+            },
             "setTrack": "gap",
             "log": "每个月的房贷还在扣款，简历石沉大海的那两个月，你把开销缩到了最低。"
           },
           {
-            "when": { "tagsNone": ["mortgage"] },
+            "when": {
+              "tagsNone": [
+                "mortgage"
+              ]
+            },
             "weight": 40,
-            "delta": { "wealth": -5, "mood": -2, "health": 2 },
+            "delta": {
+              "wealth": -5,
+              "mood": -2,
+              "health": 2
+            },
             "setTrack": "gap",
             "log": "好在没有房贷压着，你拿着 N+1 赔偿先喘了口气，慢慢找下一份落脚处。"
           }
@@ -40,19 +81,35 @@
       {
         "id": "go_independent",
         "label": "不再挤职场独木桥，靠手艺和人脉单干",
-        "lean": { "risk": 2, "ideal": 1 },
+        "lean": {
+          "risk": 2,
+          "ideal": 1
+        },
         "outcomes": [
           {
             "weight": 45,
-            "weightBy": { "ability": 0.6, "bonds": 0.5 },
-            "delta": { "wealth": 4, "mood": 4, "ability": 3 },
-            "removeTags": ["layoff_risk"],
+            "weightBy": {
+              "ability": 0.6,
+              "bonds": 0.5
+            },
+            "delta": {
+              "wealth": 4,
+              "mood": 4,
+              "ability": 3
+            },
+            "removeTags": [
+              "layoff_risk"
+            ],
             "setTrack": "freelance",
             "log": "靠过去积攒的老客户和口碑，你接上了几笔稳定的顾问单，走出了自己的节奏。"
           },
           {
             "weight": 55,
-            "delta": { "wealth": -8, "mood": -4, "health": -2 },
+            "delta": {
+              "wealth": -8,
+              "mood": -4,
+              "health": -2
+            },
             "setTrack": "small_town",
             "log": "单干比想象中难，你干脆调低生活成本，搬回节奏更慢的城市重新规划。"
           }
@@ -63,7 +120,15 @@
   {
     "id": "midlife_parent_illness",
     "kind": "dilemma",
-    "when": { "age": [40, 48], "stages": ["midlife"] },
+    "when": {
+      "age": [
+        40,
+        48
+      ],
+      "stages": [
+        "midlife"
+      ]
+    },
     "weight": 75,
     "topicId": "parent_illness",
     "title": "医院走廊里的电话",
@@ -72,20 +137,45 @@
       {
         "id": "personal_care",
         "label": "请假回去亲自陪护，工作先往后排",
-        "lean": { "others": 2, "away": -1 },
+        "lean": {
+          "others": 2,
+          "away": -1
+        },
         "outcomes": [
           {
-            "when": { "tagsAll": ["has_siblings"] },
+            "when": {
+              "tagsAll": [
+                "has_siblings"
+              ]
+            },
             "weight": 65,
-            "delta": { "bonds": 8, "mood": 2, "wealth": -4, "health": -3 },
-            "addTags": ["parent_ill"],
+            "delta": {
+              "bonds": 8,
+              "mood": 2,
+              "wealth": -4,
+              "health": -3
+            },
+            "addTags": [
+              "parent_ill"
+            ],
             "log": "你和兄弟姐妹轮班守在病床前，虽然折腾瘦了一圈，但一家人扛过了最难的关口。"
           },
           {
-            "when": { "tagsNone": ["has_siblings"] },
+            "when": {
+              "tagsNone": [
+                "has_siblings"
+              ]
+            },
             "weight": 65,
-            "delta": { "bonds": 7, "wealth": -6, "health": -6, "mood": -2 },
-            "addTags": ["parent_ill"],
+            "delta": {
+              "bonds": 7,
+              "wealth": -6,
+              "health": -6,
+              "mood": -2
+            },
+            "addTags": [
+              "parent_ill"
+            ],
             "log": "一个人跑检查、签字、盯输液，你在医院折叠床上熬了半个月，好在老人情况稳住了。"
           }
         ]
@@ -93,20 +183,42 @@
       {
         "id": "hire_caregiver",
         "label": "出钱请专业护工并安排好医院，周末往返探望",
-        "requires": { "stat": { "wealth": { "min": 35 } } },
+        "requires": {
+          "stat": {
+            "wealth": {
+              "min": 35
+            }
+          }
+        },
         "requiresHint": "需要物质达到「勉强维持」高段（≥35）承担护工与医疗支出",
-        "lean": { "others": 1, "ideal": -1 },
+        "lean": {
+          "others": 1,
+          "ideal": -1
+        },
         "outcomes": [
           {
             "weight": 75,
-            "delta": { "wealth": -10, "bonds": 4, "health": -2, "mood": 1 },
-            "addTags": ["parent_ill"],
+            "delta": {
+              "wealth": -10,
+              "bonds": 4,
+              "health": -2,
+              "mood": 1
+            },
+            "addTags": [
+              "parent_ill"
+            ],
             "log": "护工很细心，你每周五晚坐车回去陪两天，工作和家里勉强维持住了平衡。"
           },
           {
             "weight": 25,
-            "delta": { "wealth": -12, "bonds": 1, "mood": -3 },
-            "addTags": ["parent_ill"],
+            "delta": {
+              "wealth": -12,
+              "bonds": 1,
+              "mood": -3
+            },
+            "addTags": [
+              "parent_ill"
+            ],
             "log": "花了不少钱，老人嘴上说没关系，但每次你临走时，眼神里还是藏不住失落。"
           }
         ]
@@ -116,7 +228,15 @@
   {
     "id": "midlife_health_alarm",
     "kind": "dilemma",
-    "when": { "age": [42, 49], "stages": ["midlife"] },
+    "when": {
+      "age": [
+        42,
+        49
+      ],
+      "stages": [
+        "midlife"
+      ]
+    },
     "weight": 70,
     "topicId": "health_alarm",
     "title": "体检报告上的红字",
@@ -125,17 +245,31 @@
       {
         "id": "treat_and_slow",
         "label": "立刻听医嘱治疗、戒掉熬夜，把生活节奏降下来",
-        "lean": { "risk": -2, "ideal": 1 },
+        "lean": {
+          "risk": -2,
+          "ideal": 1
+        },
         "outcomes": [
           {
             "weight": 75,
-            "weightBy": { "health": 0.4, "wealth": 0.3 },
-            "delta": { "health": 10, "mood": 4, "wealth": -5 },
+            "weightBy": {
+              "health": 0.4,
+              "wealth": 0.3
+            },
+            "delta": {
+              "health": 10,
+              "mood": 4,
+              "wealth": -5
+            },
             "log": "你停掉了一切无意义的应酬，按时吃药复查，一年后各项指标慢慢回到了安全线。"
           },
           {
             "weight": 25,
-            "delta": { "health": -10, "wealth": -8, "mood": -4 },
+            "delta": {
+              "health": -10,
+              "wealth": -8,
+              "mood": -4
+            },
             "log": "恢复比预想中慢，你不得不长期服药并减少工作强度，但也真正学会了敬畏身体。"
           }
         ]
@@ -143,18 +277,329 @@
       {
         "id": "drag_on",
         "label": "手里正值关键期，先吃药顶着，过阵子再说",
-        "lean": { "risk": 2, "ideal": -1 },
+        "lean": {
+          "risk": 2,
+          "ideal": -1
+        },
         "outcomes": [
           {
             "weight": 50,
-            "weightBy": { "health": 0.5 },
-            "delta": { "wealth": 4, "health": -14, "mood": -3 },
+            "weightBy": {
+              "health": 0.5
+            },
+            "delta": {
+              "wealth": 4,
+              "health": -14,
+              "mood": -3
+            },
             "log": "这一年勉强扛过去了，但你明显感觉到精力不如从前，爬两层楼就会喘。"
           },
           {
             "weight": 50,
-            "delta": { "health": -28, "wealth": -8, "mood": -6 },
+            "delta": {
+              "health": -28,
+              "wealth": -8,
+              "mood": -6
+            },
             "log": "病情在年底突然加重，你被送进医院住了很长一段时间，一切计划被迫按下暂停键。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_tech_mentor",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        38,
+        49
+      ],
+      "stages": [
+        "midlife"
+      ],
+      "tracks": [
+        "bigtech"
+      ]
+    },
+    "weight": 60,
+    "topicId": "midlife_layoff",
+    "title": "把经验交出去",
+    "body": "团队来了几位新人。你能继续独自处理难题，也可以花时间把经验写下来。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "整理交接文档，带新人",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你开始把口头经验写成步骤，新人逐渐接得住工作。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你开始把口头经验写成步骤，新人逐渐接得住工作。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "继续承担核心任务",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你保住了熟悉的工作，也感到很难抽身休息。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你保住了熟悉的工作，也感到很难抽身休息。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_civil_care",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        38,
+        49
+      ],
+      "stages": [
+        "midlife"
+      ],
+      "tracks": [
+        "civil_service"
+      ]
+    },
+    "weight": 60,
+    "topicId": "parent_illness",
+    "title": "请假与交接",
+    "body": "家人需要陪诊，单位也到了忙的时候。你把医院的预约时间和工作表放在一起。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "正式请假并做好交接",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你把材料交给同事，按约陪家人去了医院。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你把材料交给同事，按约陪家人去了医院。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "请家人轮流分担",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你们列出陪诊顺序，工作间隙保持联系。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你们列出陪诊顺序，工作间隙保持联系。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_free_partner",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        38,
+        49
+      ],
+      "stages": [
+        "midlife"
+      ],
+      "tracks": [
+        "freelance"
+      ]
+    },
+    "weight": 60,
+    "topicId": "side_hustle",
+    "title": "一个人接不完的项目",
+    "body": "两个项目撞在同一周交付。同行愿意合作，但你需要把部分收入和决定权交出去。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "找同行分工",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你把任务拆开，第一次认真讨论共同交付的边界。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你把任务拆开，第一次认真讨论共同交付的边界。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "缩小接单范围",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你推迟了一个项目，把精力留给能完成的部分。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你推迟了一个项目，把精力留给能完成的部分。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_only_care",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        38,
+        49
+      ],
+      "stages": [
+        "midlife"
+      ],
+      "origin": {
+        "familyTag": [
+          "only_child"
+        ]
+      }
+    },
+    "weight": 60,
+    "topicId": "parent_illness",
+    "title": "照护的备用安排",
+    "body": "父母的联系名单上只有你的号码。你想找一个自己不在场时也能搭手的人。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "与亲友商量备用安排",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你留下了联系方式和就医材料，遇事时多了一条路。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你留下了联系方式和就医材料，遇事时多了一条路。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "先调整自己的工作时间",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你腾出固定的时间回家，也开始留意自己的疲惫。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你腾出固定的时间回家，也开始留意自己的疲惫。事情没有完全按计划进行，你还需要继续调整。"
           }
         ]
       }

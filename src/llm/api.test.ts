@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { searchTopicWithFallback } from '@/zhihu/search';
 import { POST as askPost } from '@/app/api/ask/route';
 import { POST as memoirPost } from '@/app/api/memoir/route';
 import { POST as reviewPost } from '@/app/api/review/route';
@@ -11,6 +12,11 @@ import {
 import { sanitizeInlineCitations } from './client';
 
 describe('API routes & graceful degradation (zero env vars)', () => {
+  beforeEach(() => {
+    vi.stubEnv('LLM_API_KEY', '');
+    vi.stubEnv('ZHIHU_ACCESS_SECRET', '');
+  });
+  afterEach(() => vi.unstubAllEnvs());
   const content = loadContent();
   const sampleState = createInitialLifeState({
     seed: 1001,
@@ -24,6 +30,13 @@ describe('API routes & graceful degradation (zero env vars)', () => {
     },
     allocation: { health: 3, ability: 3, mood: 3, bonds: 3 },
     content,
+  });
+
+  it('keeps empty-source fallback honest independently of curated content', async () => {
+    const result = await searchTopicWithFallback({
+      topic: { ...content.topics[0], sources: [] }, hometownLabel: '县城',
+    });
+    expect(result).toEqual({ sources: [], tier: 'empty' });
   });
 
   it('sanitizes out-of-range inline citations', () => {
@@ -68,7 +81,7 @@ describe('API routes & graceful degradation (zero env vars)', () => {
     expect(data.memoir.farewell.length).toBeGreaterThan(0);
   });
 
-  it('POST /api/ask degrades cleanly to tier 4 empty without fabricating sources', async () => {
+  it('POST /api/ask returns exact curated sources without credentials', async () => {
     const req = new Request('http://localhost/api/ask', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -87,8 +100,7 @@ describe('API routes & graceful degradation (zero env vars)', () => {
       sources: unknown[];
       tier: string;
     };
-    expect(data.sources).toEqual([]);
-    expect(data.tier).toBe('empty');
-    expect(data.text).not.toMatch(/\[\d+\]/);
+    expect(data.sources).toEqual(content.topics.find((topic) => topic.id === 'kaoyan_or_job')!.sources);
+    expect(data.tier).toBe('offline');
   });
 });

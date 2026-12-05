@@ -11,6 +11,11 @@ import {
 import type { Focus, Origin, StatKey } from '../src/engine';
 
 const content = loadContent();
+const batchSize = Number(process.argv[2] ?? 600);
+const seedOffset = Number(process.argv[3] ?? 0);
+if (!Number.isInteger(batchSize) || batchSize < 1 || !Number.isInteger(seedOffset)) {
+  throw new Error('Usage: pnpm simulate [positive batch size] [integer seed offset]');
+}
 const FOCUSES: Focus[] = ['grow', 'career', 'family', 'health', 'enjoy'];
 
 function simulateOne(seed: number, fixedOrigin?: Origin) {
@@ -65,7 +70,7 @@ function summarizeBatch(label: string, count: number, fixedOrigin?: Origin) {
   const eventCounts = new Map<string, number>();
 
   for (let i = 1; i <= count; i += 1) {
-    const state = simulateOne(i * 7919 + 13, fixedOrigin);
+    const state = simulateOne(i * 7919 + 13 + seedOffset, fixedOrigin);
     if (state.ended?.reason === 'health') earlyEndings += 1;
     totalDecisions += state.decisions.length;
     for (const key of STAT_KEYS) {
@@ -97,7 +102,7 @@ function summarizeBatch(label: string, count: number, fixedOrigin?: Origin) {
   }
 }
 
-summarizeBatch('加权随机起点', 600);
+summarizeBatch('加权随机起点', batchSize);
 summarizeBatch('极端起点：农村 + 拮据', 150, {
   hometown: 'village',
   family: 'poor',

@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import type { KanshanMood } from '@/engine/types';
 
 interface KanshanAvatarProps {
@@ -25,6 +28,9 @@ const SIZE_CLASS = {
  */
 export function KanshanAvatar({ mood = 'calm', size = 'md' }: KanshanAvatarProps) {
   const meta = MOOD_META[mood];
+  const [loadedMood, setLoadedMood] = useState<KanshanMood | null>(null);
+  // Official files only: /kanshan/{calm,thinking,warm,wry,concerned}.png
+  const imageReady = loadedMood === mood;
 
   return (
     <div
@@ -32,7 +38,12 @@ export function KanshanAvatar({ mood = 'calm', size = 'md' }: KanshanAvatarProps
       title={`刘看山 · ${meta.label}`}
       aria-label={`刘看山（${meta.label}）`}
     >
-      <svg viewBox="0 0 60 60" className="h-[82%] w-[82%]" fill="none">
+      {/* Keep the SVG underneath until the official image has loaded. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img key={mood} src={`/kanshan/${mood}.png`} alt=""
+        onLoad={() => setLoadedMood(mood)} onError={() => setLoadedMood(null)}
+        className={`absolute inset-0 h-full w-full rounded-full object-contain transition-opacity duration-200 ${imageReady ? 'opacity-100' : 'opacity-0'}`} />
+      <svg style={{ opacity: imageReady ? 0 : 1, transition: 'opacity 200ms' }} viewBox="0 0 60 60" className="h-[82%] w-[82%]" fill="none">
         {/* Ears */}
         <path d="M16 25 L13 10 L26 18 Z" fill="#ffffff" stroke="#1c1917" strokeWidth="2" strokeLinejoin="round" />
         <path d="M44 25 L47 10 L34 18 Z" fill="#ffffff" stroke="#1c1917" strokeWidth="2" strokeLinejoin="round" />

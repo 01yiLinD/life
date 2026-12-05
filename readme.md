@@ -74,3 +74,28 @@ pnpm simulate                # 批量模拟人生，检查数值分布
 - 刘看山形象由知乎提供，仅用于本次黑客松，不作商业用途。
 - 玩法灵感来自《80 亿分之 1》（[1in8b.life](https://1in8b.life/)），本项目为独立实现，未使用其代码与数据。
 - 相关链接：[参赛指南](https://hackathon-s3.event.zhihu.com/) · [知乎数据开放平台](https://developer.zhihu.com/)
+
+### 少量检索真实来源
+
+在 `.env.local` 配置 `ZHIHU_ACCESS_SECRET`（不要提交密钥），然后运行：
+
+```bash
+pnpm exec tsx scripts/find-sources.ts <topicId> [queryIndex]
+```
+
+不带参数会列出议题 ID。每次仅请求指定议题的一条关键词、最多 5 条结果；可将输出重定向至 `/tmp/life-sources.json` 供人工筛选。遇到 30001 立即停止，不重试。脚本不修改 `topics.json`；摘录只能取返回的 ContentText（仅去掉 em 高亮），保留原始 URL 的 UTM；匿名作者写「知乎用户」，同一回答不能跨议题复用。
+
+### 刘看山素材与分享卡
+
+仅使用获授权的官方素材。将对应表情 PNG 放入 `public/kanshan/`：`calm.png`、`thinking.png`、`warm.png`、`wry.png`、`concerned.png`。这是应用现有表情的文件映射约定，不代表官方素材包一定提供这些表情；缺少对应素材时保留 SVG。图片加载完成后淡入，缺失或失败自动回退。
+
+人生手记中的「保存分享卡图片」由浏览器 Canvas 生成 PNG，不上传。勾选隐藏开关时不绘制家境、家庭标签，并以固定结语替代可能包含底牌信息的生成文案。
+
+### 本地验收与上游联通
+
+1. `.env.local` 填写 `ZHIHU_ACCESS_SECRET`、`LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`；BASE_URL 是兼容接口的基础路径（通常以 `/v1` 结束），程序追加 `/chat/completions`。修改后重启 `pnpm dev`。
+2. 执行 `pnpm exec tsx scripts/check-integrations.ts http://localhost:3000`（以终端实际端口为准）。它使用虚拟起点，进行一次搜索/问看山和一次阶段复盘，会消耗少量上游额度。`realtime_specific`/`realtime_broad` 才表示实时搜索成功，`复盘来源: llm` 才表示 LLM 通过了格式校验；`offline`/`fallback` 是降级，不能当作联通成功。
+3. 浏览器走完一局：22 岁完成毕业选择后看复盘是否包含该选择；4× 速跨阶段等待时年龄应停住且快进不可用；继续复盘后应恢复。终局分别勾选/取消隐藏开关下载 PNG，检查中文、年龄格、家境标签是否正确；无官方图片时应看到 SVG。
+4. `pnpm lint && pnpm typecheck && pnpm test && pnpm build`；可用 `pnpm simulate 5000 997` 扩大样本并更换种子偏移。
+
+`.env.local` 不应进入 git。开发服务器可能自动改用 3001 等端口，请按终端输出访问。

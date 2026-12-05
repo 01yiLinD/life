@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { downloadShareCard } from '@/lib/share-card';
 import { loadContent } from '@/content';
 import {
   buildMemoirPayload,
@@ -28,6 +29,8 @@ export default function MemoirPage() {
   const [state, setState] = useState<LifeState | null>(null);
   const [memoir, setMemoir] = useState<Memoir | null>(null);
   const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState('');
   const [hideSensitive, setHideSensitive] = useState(false);
 
   useEffect(() => {
@@ -106,6 +109,25 @@ export default function MemoirPage() {
     'late',
   ];
 
+  const handleExport = async () => {
+    setExporting(true);
+    setExportError('');
+    try {
+      await downloadShareCard({
+        name: state.name,
+        details: [`${state.origin.cohort} 届`, hometownLabel, genderLabel,
+          ...(!hideSensitive ? [`${familyLabel}家庭`, familyTagLabel] : [])],
+        texture: texture.name,
+        // Generated prose may mention private origin details, so omit it in private mode.
+        closing: hideSensitive ? '走过的每一年，都留下了自己的选择。' : memoir.epitaph,
+        yearly: state.yearly,
+        finalAge,
+      });
+    } catch {
+      setExportError('图片保存失败，请重试或换一个浏览器。');
+    } finally { setExporting(false); }
+  };
+
   const hasAnyCuratedSource = payload.sources.length > 0;
 
   return (
@@ -167,6 +189,12 @@ export default function MemoirPage() {
         <div className="mb-5">
           <LifeMap state={state} />
         </div>
+
+        <button type="button" onClick={handleExport} disabled={exporting}
+          className="mb-4 rounded-lg bg-stone-900 px-4 py-2 text-sm text-white disabled:opacity-50">
+          {exporting ? '正在生成图片…' : '保存分享卡图片'}
+        </button>
+        {exportError && <p role="alert" className="mb-3 text-sm text-red-700">{exportError}</p>}
 
         {/* 4-Axis Life Texture */}
         <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4">

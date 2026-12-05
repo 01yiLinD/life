@@ -53,6 +53,7 @@ export default function LifePage() {
   const [paused, setPaused] = useState(false);
   const [speed, setSpeed] = useState<Speed>(1);
   const [activeEvent, setActiveEvent] = useState<LifeEvent | null>(null);
+  const [reviewLoading, setReviewLoading] = useState(false);
   const [pendingReview, setPendingReview] = useState<{
     stage: StageId;
     review: StageReview;
@@ -107,10 +108,10 @@ export default function LifePage() {
     if (!state || state.ended) return;
     const stageDef = content.stages.find((s) => s.id === state.stage);
     if (!stageDef || state.stage === 'late') return;
-    if (state.age === stageDef.ageRange[1]) {
+    if (state.age === stageDef.ageRange[1] && !activeEvent) {
       void fetchStageReview(state, state.stage);
     }
-  }, [state, content.stages, fetchStageReview]);
+  }, [state, activeEvent, content.stages, fetchStageReview]);
 
   const stepOneYear = useCallback(
     (current: LifeState) => {
@@ -128,8 +129,10 @@ export default function LifePage() {
 
       if (result.happenings.stageEnded) {
         const endedStage = result.happenings.stageEnded;
+        setReviewLoading(true);
         void fetchStageReview(result.state, endedStage).then((review) => {
           setPendingReview({ stage: endedStage, review });
+          setReviewLoading(false);
         });
         return { stopped: true };
       }
@@ -146,7 +149,7 @@ export default function LifePage() {
 
   // Auto-advance timer
   useEffect(() => {
-    if (!state || state.ended || paused || activeEvent || pendingReview) {
+    if (!state || state.ended || paused || activeEvent || pendingReview || reviewLoading) {
       return;
     }
     const timer = window.setTimeout(() => {
@@ -154,10 +157,10 @@ export default function LifePage() {
     }, SPEED_MS[speed]);
 
     return () => window.clearTimeout(timer);
-  }, [state, paused, speed, activeEvent, pendingReview, stepOneYear]);
+  }, [state, paused, speed, activeEvent, pendingReview, reviewLoading, stepOneYear]);
 
   const handleFastForward = () => {
-    if (!state || state.ended || activeEvent || pendingReview) return;
+    if (!state || state.ended || activeEvent || pendingReview || reviewLoading) return;
     let cur = state;
     for (let i = 0; i < 15; i += 1) {
       const res = stepOneYear(cur);
@@ -373,6 +376,7 @@ export default function LifePage() {
             <button
               type="button"
               onClick={handleFastForward}
+              disabled={!!activeEvent || !!pendingReview || reviewLoading || !!state.ended}
               className="cursor-pointer rounded-lg bg-stone-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-stone-800"
             >
               快进到下一抉择 →
@@ -387,6 +391,8 @@ export default function LifePage() {
           </div>
         </div>
       </section>
+
+      {reviewLoading && <p role="status" className="mt-3 text-sm text-stone-500">看山正在整理这一段经历，时间暂时停下。</p>}
 
       {/* Modals */}
       {activeEvent && (

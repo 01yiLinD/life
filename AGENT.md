@@ -92,3 +92,6 @@ Next.js（App Router）+ TypeScript（strict）+ Tailwind + zod + vitest，包�
 - 知乎数据开放平台：<https://developer.zhihu.com/>（Access Secret 与用量：`/profile`）
 - 官方 Skill：<https://developer-cdn.zhihu.com/zhihu-cli/releases/stable/skill/zhihu-cli-skill.zip>
 - 玩法参考：<https://1in8b.life/zh-hans/>（闭源，只参考公开的交互方式）
+
+离线检索命令：`pnpm exec tsx scripts/find-sources.ts <topicId> [queryIndex]`，读取环境变量或 `.env.local`，每次只查一条关键词，输出候选供人工筛选，不自动入库。
+验证辅助：`pnpm simulate [样本数] [种子偏移]`；本地服务启动后用 `pnpm exec tsx scripts/check-integrations.ts [本地服务URL]` 检查真实搜索与 LLM 返回状态，使用虚拟起点，会消耗少量上游额度。

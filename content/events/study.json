@@ -2,7 +2,15 @@
   {
     "id": "study_major",
     "kind": "milestone",
-    "when": { "age": [19, 19], "stages": ["study"] },
+    "when": {
+      "age": [
+        19,
+        19
+      ],
+      "stages": [
+        "study"
+      ]
+    },
     "weight": 100,
     "topicId": "major_choice",
     "title": "专业与方向",
@@ -11,18 +19,32 @@
       {
         "id": "practical_major",
         "label": "转向更好找工作的实用方向",
-        "lean": { "ideal": -2, "risk": -1 },
+        "lean": {
+          "ideal": -2,
+          "risk": -1
+        },
         "outcomes": [
           {
             "weight": 60,
-            "weightBy": { "ability": 0.6 },
-            "delta": { "ability": 5, "wealth": 2, "mood": -1 },
-            "addTags": ["practical_major"],
+            "weightBy": {
+              "ability": 0.6
+            },
+            "delta": {
+              "ability": 5,
+              "wealth": 2,
+              "mood": -1
+            },
+            "addTags": [
+              "practical_major"
+            ],
             "log": "你转去了就业面更宽的方向，课业很重，但心里踏实了不少。"
           },
           {
             "weight": 40,
-            "delta": { "ability": 2, "mood": -3 },
+            "delta": {
+              "ability": 2,
+              "mood": -3
+            },
             "log": "转专业没排上队，你只好靠自学和辅修往实用方向靠。"
           }
         ]
@@ -30,18 +52,32 @@
       {
         "id": "keep_interest",
         "label": "留在自己真正感兴趣的领域",
-        "lean": { "ideal": 2, "risk": 1 },
+        "lean": {
+          "ideal": 2,
+          "risk": 1
+        },
         "outcomes": [
           {
             "weight": 55,
-            "weightBy": { "mood": 0.4, "ability": 0.3 },
-            "delta": { "ability": 4, "mood": 5 },
-            "addTags": ["interest_major"],
+            "weightBy": {
+              "mood": 0.4,
+              "ability": 0.3
+            },
+            "delta": {
+              "ability": 4,
+              "mood": 5
+            },
+            "addTags": [
+              "interest_major"
+            ],
             "log": "你在自己喜欢的课上读得很深，虽然偶尔还是会担心毕业去向。"
           },
           {
             "weight": 45,
-            "delta": { "mood": 2, "ability": 1 },
+            "delta": {
+              "mood": 2,
+              "ability": 1
+            },
             "log": "兴趣还在，但到大二下学期，你开始感受到现实和热情之间的缝隙。"
           }
         ]
@@ -49,18 +85,39 @@
       {
         "id": "family_advice",
         "label": "按家里熟悉的体制与稳妥路径准备",
-        "visibleWhen": { "origin": { "familyTag": ["parents_civil", "parents_business"] } },
-        "lean": { "risk": -2, "others": 1, "away": -1 },
+        "visibleWhen": {
+          "origin": {
+            "familyTag": [
+              "parents_civil",
+              "parents_business"
+            ]
+          }
+        },
+        "lean": {
+          "risk": -2,
+          "others": 1,
+          "away": -1
+        },
         "outcomes": [
           {
             "weight": 70,
-            "delta": { "bonds": 4, "wealth": 2, "ability": 2 },
-            "addTags": ["family_guided"],
+            "delta": {
+              "bonds": 4,
+              "wealth": 2,
+              "ability": 2
+            },
+            "addTags": [
+              "family_guided"
+            ],
             "log": "你和家里长谈了一次，把选课和实习都往家里熟悉的路线靠拢。"
           },
           {
             "weight": 30,
-            "delta": { "bonds": 1, "mood": -2, "ability": 2 },
+            "delta": {
+              "bonds": 1,
+              "mood": -2,
+              "ability": 2
+            },
             "log": "你照着家里的建议走了一步，稳妥是稳妥，只是偶尔觉得少了点自己的主意。"
           }
         ]
@@ -70,7 +127,15 @@
   {
     "id": "study_campus_love",
     "kind": "dilemma",
-    "when": { "age": [20, 21], "stages": ["study"] },
+    "when": {
+      "age": [
+        20,
+        21
+      ],
+      "stages": [
+        "study"
+      ]
+    },
     "weight": 60,
     "topicId": "campus_love",
     "title": "一段认真起来的感情",
@@ -79,18 +144,32 @@
       {
         "id": "invest_relationship",
         "label": "认真投入，把彼此放进未来的计划里",
-        "lean": { "others": 2, "ideal": 1 },
+        "lean": {
+          "others": 2,
+          "ideal": 1
+        },
         "outcomes": [
           {
             "weight": 55,
-            "weightBy": { "bonds": 0.6 },
-            "delta": { "bonds": 8, "mood": 6, "ability": -1 },
-            "addTags": ["in_relationship"],
+            "weightBy": {
+              "bonds": 0.6
+            },
+            "delta": {
+              "bonds": 8,
+              "mood": 6,
+              "ability": -1
+            },
+            "addTags": [
+              "in_relationship"
+            ],
             "log": "你们一起熬过了几个最焦虑的学期，彼此成了这几年最稳的依靠。"
           },
           {
             "weight": 45,
-            "delta": { "bonds": 2, "mood": -4 },
+            "delta": {
+              "bonds": 2,
+              "mood": -4
+            },
             "log": "临近毕业，城市和节奏的分歧还是摊开了，你们体面地各走各路。"
           }
         ]
@@ -98,11 +177,18 @@
       {
         "id": "focus_self",
         "label": "保持克制，先顾好自己的学业和出路",
-        "lean": { "others": -2, "ideal": -1 },
+        "lean": {
+          "others": -2,
+          "ideal": -1
+        },
         "outcomes": [
           {
             "weight": 100,
-            "delta": { "ability": 5, "mood": -2, "bonds": -2 },
+            "delta": {
+              "ability": 5,
+              "mood": -2,
+              "bonds": -2
+            },
             "log": "你把精力收回了成绩单和实习简历上，偶尔路过旧教学楼会停顿两秒。"
           }
         ]
@@ -112,7 +198,15 @@
   {
     "id": "study_graduation",
     "kind": "milestone",
-    "when": { "age": [22, 22], "stages": ["study"] },
+    "when": {
+      "age": [
+        22,
+        22
+      ],
+      "stages": [
+        "study"
+      ]
+    },
     "weight": 100,
     "topicId": "kaoyan_or_job",
     "title": "毕业分岔口",
@@ -121,20 +215,38 @@
       {
         "id": "go_bigtech",
         "label": "投简历，去大城市冲一线公司",
-        "lean": { "risk": 2, "away": 2, "ideal": -1 },
+        "lean": {
+          "risk": 2,
+          "away": 2,
+          "ideal": -1
+        },
         "outcomes": [
           {
             "weight": 40,
-            "weightBy": { "ability": 0.9 },
-            "delta": { "wealth": 6, "ability": 4, "health": -3 },
-            "addTags": ["left_hometown"],
+            "weightBy": {
+              "ability": 0.9
+            },
+            "delta": {
+              "wealth": 6,
+              "ability": 4,
+              "health": -3
+            },
+            "addTags": [
+              "left_hometown"
+            ],
             "setTrack": "bigtech",
             "log": "几轮面试下来，你拿到了互联网大厂的录用通知，拖着箱子去了大城市。"
           },
           {
             "weight": 55,
-            "delta": { "wealth": 2, "ability": 2, "mood": -2 },
-            "addTags": ["left_hometown"],
+            "delta": {
+              "wealth": 2,
+              "ability": 2,
+              "mood": -2
+            },
+            "addTags": [
+              "left_hometown"
+            ],
             "setTrack": "regular_corp",
             "log": "大厂终面差了一点运气，你先签了一家普通公司，打算干两年再找机会跳。"
           }
@@ -143,26 +255,56 @@
       {
         "id": "go_kaoyan",
         "label": "考研深造，多给自己两三年时间",
-        "lean": { "ideal": 1, "risk": 1 },
+        "lean": {
+          "ideal": 1,
+          "risk": 1
+        },
         "outcomes": [
           {
             "weight": 35,
-            "weightBy": { "ability": 0.8 },
-            "delta": { "ability": 6, "wealth": -3, "mood": 3 },
+            "weightBy": {
+              "ability": 0.8
+            },
+            "delta": {
+              "ability": 6,
+              "wealth": -3,
+              "mood": 3
+            },
             "setTrack": "grad_school",
             "log": "复试名单公布那天，你在走廊里站了很久——你如愿考上了研究生。"
           },
           {
-            "when": { "origin": { "family": ["comfortable", "wealthy"] } },
+            "when": {
+              "origin": {
+                "family": [
+                  "comfortable",
+                  "wealthy"
+                ]
+              }
+            },
             "weight": 30,
-            "delta": { "wealth": -4, "mood": -2, "bonds": 2 },
+            "delta": {
+              "wealth": -4,
+              "mood": -2,
+              "bonds": 2
+            },
             "setTrack": "gap",
             "log": "初试差了几分，家里表示能支持你再缓一年调整方向。"
           },
           {
-            "when": { "origin": { "family": ["poor", "normal"] } },
+            "when": {
+              "origin": {
+                "family": [
+                  "poor",
+                  "normal"
+                ]
+              }
+            },
             "weight": 35,
-            "delta": { "mood": -4, "ability": 2 },
+            "delta": {
+              "mood": -4,
+              "ability": 2
+            },
             "setTrack": "regular_corp",
             "log": "没过分数线，权衡家里的开销后，你很快转去春招签了一份工作。"
           }
@@ -171,20 +313,258 @@
       {
         "id": "go_civil_or_home",
         "label": "备考体制内，或回{hometown}周边找份稳妥工作",
-        "lean": { "risk": -2, "away": -2, "others": 1 },
+        "lean": {
+          "risk": -2,
+          "away": -2,
+          "others": 1
+        },
         "outcomes": [
           {
             "weight": 42,
-            "weightBy": { "ability": 0.7 },
-            "delta": { "mood": 4, "bonds": 4, "wealth": 2 },
+            "weightBy": {
+              "ability": 0.7
+            },
+            "delta": {
+              "mood": 4,
+              "bonds": 4,
+              "wealth": 2
+            },
             "setTrack": "civil_service",
             "log": "笔试面试一路过关，你进了体制内单位，家里长辈终于放下了心。"
           },
           {
             "weight": 58,
-            "delta": { "bonds": 5, "mood": 1, "wealth": 0 },
+            "delta": {
+              "bonds": 5,
+              "mood": 1,
+              "wealth": 0
+            },
             "setTrack": "small_town",
             "log": "公考差了两名，你先回到{hometown}周边落脚工作，日子比想象中慢半拍。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "study_aid",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        19,
+        21
+      ],
+      "stages": [
+        "study"
+      ],
+      "origin": {
+        "family": [
+          "poor"
+        ]
+      }
+    },
+    "weight": 60,
+    "topicId": "major_choice",
+    "title": "生活费的缺口",
+    "body": "下学期的住宿费还没凑齐。辅导员递来勤工助学的表格，实验室也在招晚班助手。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "申请勤工助学岗位",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你排好了值班表，生活费有了着落，但自习时间少了一些。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你排好了值班表，生活费有了着落，但自习时间少了一些。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "先申请助学金，保留学习时间",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你整理材料交给辅导员，等通知的日子里把开销记得更细。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你整理材料交给辅导员，等通知的日子里把开销记得更细。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "study_siblings",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        19,
+        21
+      ],
+      "stages": [
+        "study"
+      ],
+      "origin": {
+        "family": [
+          "poor",
+          "normal"
+        ]
+      }
+    },
+    "weight": 60,
+    "topicId": "kaoyan_or_job",
+    "title": "家里的那通电话",
+    "body": "家里问起毕业后多久能有收入。你原本想继续读书，现在需要把这笔账讲清楚。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "谈好期限，再准备升学",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你和家人约定先试一年，往后的安排等结果出来再谈。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你和家人约定先试一年，往后的安排等结果出来再谈。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "先找能养活自己的工作",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你开始整理简历，读书的计划暂时留在笔记本里。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你开始整理简历，读书的计划暂时留在笔记本里。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "study_distance",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        19,
+        21
+      ],
+      "stages": [
+        "study"
+      ]
+    },
+    "weight": 60,
+    "topicId": "campus_love",
+    "title": "两张不同城市的车票",
+    "body": "暑假快结束了，你和相处很久的人要去不同城市实习。联系的时间需要重新商量。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "约定固定联系的时间",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你们把各自的安排摊开，留出了每周说话的时间。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你们把各自的安排摊开，留出了每周说话的时间。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "先各自把实习做好",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你们减少了临时的邀约，关系也慢慢换了一种节奏。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你们减少了临时的邀约，关系也慢慢换了一种节奏。事情没有完全按计划进行，你还需要继续调整。"
           }
         ]
       }

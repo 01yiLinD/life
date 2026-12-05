@@ -2,7 +2,15 @@
   {
     "id": "late_parent_farewell",
     "kind": "dilemma",
-    "when": { "age": [51, 56], "stages": ["late"] },
+    "when": {
+      "age": [
+        51,
+        56
+      ],
+      "stages": [
+        "late"
+      ]
+    },
     "weight": 75,
     "topicId": "parent_farewell",
     "title": "人生的最后一课",
@@ -11,12 +19,21 @@
       {
         "id": "stay_and_mourn",
         "label": "在老屋多待些日子，把旧物和心绪慢慢理清",
-        "lean": { "others": 1, "away": -1 },
+        "lean": {
+          "others": 1,
+          "away": -1
+        },
         "outcomes": [
           {
             "weight": 100,
-            "delta": { "mood": -3, "bonds": 4, "health": -1 },
-            "removeTags": ["parent_ill"],
+            "delta": {
+              "mood": -3,
+              "bonds": 4,
+              "health": -1
+            },
+            "removeTags": [
+              "parent_ill"
+            ],
             "log": "你在老屋住了两周，把相册重新装订好。难过还在，但心里多了份平静。"
           }
         ]
@@ -24,12 +41,21 @@
       {
         "id": "return_routine",
         "label": "把思念收进心里，尽快回到日常秩序里照顾好眼前的人",
-        "lean": { "others": 1, "ideal": -1 },
+        "lean": {
+          "others": 1,
+          "ideal": -1
+        },
         "outcomes": [
           {
             "weight": 100,
-            "delta": { "mood": -4, "bonds": 3, "ability": 1 },
-            "removeTags": ["parent_ill"],
+            "delta": {
+              "mood": -4,
+              "bonds": 3,
+              "ability": 1
+            },
+            "removeTags": [
+              "parent_ill"
+            ],
             "log": "回到日常后，你更加珍惜每一次家庭聚餐，也更明白时间留不住任何人。"
           }
         ]
@@ -39,7 +65,15 @@
   {
     "id": "late_empty_nest",
     "kind": "dilemma",
-    "when": { "age": [52, 57], "stages": ["late"] },
+    "when": {
+      "age": [
+        52,
+        57
+      ],
+      "stages": [
+        "late"
+      ]
+    },
     "weight": 65,
     "topicId": "empty_nest",
     "title": "屋子忽然安静下来",
@@ -48,11 +82,18 @@
       {
         "id": "new_hobby",
         "label": "拾起搁置多年的爱好，去学点和赚钱无关的事",
-        "lean": { "ideal": 2, "others": -1 },
+        "lean": {
+          "ideal": 2,
+          "others": -1
+        },
         "outcomes": [
           {
             "weight": 100,
-            "delta": { "mood": 8, "health": 4, "bonds": 3 },
+            "delta": {
+              "mood": 8,
+              "health": 4,
+              "bonds": 3
+            },
             "log": "你加入了公园的徒步队和读书小组，认识了几个只聊生活不聊职级的新朋友。"
           }
         ]
@@ -60,11 +101,18 @@
       {
         "id": "more_family_time",
         "label": "把重心放在伴侣、亲友和老朋友的走动上",
-        "lean": { "others": 2, "away": -1 },
+        "lean": {
+          "others": 2,
+          "away": -1
+        },
         "outcomes": [
           {
             "weight": 100,
-            "delta": { "bonds": 8, "mood": 6, "health": 2 },
+            "delta": {
+              "bonds": 8,
+              "mood": 6,
+              "health": 2
+            },
             "log": "你和老友约着一年见两次面，家里餐桌上的话又多了起来。"
           }
         ]
@@ -74,7 +122,15 @@
   {
     "id": "late_retire_choice",
     "kind": "dilemma",
-    "when": { "age": [55, 59], "stages": ["late"] },
+    "when": {
+      "age": [
+        55,
+        59
+      ],
+      "stages": [
+        "late"
+      ]
+    },
     "weight": 75,
     "topicId": "retire_or_return",
     "title": "临近六十岁的去留",
@@ -83,13 +139,27 @@
       {
         "id": "early_retire",
         "label": "知足停步，提前过上慢节奏的退休生活",
-        "requires": { "stat": { "wealth": { "min": 42 } } },
+        "requires": {
+          "stat": {
+            "wealth": {
+              "min": 42
+            }
+          }
+        },
         "requiresHint": "需要物质达到「小有积蓄」（≥42）支撑提前退休",
-        "lean": { "risk": -1, "ideal": 1 },
+        "lean": {
+          "risk": -1,
+          "ideal": 1
+        },
         "outcomes": [
           {
             "weight": 100,
-            "delta": { "health": 6, "mood": 8, "bonds": 4, "wealth": -4 },
+            "delta": {
+              "health": 6,
+              "mood": 8,
+              "bonds": 4,
+              "wealth": -4
+            },
             "setTrack": "small_town",
             "log": "你退出了最后几个工作群，把闹钟关掉，开始按自己的节气过日子。"
           }
@@ -98,18 +168,173 @@
       {
         "id": "keep_working",
         "label": "趁身体还行，做些低强度的返聘或顾问工作",
-        "lean": { "risk": 0, "ideal": -1 },
+        "lean": {
+          "risk": 0,
+          "ideal": -1
+        },
         "outcomes": [
           {
             "weight": 70,
-            "weightBy": { "health": 0.5 },
-            "delta": { "wealth": 5, "mood": 3, "health": -3 },
+            "weightBy": {
+              "health": 0.5
+            },
+            "delta": {
+              "wealth": 5,
+              "mood": 3,
+              "health": -3
+            },
             "log": "每周只工作三天，既没和社会脱节，也多攒了一笔让晚年更从容的底气。"
           },
           {
             "weight": 30,
-            "delta": { "wealth": 2, "health": -12, "mood": -2 },
+            "delta": {
+              "wealth": 2,
+              "health": -12,
+              "mood": -2
+            },
             "log": "干了一年后精力明显跟不上了，你体面地交接完最后一批工作，决定好好歇着。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "late_friends",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        50,
+        59
+      ],
+      "stages": [
+        "late"
+      ]
+    },
+    "weight": 60,
+    "topicId": "empty_nest",
+    "title": "老朋友的新约定",
+    "body": "几个老朋友想每周固定见一次面。有人走不远，有人只有工作日有空。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "一起定个大家能来的地方",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你们换了几次地点，终于留下一个固定的下午。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你们换了几次地点，终于留下一个固定的下午。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "先从偶尔见面开始",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你没有许下每周都来的承诺，但开始主动打电话。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你没有许下每周都来的承诺，但开始主动打电话。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "late_room",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        50,
+        59
+      ],
+      "stages": [
+        "late"
+      ]
+    },
+    "weight": 60,
+    "topicId": "retire_or_return",
+    "title": "整理旧物",
+    "body": "柜子里还有旧工牌、笔记和用不上的工具。你准备腾出一点地方，做一直想做的事。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "整理旧物，留出新空间",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你留下几件有意义的东西，空出一张桌子。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你留下几件有意义的东西，空出一张桌子。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "慢慢整理，不急着清空",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你翻看过去的笔记，偶尔给老同事发一条消息。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你翻看过去的笔记，偶尔给老同事发一条消息。事情没有完全按计划进行，你还需要继续调整。"
           }
         ]
       }

@@ -2,7 +2,18 @@
   {
     "id": "thirties_buy_house",
     "kind": "dilemma",
-    "when": { "age": [30, 35], "stages": ["thirties"], "tagsNone": ["homeowner"] },
+    "when": {
+      "age": [
+        30,
+        35
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tagsNone": [
+        "homeowner"
+      ]
+    },
     "weight": 75,
     "topicId": "buy_house",
     "title": "要不要咬牙上车买房",
@@ -11,22 +22,61 @@
       {
         "id": "buy_now",
         "label": "凑齐首付签合同，给自己一个落脚处",
-        "requires": { "stat": { "wealth": { "min": 38 } } },
+        "requires": {
+          "stat": {
+            "wealth": {
+              "min": 38
+            }
+          }
+        },
         "requiresHint": "需要物质达到「勉强维持」高段（≥38）才能凑齐首付",
-        "lean": { "risk": 1, "away": -1, "ideal": -1 },
+        "lean": {
+          "risk": 1,
+          "away": -1,
+          "ideal": -1
+        },
         "outcomes": [
           {
-            "when": { "origin": { "family": ["comfortable", "wealthy"] } },
+            "when": {
+              "origin": {
+                "family": [
+                  "comfortable",
+                  "wealthy"
+                ]
+              }
+            },
             "weight": 70,
-            "delta": { "wealth": -8, "mood": 6, "bonds": 5 },
-            "addTags": ["homeowner", "mortgage"],
+            "delta": {
+              "wealth": -8,
+              "mood": 6,
+              "bonds": 5
+            },
+            "addTags": [
+              "homeowner",
+              "mortgage"
+            ],
             "log": "家里帮忙分担了一部分首付，拿到钥匙那天，你第一次觉得在这座城市站稳了。"
           },
           {
-            "when": { "origin": { "family": ["poor", "normal"] } },
+            "when": {
+              "origin": {
+                "family": [
+                  "poor",
+                  "normal"
+                ]
+              }
+            },
             "weight": 70,
-            "delta": { "wealth": -14, "mood": 2, "bonds": 4, "health": -2 },
-            "addTags": ["homeowner", "mortgage"],
+            "delta": {
+              "wealth": -14,
+              "mood": 2,
+              "bonds": 4,
+              "health": -2
+            },
+            "addTags": [
+              "homeowner",
+              "mortgage"
+            ],
             "log": "签完贷款合同账户几乎清零。虽然心里踏实了一块，但从此不太敢轻易辞职了。"
           }
         ]
@@ -34,16 +84,28 @@
       {
         "id": "keep_renting",
         "label": "继续租房，把现金流和选择权留在手里",
-        "lean": { "risk": -1, "away": 1, "ideal": 1 },
+        "lean": {
+          "risk": -1,
+          "away": 1,
+          "ideal": 1
+        },
         "outcomes": [
           {
             "weight": 65,
-            "delta": { "wealth": 4, "mood": 3, "health": 1 },
+            "delta": {
+              "wealth": 4,
+              "mood": 3,
+              "health": 1
+            },
             "log": "你没有背上长债，换了一间采光更好的租屋，手里的现金让你睡得安稳许多。"
           },
           {
             "weight": 35,
-            "delta": { "wealth": 2, "mood": -3, "bonds": -2 },
+            "delta": {
+              "wealth": 2,
+              "mood": -3,
+              "bonds": -2
+            },
             "log": "继续租房省了压力，但每次房东通知收房或谈婚论嫁时，心里还是会顿一下。"
           }
         ]
@@ -53,7 +115,18 @@
   {
     "id": "thirties_marriage_child",
     "kind": "dilemma",
-    "when": { "age": [30, 36], "stages": ["thirties"], "tagsNone": ["married"] },
+    "when": {
+      "age": [
+        30,
+        36
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tagsNone": [
+        "married"
+      ]
+    },
     "weight": 70,
     "topicId": "marriage_child",
     "title": "三十岁后的亲密与家庭",
@@ -62,19 +135,38 @@
       {
         "id": "build_family",
         "label": "定下来，组建自己的小家庭",
-        "lean": { "others": 2, "risk": -1 },
+        "lean": {
+          "others": 2,
+          "risk": -1
+        },
         "outcomes": [
           {
             "weight": 60,
-            "weightBy": { "bonds": 0.6 },
-            "delta": { "bonds": 10, "mood": 6, "wealth": -4, "health": -1 },
-            "addTags": ["married", "has_kid"],
+            "weightBy": {
+              "bonds": 0.6
+            },
+            "delta": {
+              "bonds": 10,
+              "mood": 6,
+              "wealth": -4,
+              "health": -1
+            },
+            "addTags": [
+              "married",
+              "has_kid"
+            ],
             "log": "你们办了场不算铺张的婚礼，几年后迎来新生命。日子忙乱，但回家总有灯亮着。"
           },
           {
             "weight": 40,
-            "delta": { "bonds": 5, "mood": 2, "wealth": -2 },
-            "addTags": ["married"],
+            "delta": {
+              "bonds": 5,
+              "mood": 2,
+              "wealth": -2
+            },
+            "addTags": [
+              "married"
+            ],
             "log": "你和伴侣步入婚姻，决定先过好两个人的日子，不急着按别人的时间表走。"
           }
         ]
@@ -82,17 +174,32 @@
       {
         "id": "stay_single",
         "label": "不为了凑合而结婚，按自己的节奏生活",
-        "lean": { "others": -2, "ideal": 2 },
+        "lean": {
+          "others": -2,
+          "ideal": 2
+        },
         "outcomes": [
           {
             "weight": 65,
-            "weightBy": { "mood": 0.4, "wealth": 0.3 },
-            "delta": { "mood": 4, "wealth": 5, "health": 2, "bonds": -2 },
+            "weightBy": {
+              "mood": 0.4,
+              "wealth": 0.3
+            },
+            "delta": {
+              "mood": 4,
+              "wealth": 5,
+              "health": 2,
+              "bonds": -2
+            },
             "log": "你把精力留给了工作、朋友和独处。偶尔节日会有些安静，但日子清爽自在。"
           },
           {
             "weight": 35,
-            "delta": { "wealth": 3, "mood": -3, "bonds": -4 },
+            "delta": {
+              "wealth": 3,
+              "mood": -3,
+              "bonds": -4
+            },
             "log": "顶住了家里的催促，只是在生病独自去医院的那天，还是感到了几分孤单。"
           }
         ]
@@ -102,7 +209,15 @@
   {
     "id": "thirties_side_hustle",
     "kind": "dilemma",
-    "when": { "age": [31, 37], "stages": ["thirties"] },
+    "when": {
+      "age": [
+        31,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ]
+    },
     "weight": 60,
     "topicId": "side_hustle",
     "title": "三十出头的第二条路",
@@ -111,28 +226,68 @@
       {
         "id": "try_venture",
         "label": "辞职或重投入试一把创业与自由职业",
-        "requires": { "stat": { "wealth": { "min": 30 } } },
+        "requires": {
+          "stat": {
+            "wealth": {
+              "min": 30
+            }
+          }
+        },
         "requiresHint": "需要一定积蓄（物质 ≥ 30）作为启动资金",
-        "lean": { "risk": 3, "ideal": 1 },
+        "lean": {
+          "risk": 3,
+          "ideal": 1
+        },
         "outcomes": [
           {
             "weight": 40,
-            "weightBy": { "ability": 0.7, "bonds": 0.3 },
-            "delta": { "wealth": 12, "ability": 5, "mood": 5, "health": -4 },
+            "weightBy": {
+              "ability": 0.7,
+              "bonds": 0.3
+            },
+            "delta": {
+              "wealth": 12,
+              "ability": 5,
+              "mood": 5,
+              "health": -4
+            },
             "setTrack": "freelance",
             "log": "前半年很煎熬，但第一个老客户带来转介绍后，你们的现金流终于转正了。"
           },
           {
-            "when": { "origin": { "family": ["comfortable", "wealthy"] } },
+            "when": {
+              "origin": {
+                "family": [
+                  "comfortable",
+                  "wealthy"
+                ]
+              }
+            },
             "weight": 35,
-            "delta": { "wealth": -6, "ability": 3, "mood": -3 },
+            "delta": {
+              "wealth": -6,
+              "ability": 3,
+              "mood": -3
+            },
             "setTrack": "regular_corp",
             "log": "业务跑了十个月没跑通，好在家里托了底，你及时止损回到职场。"
           },
           {
-            "when": { "origin": { "family": ["poor", "normal"] } },
+            "when": {
+              "origin": {
+                "family": [
+                  "poor",
+                  "normal"
+                ]
+              }
+            },
             "weight": 35,
-            "delta": { "wealth": -14, "mood": -6, "health": -3, "ability": 2 },
+            "delta": {
+              "wealth": -14,
+              "mood": -6,
+              "health": -3,
+              "ability": 2
+            },
             "setTrack": "regular_corp",
             "log": "投入的积蓄几乎折损殆尽，你重新投起简历，切身体会了没有退路的重量。"
           }
@@ -141,18 +296,548 @@
       {
         "id": "light_side",
         "label": "保住主业，只用业余时间小步试水",
-        "lean": { "risk": -1, "ideal": -1 },
+        "lean": {
+          "risk": -1,
+          "ideal": -1
+        },
         "outcomes": [
           {
             "weight": 65,
-            "weightBy": { "ability": 0.4 },
-            "delta": { "wealth": 4, "ability": 3, "health": -2 },
+            "weightBy": {
+              "ability": 0.4
+            },
+            "delta": {
+              "wealth": 4,
+              "ability": 3,
+              "health": -2
+            },
             "log": "副业赚不到大钱，但每个月多出一笔零花，也让你不再完全依赖单一收入。"
           },
           {
             "weight": 35,
-            "delta": { "health": -3, "mood": -1 },
+            "delta": {
+              "health": -3,
+              "mood": -1
+            },
             "log": "白天上班晚上接单撑了半年，实在分身乏术，最后还是收手回归主业。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_tech_manager",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "bigtech"
+      ]
+    },
+    "weight": 60,
+    "topicId": "side_hustle",
+    "title": "带人还是继续写代码",
+    "body": "主管问你愿不愿意带一个小组。你喜欢解决技术问题，也知道带人是另一份工作。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "试着带小组",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你把部分代码交给同事，开始花时间做反馈和协调。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你把部分代码交给同事，开始花时间做反馈和协调。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "继续做技术",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你接下了更难的模块，也接受暂时不带人的安排。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你接下了更难的模块，也接受暂时不带人的安排。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_civil_transfer",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "civil_service"
+      ]
+    },
+    "weight": 60,
+    "topicId": "stay_or_return",
+    "title": "调动的机会",
+    "body": "有个岗位离家更近，但日常事务更杂。现在的同事和流程你已经很熟悉。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "申请调动",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你递交了材料，重新适应一套工作节奏。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你递交了材料，重新适应一套工作节奏。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "留在熟悉的岗位",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你把通勤时间固定下来，继续处理手上的事务。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你把通勤时间固定下来，继续处理手上的事务。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_corp_raise",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "regular_corp"
+      ]
+    },
+    "weight": 60,
+    "topicId": "buy_house",
+    "title": "涨薪与通勤",
+    "body": "新岗位工资高一些，但每天往返要多花一个小时。家里的事也越来越多。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "接受新岗位",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你换了路线，收入改善了，晚饭也常常推迟。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你换了路线，收入改善了，晚饭也常常推迟。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "留住现在的作息",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你拒绝了这次调整，留出时间处理家里的日常。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你拒绝了这次调整，留出时间处理家里的日常。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_town_shop",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "small_town"
+      ]
+    },
+    "weight": 60,
+    "topicId": "side_hustle",
+    "title": "店面转让",
+    "body": "熟悉的店主打算转让小店。位置你很了解，但账本上的客流和你看到的未必一样。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "先跟着做一段时间",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你留下来帮忙，才看见进货和损耗的细账。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你留下来帮忙，才看见进货和损耗的细账。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "继续现有工作",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你没有急着接手，把积蓄留作缓冲。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你没有急着接手，把积蓄留作缓冲。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_free_contract",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "freelance"
+      ]
+    },
+    "weight": 60,
+    "topicId": "side_hustle",
+    "title": "一份长期合同",
+    "body": "客户愿意签长期合作，但要求你放弃其他同类客户。收入稳一些，选择会少一些。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "签约，换取稳定收入",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你排定了长期交付日程，也减少了接其他项目的时间。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你排定了长期交付日程，也减少了接其他项目的时间。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "保留多个客户",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你继续分散接单，空档和忙季仍要自己安排。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你继续分散接单，空档和忙季仍要自己安排。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_mortgage_budget",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tagsAll": [
+        "mortgage"
+      ]
+    },
+    "weight": 60,
+    "topicId": "buy_house",
+    "title": "每月固定的支出",
+    "body": "还款、日常开销和维修费写满了一页纸。你想给下一次意外留点余地。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "削减几项非必要开销",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你们重新商量了预算，留出一小笔备用。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你们重新商量了预算，留出一小笔备用。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "尝试增加一份收入",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你开始打听额外的工作，也要重新安排休息。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你开始打听额外的工作，也要重新安排休息。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_free_deposit",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "freelance"
+      ]
+    },
+    "weight": 60,
+    "topicId": "side_hustle",
+    "title": "客户的第一笔款",
+    "body": "新客户催你开工，却希望全部验收后再付款。这个月还没有其他项目。",
+    "choices": [
+      {
+        "id": "try",
+        "label": "坚持分阶段付款",
+        "lean": {
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "ability": 3,
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "你拆开了交付内容，等待对方确认第一阶段。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你拆开了交付内容，等待对方确认第一阶段。事情没有完全按计划进行，你还需要继续调整。"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "label": "先做小样再决定",
+        "lean": {
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 2,
+              "mood": 2,
+              "wealth": -1
+            },
+            "log": "你限定了试做的范围，用几天时间判断这单能不能接。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "ability": 1
+            },
+            "log": "你限定了试做的范围，用几天时间判断这单能不能接。事情没有完全按计划进行，你还需要继续调整。"
           }
         ]
       }
