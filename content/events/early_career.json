@@ -349,74 +349,129 @@
     ]
   },
   {
-    "id": "early_career_grad_project",
-    "kind": "dilemma",
+    "id": "early_grad_graduation",
+    "kind": "milestone",
     "when": {
-      "age": [
-        24,
-        29
-      ],
-      "stages": [
-        "early_career"
-      ],
-      "tracks": [
-        "grad_school"
-      ]
+      "age": [25, 26],
+      "stages": ["early_career"],
+      "tracks": ["grad_school"]
     },
-    "weight": 60,
+    "weight": 100,
     "topicId": "kaoyan_or_job",
-    "title": "课题迟迟没有结果",
-    "body": "实验重复了几轮，数据仍解释不通。导师希望你再做一组，招聘会却已经开始了。",
+    "title": "硕士毕业：真正步入社会",
+    "body": "{year} 年，论文答辩结束，学位服拍完最后一张合影。比本科同学晚三年进职场，你得决定学历红利要押在哪条路上。",
     "choices": [
       {
-        "id": "try",
-        "label": "再留一轮实验时间",
-        "lean": {
-          "risk": 1
-        },
+        "id": "grad_to_bigtech",
+        "label": "凭学历冲一线大厂或头部行业",
+        "lean": { "risk": 2, "away": 2, "ideal": -1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "ability": 3,
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "你补做了实验，把失败的条件也记进报告。"
+            "weight": 55,
+            "weightBy": { "ability": 0.7 },
+            "delta": { "wealth": 8, "ability": 5, "health": -3, "mood": 2 },
+            "addTags": ["left_hometown"],
+            "setTrack": "bigtech",
+            "log": "秋招拿到了满意的研发或核心岗 offer，起薪比本科时高出一截，也正式接上了高强度节奏。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你补做了实验，把失败的条件也记进报告。事情没有完全按计划进行，你还需要继续调整。"
+            "weight": 45,
+            "delta": { "wealth": 3, "ability": 2, "mood": -2 },
+            "addTags": ["left_hometown"],
+            "setTrack": "regular_corp",
+            "log": "头部岗位缩招厉害，几轮面试后你签了一家节奏尚可的中型公司，先攒行业履历。"
           }
         ]
       },
       {
-        "id": "steady",
-        "label": "按现有结果收尾，准备求职",
-        "lean": {
-          "risk": -1
-        },
+        "id": "grad_to_civil",
+        "label": "走选调或考公进体制内",
+        "lean": { "risk": -2, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 55,
+            "weightBy": { "ability": 0.6 },
+            "delta": { "wealth": 2, "bonds": 4, "mood": 4, "health": 2 },
+            "setTrack": "civil_service",
+            "log": "硕士学历加上选调资格让你顺利上岸，报到那天父母在家庭群里发了好几条语音。"
+          },
+          {
+            "weight": 45,
+            "delta": { "wealth": 1, "mood": -3, "ability": 1 },
+            "setTrack": "regular_corp",
+            "log": "进面差了两分，不想再耗一年脱产备考，你先去企业入职把现金流稳住。"
+          }
+        ]
+      },
+      {
+        "id": "grad_to_hometown",
+        "label": "回{hometown}或省会找份稳妥工作",
+        "lean": { "away": -2, "others": 2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "delta": { "bonds": 6, "health": 3, "mood": 3, "wealth": 2 },
+            "removeTags": ["left_hometown"],
+            "setTrack": "small_town",
+            "log": "带着研究生学历回到熟悉的地方，虽没有一线的高薪，但节奏从容、离家也近。"
+          },
+          {
+            "weight": 30,
+            "delta": { "bonds": 3, "mood": -2, "wealth": 1 },
+            "removeTags": ["left_hometown"],
+            "setTrack": "small_town",
+            "log": "本地对口岗位比预期少，你先接受了一份偏事务性的工作，慢慢再看机会。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "early_career_grad_project",
+    "kind": "dilemma",
+    "when": {
+      "age": [23, 24],
+      "stages": ["early_career"],
+      "tracks": ["grad_school"]
+    },
+    "weight": 75,
+    "topicId": "kaoyan_or_job",
+    "title": "课题迟迟没有结果",
+    "body": "实验重复了几轮，数据依然解释不通。导师希望你再补一组对照，而同门已经开始改简历投秋招了。",
+    "choices": [
+      {
+        "id": "rerun_experiment",
+        "label": "咬牙再补一轮实验，把论文做扎实",
+        "lean": { "ideal": 2, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "ability": 6, "mood": 3, "health": -3 },
+            "log": "通宵调了两周参数，曲线终于跑通了，这篇小论文成了毕业答辩最稳的底牌。"
+          },
+          {
+            "weight": 40,
+            "delta": { "ability": 2, "mood": -4, "health": -3 },
+            "log": "结果依旧不理想，你把失败边界写进了讨论章，也错过了第一批提前批招聘。"
+          }
+        ]
+      },
+      {
+        "id": "wrap_for_job",
+        "label": "按现有结果收尾，留出时间准备求职",
+        "lean": { "ideal": -2, "risk": -1 },
         "outcomes": [
           {
             "weight": 65,
-            "delta": {
-              "bonds": 2,
-              "mood": 2,
-              "wealth": -1
-            },
-            "log": "你开始把课题讲成面试官听得懂的经历。"
+            "weightBy": { "ability": 0.4 },
+            "delta": { "ability": 3, "wealth": 2, "mood": 2 },
+            "log": "你和导师商量缩减了课题范围，把剩下的时间用来刷题和改简历，心态松快了不少。"
           },
           {
             "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你开始把课题讲成面试官听得懂的经历。事情没有完全按计划进行，你还需要继续调整。"
+            "delta": { "mood": -2, "bonds": -2, "ability": 1 },
+            "log": "组会上被导师点名进度敷衍，你硬着头皮两边兼顾，那两个月睡得极浅。"
           }
         ]
       }
@@ -426,71 +481,47 @@
     "id": "early_career_grad_intern",
     "kind": "dilemma",
     "when": {
-      "age": [
-        24,
-        29
-      ],
-      "stages": [
-        "early_career"
-      ],
-      "tracks": [
-        "grad_school"
-      ]
+      "age": [23, 24],
+      "stages": ["early_career"],
+      "tracks": ["grad_school"]
     },
-    "weight": 60,
+    "weight": 70,
     "topicId": "quit_or_hop",
-    "title": "实验室外的实习",
-    "body": "一家公司愿意给你实习机会，但每周要去三天。组里的项目还缺人接手。",
+    "title": "实验室外的实习机会",
+    "body": "一家对口公司愿意给转正实习名额，但要求每周坐班三天。实验室的横向项目也正缺人手。",
     "choices": [
       {
-        "id": "try",
-        "label": "与导师协商实习安排",
-        "lean": {
-          "risk": 1
-        },
+        "id": "take_intern",
+        "label": "跟导师摊牌协商，争取出去实习",
+        "lean": { "risk": 2, "ideal": -1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "ability": 3,
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "你把实验和实习排在不同日期，生活变得紧凑。"
+            "weight": 60,
+            "weightBy": { "bonds": 0.4 },
+            "delta": { "ability": 5, "wealth": 4, "health": -3 },
+            "log": "你保证不耽误课题节点，导师最终点了头。那段实习让你提前拿到了工业界入场券。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你把实验和实习排在不同日期，生活变得紧凑。事情没有完全按计划进行，你还需要继续调整。"
+            "weight": 40,
+            "delta": { "ability": 3, "wealth": 2, "bonds": -3, "mood": -3 },
+            "log": "导师脸色不太好看，你白天在公司写需求、晚上回宿舍补实验，几乎没有周末。"
           }
         ]
       },
       {
-        "id": "steady",
-        "label": "先把手里的课题做完",
-        "lean": {
-          "risk": -1
-        },
+        "id": "stay_lab",
+        "label": "先把手里的横向项目做完，不惹麻烦",
+        "lean": { "risk": -1, "others": 1 },
         "outcomes": [
           {
             "weight": 65,
-            "delta": {
-              "bonds": 2,
-              "mood": 2,
-              "wealth": -1
-            },
-            "log": "你谢绝了邀请，留下时间整理毕业材料。"
+            "delta": { "bonds": 3, "ability": 3, "health": 1 },
+            "log": "你推掉了实习，顺利拿到了导师的推荐信和按时毕业的承诺，心里踏实些。"
           },
           {
             "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你谢绝了邀请，留下时间整理毕业材料。事情没有完全按计划进行，你还需要继续调整。"
+            "delta": { "mood": -3, "ability": 1 },
+            "log": "项目结题后才发现秋招更看重企业实习经历，你在面试场上多费了不少口舌。"
           }
         ]
       }
@@ -500,71 +531,48 @@
     "id": "early_career_civil_desk",
     "kind": "dilemma",
     "when": {
-      "age": [
-        24,
-        29
-      ],
-      "stages": [
-        "early_career"
-      ],
-      "tracks": [
-        "civil_service"
-      ]
+      "age": [24, 29],
+      "stages": ["early_career"],
+      "tracks": ["civil_service"]
     },
-    "weight": 60,
+    "weight": 65,
     "topicId": "stay_or_return",
-    "title": "窗口轮岗",
-    "body": "新一轮轮岗可以去基层窗口，也可以留在办公室整理材料。两边都需要人。",
+    "title": "基层窗口轮岗",
+    "body": "单位安排年轻干部轮岗：去基层窗口每天直面群众，或者留在综合办公室继续写材料。两边都算历练。",
     "choices": [
       {
-        "id": "try",
-        "label": "到窗口做一段时间",
-        "lean": {
-          "risk": 1
-        },
+        "id": "go_frontline",
+        "label": "主动报名去基层窗口历练一年",
+        "lean": { "risk": 1, "others": 2, "ideal": 1 },
         "outcomes": [
           {
             "weight": 65,
-            "delta": {
-              "ability": 3,
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "你开始面对具体的办事需求，很多事情不再只是表格上的一行。"
+            "weightBy": { "bonds": 0.4 },
+            "delta": { "ability": 4, "bonds": 5, "mood": 2, "health": -2 },
+            "log": "在窗口帮老人办完业务听到那句谢谢时，你第一次觉得手里的工作落到了实处。"
           },
           {
             "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你开始面对具体的办事需求，很多事情不再只是表格上的一行。事情没有完全按计划进行，你还需要继续调整。"
+            "delta": { "ability": 2, "mood": -4, "health": -2 },
+            "log": "一连几周被情绪激动的办事人指着鼻子抱怨，下班坐上公交车你一句话都不想说。"
           }
         ]
       },
       {
-        "id": "steady",
-        "label": "留在办公室接手材料",
-        "lean": {
-          "risk": -1
-        },
+        "id": "stay_office",
+        "label": "留在综合办打磨材料与流程",
+        "lean": { "risk": -1, "ideal": -1 },
         "outcomes": [
           {
             "weight": 65,
-            "delta": {
-              "bonds": 2,
-              "mood": 2,
-              "wealth": -1
-            },
-            "log": "你熟悉了流程，也要学着在反复修改里保持耐心。"
+            "weightBy": { "ability": 0.4 },
+            "delta": { "ability": 4, "wealth": 1, "mood": 1 },
+            "log": "你把公文和汇报口径练得很熟，领导开会时开始习惯先问你的意见。"
           },
           {
             "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你熟悉了流程，也要学着在反复修改里保持耐心。事情没有完全按计划进行，你还需要继续调整。"
+            "delta": { "mood": -3, "health": -2 },
+            "log": "一稿改八遍成了常态，年底看着满屏的文件夹，偶尔会怀疑自己究竟产出了什么。"
           }
         ]
       }
@@ -574,71 +582,47 @@
     "id": "early_career_tech_oncall",
     "kind": "dilemma",
     "when": {
-      "age": [
-        24,
-        29
-      ],
-      "stages": [
-        "early_career"
-      ],
-      "tracks": [
-        "bigtech"
-      ]
+      "age": [24, 29],
+      "stages": ["early_career"],
+      "tracks": ["bigtech"]
     },
-    "weight": 60,
+    "weight": 65,
     "topicId": "overtime_health",
-    "title": "轮值表上的周末",
-    "body": "组里需要有人接手夜间值班。你可以多承担一轮，也可以提出与同事均摊。",
+    "title": "轮值表上的深夜报警",
+    "body": "核心链路缺人值班，主动多顶一轮容易进晋升提名，但意味着手机 24 小时不能静音。",
     "choices": [
       {
-        "id": "try",
-        "label": "多接一轮，熟悉系统",
-        "lean": {
-          "risk": 1
-        },
+        "id": "take_extra_oncall",
+        "label": "多接一轮值班，顺便摸透核心系统",
+        "lean": { "risk": 1, "ideal": -1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "ability": 3,
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "你摸清了故障处理流程，几次夜间电话也打乱了休息。"
+            "weight": 60,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "ability": 5, "wealth": 4, "health": -5, "mood": -1 },
+            "log": "你扛住了两次大促深夜故障，绩效拿了靠前档位，只是从此听见微信提示音就心悸。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你摸清了故障处理流程，几次夜间电话也打乱了休息。事情没有完全按计划进行，你还需要继续调整。"
+            "weight": 40,
+            "delta": { "ability": 2, "health": -6, "mood": -4 },
+            "log": "凌晨三点爬起来排查了一个历史遗留坑，白天照常开会，连着两周头晕耳鸣。"
           }
         ]
       },
       {
-        "id": "steady",
-        "label": "与同事商量轮换",
-        "lean": {
-          "risk": -1
-        },
+        "id": "rotate_fairly",
+        "label": "坚持按排班均摊，守住睡眠底线",
+        "lean": { "risk": -1, "others": -1 },
         "outcomes": [
           {
             "weight": 65,
-            "delta": {
-              "bonds": 2,
-              "mood": 2,
-              "wealth": -1
-            },
-            "log": "你们重新排了值班表，临时换班仍需要彼此搭手。"
+            "delta": { "health": 4, "mood": 3, "bonds": 2 },
+            "log": "你和同事一起推动补齐了自动化告警脚本，大家周末总算能安心关掉电脑。"
           },
           {
             "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你们重新排了值班表，临时换班仍需要彼此搭手。事情没有完全按计划进行，你还需要继续调整。"
+            "delta": { "health": 2, "mood": -2, "wealth": -1 },
+            "log": "周末保住了，但半年述职时，那些凌晨救过火的同事明显更容易被看见。"
           }
         ]
       }
@@ -648,71 +632,47 @@
     "id": "early_career_corp_train",
     "kind": "dilemma",
     "when": {
-      "age": [
-        24,
-        29
-      ],
-      "stages": [
-        "early_career"
-      ],
-      "tracks": [
-        "regular_corp"
-      ]
+      "age": [24, 29],
+      "stages": ["early_career"],
+      "tracks": ["regular_corp"]
     },
-    "weight": 60,
+    "weight": 65,
     "topicId": "quit_or_hop",
-    "title": "培训名额",
-    "body": "公司有一个外地培训名额，回来后要负责新业务。你手头的日常工作还没有人接。",
+    "title": "外派培训名额",
+    "body": "公司有一个去总部封闭培训一个月的名额，回来大概率接新业务线；但你手头这摊日常活还没人顶。",
     "choices": [
       {
-        "id": "try",
-        "label": "交接工作，去参加培训",
-        "lean": {
-          "risk": 1
-        },
+        "id": "go_training",
+        "label": "加班写好交接文档，争取去总部",
+        "lean": { "risk": 2, "away": 1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "ability": 3,
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "你整理了一份交接清单，带着新问题去上课。"
+            "weight": 60,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "ability": 6, "wealth": 3, "mood": 2, "health": -2 },
+            "log": "培训让你跳出了琐碎执行层，回来后顺理成章接手了利润更高的新条线。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你整理了一份交接清单，带着新问题去上课。事情没有完全按计划进行，你还需要继续调整。"
+            "weight": 40,
+            "delta": { "ability": 3, "bonds": -2, "mood": -2 },
+            "log": "学到了新方法，但回来发现原部门已重新分工，你花了好几个月才找回位置。"
           }
         ]
       },
       {
-        "id": "steady",
-        "label": "留在本地补齐基础",
-        "lean": {
-          "risk": -1
-        },
+        "id": "stay_and_consolidate",
+        "label": "把名额让出去，先守好手头业务",
+        "lean": { "risk": -2, "away": -1 },
         "outcomes": [
           {
             "weight": 65,
-            "delta": {
-              "bonds": 2,
-              "mood": 2,
-              "wealth": -1
-            },
-            "log": "你跟着老同事练熟了流程，进步慢一些，也更踏实。"
+            "delta": { "bonds": 3, "mood": 2, "health": 2 },
+            "log": "老客户和部门节奏都稳住了，没有大起大落，但也隐约看到天花板就在不远处。"
           },
           {
             "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你跟着老同事练熟了流程，进步慢一些，也更踏实。事情没有完全按计划进行，你还需要继续调整。"
+            "delta": { "mood": -3, "ability": -1 },
+            "log": "半年后新业务成了公司重点，当初去培训的同事已经开始带小组了。"
           }
         ]
       }
@@ -722,71 +682,47 @@
     "id": "early_career_town_boundary",
     "kind": "dilemma",
     "when": {
-      "age": [
-        24,
-        29
-      ],
-      "stages": [
-        "early_career"
-      ],
-      "tracks": [
-        "small_town"
-      ]
+      "age": [24, 29],
+      "stages": ["early_career"],
+      "tracks": ["small_town"]
     },
-    "weight": 60,
+    "weight": 65,
     "topicId": "stay_or_return",
-    "title": "熟人介绍的活",
-    "body": "亲戚想让你帮朋友做点工作，说好处以后再谈。答应容易，怎么结算却没人提。",
+    "title": "熟人介绍的“帮忙”",
+    "body": "亲戚在饭桌上撮合你帮他朋友做一单专业活，嘴上说着“都是自己人，好处少不了”，却始终不提具体报酬。",
     "choices": [
       {
-        "id": "try",
-        "label": "把范围和报酬先说清楚",
-        "lean": {
-          "risk": 1
-        },
+        "id": "quote_clearly",
+        "label": "礼貌把工作量和费用先说清楚",
+        "lean": { "others": -1, "ideal": -1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "ability": 3,
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "你把能做的事写下来，有些话提前说开反而省心。"
+            "weight": 60,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "wealth": 4, "ability": 2, "mood": 2, "bonds": -1 },
+            "log": "丑话说在前头反而省心，对方爽快付了定金，你也第一次在熟人圈立住了规矩。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你把能做的事写下来，有些话提前说开反而省心。事情没有完全按计划进行，你还需要继续调整。"
+            "weight": 40,
+            "delta": { "mood": -2, "bonds": -4 },
+            "log": "对方笑着说“再看看”，事后亲戚私下念叨你太见外，小城的人情边界果然不好拿捏。"
           }
         ]
       },
       {
-        "id": "steady",
-        "label": "这次先婉拒",
-        "lean": {
-          "risk": -1
-        },
+        "id": "decline_politely",
+        "label": "以工作忙为由婉拒，不搅进人情账",
+        "lean": { "risk": -1, "others": -1 },
         "outcomes": [
           {
             "weight": 65,
-            "delta": {
-              "bonds": 2,
-              "mood": 2,
-              "wealth": -1
-            },
-            "log": "你解释了手上的安排，饭桌上安静了一会儿。"
+            "delta": { "mood": 3, "health": 2, "bonds": -1 },
+            "log": "你借口年底项目紧推掉了，省下两个周末，也免去一场可能扯皮的烂尾账。"
           },
           {
             "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你解释了手上的安排，饭桌上安静了一会儿。事情没有完全按计划进行，你还需要继续调整。"
+            "delta": { "mood": -1, "bonds": -3 },
+            "log": "饭桌气氛冷了几分钟，好在过年再见时大家都默契地没再提这茬。"
           }
         ]
       }

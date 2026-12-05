@@ -202,68 +202,46 @@
     "id": "late_friends",
     "kind": "dilemma",
     "when": {
-      "age": [
-        50,
-        59
-      ],
-      "stages": [
-        "late"
-      ]
+      "age": [50, 59],
+      "stages": ["late"]
     },
     "weight": 60,
     "topicId": "empty_nest",
     "title": "老朋友的新约定",
-    "body": "几个老朋友想每周固定见一次面。有人走不远，有人只有工作日有空。",
+    "body": "几个认识二三十年的老友提议每周固定喝茶散步。有人腿脚不如从前走不远，有人还要帮家里带外孙。",
     "choices": [
       {
-        "id": "try",
-        "label": "一起定个大家能来的地方",
-        "lean": {
-          "risk": 1
-        },
+        "id": "regular_gathering",
+        "label": "主动张罗，找个大家都方便的小馆子定下来",
+        "lean": { "others": 2, "ideal": 1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "ability": 3,
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "你们换了几次地点，终于留下一个固定的下午。"
+            "weight": 70,
+            "weightBy": { "bonds": 0.4 },
+            "delta": { "bonds": 6, "mood": 5, "health": 2 },
+            "log": "试了两回换到公园旁边的茶馆，每周三下午成了谁都不轻易爽约的固定念想。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你们换了几次地点，终于留下一个固定的下午。事情没有完全按计划进行，你还需要继续调整。"
+            "weight": 30,
+            "delta": { "bonds": 2, "mood": 1 },
+            "log": "凑齐所有人比年轻时难得多，后来改成两三个人随缘碰面，聊得反倒更自在。"
           }
         ]
       },
       {
-        "id": "steady",
-        "label": "先从偶尔见面开始",
-        "lean": {
-          "risk": -1
-        },
+        "id": "casual_keep_in_touch",
+        "label": "不定死规矩，想起来就打个电话约顿便饭",
+        "lean": { "others": -1, "risk": -1 },
         "outcomes": [
           {
             "weight": 65,
-            "delta": {
-              "bonds": 2,
-              "mood": 2,
-              "wealth": -1
-            },
-            "log": "你没有许下每周都来的承诺，但开始主动打电话。"
+            "delta": { "mood": 3, "bonds": 3, "health": 1 },
+            "log": "少了打卡般的压力，隔一两个月散步聊聊天，彼此都知道对方过得还算安稳。"
           },
           {
             "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你没有许下每周都来的承诺，但开始主动打电话。事情没有完全按计划进行，你还需要继续调整。"
+            "delta": { "mood": -1, "bonds": -2 },
+            "log": "一晃大半年过去，微信群渐渐只剩节假日转发的问候图片，你才想起该主动约一次了。"
           }
         ]
       }
@@ -273,68 +251,45 @@
     "id": "late_room",
     "kind": "dilemma",
     "when": {
-      "age": [
-        50,
-        59
-      ],
-      "stages": [
-        "late"
-      ]
+      "age": [50, 59],
+      "stages": ["late"]
     },
     "weight": 60,
     "topicId": "retire_or_return",
-    "title": "整理旧物",
-    "body": "柜子里还有旧工牌、笔记和用不上的工具。你准备腾出一点地方，做一直想做的事。",
+    "title": "整理半生旧物",
+    "body": "书柜深处堆着旧工牌、发黄的笔记和很久不用的工具。你打算腾出一张书桌，留给后半生一直想做却没空做的事。",
     "choices": [
       {
-        "id": "try",
-        "label": "整理旧物，留出新空间",
-        "lean": {
-          "risk": 1
-        },
+        "id": "clear_for_new",
+        "label": "干脆断舍离，腾出地方拾起新爱好",
+        "lean": { "ideal": 2, "risk": 1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "ability": 3,
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "你留下几件有意义的东西，空出一张桌子。"
+            "weight": 70,
+            "delta": { "mood": 6, "health": 2, "ability": 2 },
+            "log": "你只留下几张最有分量的照片和笔记，空出来的书桌摆上了画纸和茶具，日子有了新盼头。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你留下几件有意义的东西，空出一张桌子。事情没有完全按计划进行，你还需要继续调整。"
+            "weight": 30,
+            "delta": { "mood": 2, "health": 1 },
+            "log": "收拾完屋子亮堂了不少，只是偶尔翻到一张旧车票，还是会在窗边坐着走一会儿神。"
           }
         ]
       },
       {
-        "id": "steady",
-        "label": "慢慢整理，不急着清空",
-        "lean": {
-          "risk": -1
-        },
+        "id": "keep_memories",
+        "label": "慢慢归档留念，不急着和过去告别",
+        "lean": { "ideal": -1, "others": 1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "bonds": 2,
-              "mood": 2,
-              "wealth": -1
-            },
-            "log": "你翻看过去的笔记，偶尔给老同事发一条消息。"
+            "weight": 70,
+            "delta": { "mood": 4, "bonds": 4 },
+            "log": "你把旧笔记按年份装盒，顺手拍给几位老同事看，群里难得热闹了一整个晚上。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你翻看过去的笔记，偶尔给老同事发一条消息。事情没有完全按计划进行，你还需要继续调整。"
+            "weight": 30,
+            "delta": { "mood": 1 },
+            "log": "整理了一下午，大部分物件最后还是放回了原位，它们像无声的见证，陪你走到今天。"
           }
         ]
       }

@@ -350,73 +350,50 @@
     "id": "study_aid",
     "kind": "dilemma",
     "when": {
-      "age": [
-        19,
-        21
-      ],
-      "stages": [
-        "study"
-      ],
+      "age": [19, 21],
+      "stages": ["study"],
       "origin": {
-        "family": [
-          "poor"
-        ]
+        "family": ["poor"]
       }
     },
-    "weight": 60,
+    "weight": 65,
     "topicId": "major_choice",
     "title": "生活费的缺口",
-    "body": "下学期的住宿费还没凑齐。辅导员递来勤工助学的表格，实验室也在招晚班助手。",
+    "body": "下学期的住宿费和生活费有点紧。辅导员递来勤工助学的表格，图书馆和食堂都在招晚班学生。",
     "choices": [
       {
-        "id": "try",
-        "label": "申请勤工助学岗位",
-        "lean": {
-          "risk": 1
-        },
+        "id": "work_study",
+        "label": "接下勤工助学，自己先把缺口补上",
+        "lean": { "others": -1, "ideal": -1 },
         "outcomes": [
           {
             "weight": 65,
-            "delta": {
-              "ability": 3,
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "你排好了值班表，生活费有了着落，但自习时间少了一些。"
+            "weightBy": { "health": 0.3 },
+            "delta": { "wealth": 5, "ability": 2, "health": -2, "mood": 1 },
+            "log": "你排好了晚班值班表，月底不再盯着余额发愁，也学会了把时间掰成两半用。"
           },
           {
             "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你排好了值班表，生活费有了着落，但自习时间少了一些。事情没有完全按计划进行，你还需要继续调整。"
+            "delta": { "wealth": 3, "health": -4, "mood": -3 },
+            "log": "连轴转了几周，期末复习前累到重感冒，好在房租和饭钱总算没向家里伸手。"
           }
         ]
       },
       {
-        "id": "steady",
-        "label": "先申请助学金，保留学习时间",
-        "lean": {
-          "risk": -1
-        },
+        "id": "apply_grant",
+        "label": "申请助学金，把精力留给专业课和奖学金",
+        "lean": { "risk": -1, "ideal": 1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "bonds": 2,
-              "mood": 2,
-              "wealth": -1
-            },
-            "log": "你整理材料交给辅导员，等通知的日子里把开销记得更细。"
+            "weight": 60,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "wealth": 4, "ability": 4, "mood": 3 },
+            "log": "助学金顺利批了下来，你把省下的晚上都泡在自习室，期末拿了专业奖学金。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你整理材料交给辅导员，等通知的日子里把开销记得更细。事情没有完全按计划进行，你还需要继续调整。"
+            "weight": 40,
+            "delta": { "wealth": 1, "mood": -2, "bonds": 1 },
+            "log": "助学金名额有限只分到一笔补贴，你把每顿饭算得很细，室友偶尔顺手多带一份水果。"
           }
         ]
       }
@@ -426,74 +403,50 @@
     "id": "study_siblings",
     "kind": "dilemma",
     "when": {
-      "age": [
-        19,
-        21
-      ],
-      "stages": [
-        "study"
-      ],
+      "age": [19, 21],
+      "stages": ["study"],
       "origin": {
-        "family": [
-          "poor",
-          "normal"
-        ]
+        "family": ["poor", "normal"]
       }
     },
     "weight": 60,
     "topicId": "kaoyan_or_job",
     "title": "家里的那通电话",
-    "body": "家里问起毕业后多久能有收入。你原本想继续读书，现在需要把这笔账讲清楚。",
+    "body": "电话里父母没明说催你挣钱，只是一遍遍打听你们专业毕业好不好找工作。你原本打算继续读书，现在得把这笔时间账讲清楚。",
     "choices": [
       {
-        "id": "try",
-        "label": "谈好期限，再准备升学",
-        "lean": {
-          "risk": 1
-        },
+        "id": "negotiate_study",
+        "label": "和家里约好期限，先给自己一次升学机会",
+        "lean": { "risk": 1, "ideal": 2, "others": -1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "ability": 3,
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "你和家人约定先试一年，往后的安排等结果出来再谈。"
+            "weight": 60,
+            "weightBy": { "bonds": 0.4 },
+            "delta": { "ability": 4, "mood": 3, "bonds": 2 },
+            "log": "你把往届去向和生活费预算写清楚发给父母，他们沉默了一会儿，说那就再供你一程。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你和家人约定先试一年，往后的安排等结果出来再谈。事情没有完全按计划进行，你还需要继续调整。"
+            "weight": 40,
+            "delta": { "ability": 2, "mood": -3, "bonds": -2 },
+            "log": "父母口头上答应了，但每次通电话语气都带着担忧，你背着无形的愧疚感翻开参考书。"
           }
         ]
       },
       {
-        "id": "steady",
-        "label": "先找能养活自己的工作",
-        "lean": {
-          "risk": -1
-        },
+        "id": "prepare_job_early",
+        "label": "早点准备求职，先让家里松一口气",
+        "lean": { "risk": -1, "ideal": -2, "others": 2 },
         "outcomes": [
           {
             "weight": 65,
-            "delta": {
-              "bonds": 2,
-              "mood": 2,
-              "wealth": -1
-            },
-            "log": "你开始整理简历，读书的计划暂时留在笔记本里。"
+            "weightBy": { "ability": 0.4 },
+            "delta": { "wealth": 3, "ability": 3, "bonds": 4, "mood": -1 },
+            "log": "你把考研书收进箱底，开始刷招聘信息和改简历，父母听完明显踏实了许多。"
           },
           {
             "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你开始整理简历，读书的计划暂时留在笔记本里。事情没有完全按计划进行，你还需要继续调整。"
+            "delta": { "bonds": 2, "mood": -3, "ability": 1 },
+            "log": "投出去的实习简历大多石沉大海，夜里看着室友背单词，你偶尔还是会动摇。"
           }
         ]
       }
@@ -503,68 +456,47 @@
     "id": "study_distance",
     "kind": "dilemma",
     "when": {
-      "age": [
-        19,
-        21
-      ],
-      "stages": [
-        "study"
-      ]
+      "age": [20, 21],
+      "stages": ["study"]
     },
-    "weight": 60,
-    "topicId": "campus_love",
-    "title": "两张不同城市的车票",
-    "body": "暑假快结束了，你和相处很久的人要去不同城市实习。联系的时间需要重新商量。",
+    "weight": 55,
+    "topicId": "stay_or_return",
+    "title": "暑期异地实习的邀约",
+    "body": "一家一线城市的小公司给了你暑期实习名额，但只包微薄补贴，房租和往返车票得自己贴。留在学校周边则省心不少。",
     "choices": [
       {
-        "id": "try",
-        "label": "约定固定联系的时间",
-        "lean": {
-          "risk": 1
-        },
+        "id": "go_far_intern",
+        "label": "拎箱子去陌生城市见见世面",
+        "lean": { "away": 2, "risk": 1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "ability": 3,
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "你们把各自的安排摊开，留出了每周说话的时间。"
+            "weight": 60,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "ability": 6, "wealth": -3, "mood": 3, "health": -1 },
+            "addTags": ["left_hometown"],
+            "log": "你在隔断间熬过酷暑，却第一次看清真实行业怎么运转，简历上多了一段拿得出手的经历。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你们把各自的安排摊开，留出了每周说话的时间。事情没有完全按计划进行，你还需要继续调整。"
+            "weight": 40,
+            "delta": { "ability": 2, "wealth": -4, "mood": -3, "health": -2 },
+            "log": "两个月大部分时间都在做琐碎杂活，补贴刚够饭钱，但你至少摸清了大城市的生活成本。"
           }
         ]
       },
       {
-        "id": "steady",
-        "label": "先各自把实习做好",
-        "lean": {
-          "risk": -1
-        },
+        "id": "stay_near_campus",
+        "label": "留在学校附近，稳稳备考和休息",
+        "lean": { "away": -1, "risk": -1 },
         "outcomes": [
           {
             "weight": 65,
-            "delta": {
-              "bonds": 2,
-              "mood": 2,
-              "wealth": -1
-            },
-            "log": "你们减少了临时的邀约，关系也慢慢换了一种节奏。"
+            "delta": { "health": 3, "mood": 3, "ability": 2, "bonds": 2 },
+            "log": "你没有盲目折腾，趁暑假补齐了几门薄弱课程，也回家陪父母吃了半个月晚饭。"
           },
           {
             "weight": 35,
-            "delta": {
-              "mood": -2,
-              "ability": 1
-            },
-            "log": "你们减少了临时的邀约，关系也慢慢换了一种节奏。事情没有完全按计划进行，你还需要继续调整。"
+            "delta": { "health": 2, "mood": -2 },
+            "log": "暑假过得很舒服，只是开学看到同学晒出大城市实习证明时，心里还是微微发紧。"
           }
         ]
       }
