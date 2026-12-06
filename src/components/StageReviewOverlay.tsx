@@ -84,8 +84,8 @@ export function StageReviewOverlay({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 p-4 backdrop-blur-xs">
-      <div className="animate-year-enter max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-stone-200 bg-[#faf8f4] p-6 shadow-2xl sm:p-7">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#4f729c]/32 p-4 backdrop-blur-xs">
+      <div className="animate-year-enter max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#d6e8fd] bg-[#f8fbff] p-6 shadow-2xl sm:p-7">
         <div className="mb-5 flex items-center gap-3.5">
           <KanshanAvatar
             mood={ackState?.mood ?? review.mood}
@@ -121,7 +121,7 @@ export function StageReviewOverlay({
                 onChange={(e) => setReply(e.target.value.slice(0, 60))}
                 placeholder="回一句话（可选，最多 60 字，看山当场接住并在后面记住它）"
                 maxLength={60}
-                className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 pr-14 text-sm text-stone-900 placeholder:text-stone-400 focus:border-stone-800 focus:outline-none disabled:opacity-60"
+                className="w-full rounded-xl border border-[#c5ddf9] bg-white px-3.5 py-2.5 pr-14 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#2882f2] focus:outline-none disabled:opacity-60"
               />
               <span className="pointer-events-none absolute right-3 top-2.5 text-xs text-stone-400 tabular-nums">
                 {reply.length}/60
@@ -140,7 +140,7 @@ export function StageReviewOverlay({
               <button
                 type="submit"
                 disabled={sendingAck}
-                className="cursor-pointer rounded-xl bg-stone-900 px-5 py-2 text-sm font-medium text-white transition hover:bg-stone-800 disabled:opacity-60"
+                className="cursor-pointer rounded-xl bg-[#2882f2] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#1b71df] disabled:opacity-60"
               >
                 {sendingAck
                   ? '看山正在听…'
@@ -156,7 +156,7 @@ export function StageReviewOverlay({
               看山问：{review.question}
             </div>
             <div className="flex justify-end">
-              <div className="max-w-[85%] rounded-xl bg-stone-900 px-3.5 py-2 text-sm text-white">
+              <div className="max-w-[85%] rounded-xl bg-[#2882f2] px-3.5 py-2 text-sm text-white">
                 {ackState.userText}
               </div>
             </div>
@@ -179,7 +179,7 @@ export function StageReviewOverlay({
                 onClick={() =>
                   onContinue(ackState.userText, ackState.kanshanReply)
                 }
-                className="cursor-pointer rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800"
+                className="cursor-pointer rounded-xl bg-[#2882f2] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#1b71df]"
               >
                 带着这句话，进入下一阶段 →
               </button>

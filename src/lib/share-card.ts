@@ -109,7 +109,7 @@ export async function downloadShareCard(input: ShareCardInput) {
   let y = 104;
 
   // 2. Museum ticket top header
-  ctx.fillStyle = '#1772f6';
+  ctx.fillStyle = '#2882f2';
   ctx.beginPath();
   ctx.arc(92, y - 8, 6, 0, Math.PI * 2);
   ctx.fill();
@@ -205,7 +205,7 @@ export async function downloadShareCard(input: ShareCardInput) {
   ctx.stroke();
 
   const statItems: Array<{ label: string; valText: string; pct: number; color: string }> = [
-    { label: '健康', valText: String(input.stats.health), pct: input.stats.health, color: '#059669' },
+    { label: '健康', valText: String(input.stats.health), pct: input.stats.health, color: '#2f88f5' },
     { label: '物质', valText: input.wealthLabel, pct: input.stats.wealth, color: '#d97706' },
     { label: '能力', valText: String(input.stats.ability), pct: input.stats.ability, color: '#0284c7' },
     { label: '心态', valText: String(input.stats.mood), pct: input.stats.mood, color: '#8b5cf6' },
@@ -341,7 +341,7 @@ export async function downloadShareCard(input: ShareCardInput) {
   ctx.font = `500 20px ${SANS_STACK}`;
   ctx.fillText('十万种人生体验馆 · 知乎过来人真实亲历参照', 84, fy);
 
-  ctx.fillStyle = '#1772f6';
+  ctx.fillStyle = '#2882f2';
   ctx.font = `500 20px ${SANS_STACK}`;
   const rightFoot = '刘看山陪你走过这一程';
   const rfW = ctx.measureText(rightFoot).width;

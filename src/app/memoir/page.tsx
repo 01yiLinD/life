@@ -15,6 +15,7 @@ import type { LifeState, Memoir, StageId } from '@/engine';
 import { fallbackMemoir } from '@/llm/fallback';
 import { CitedText } from '@/components/CitedText';
 import { KanshanAvatar } from '@/components/KanshanAvatar';
+import { KanshanFigure } from '@/components/KanshanFigure';
 import { LifeMap } from '@/components/LifeMap';
 import { SourceCard } from '@/components/SourceCard';
 import { StatBars } from '@/components/StatBars';
@@ -88,7 +89,7 @@ export default function MemoirPage() {
 
   if (!state || loading || !memoir) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-4 px-4 text-center">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#f7fbff] px-4 text-center">
         <KanshanAvatar mood="thinking" size="lg" thinkingPulse />
         <div className="font-serif-editorial text-xl text-stone-900">
           刘看山正在整理你的《人生手记》…
@@ -199,20 +200,31 @@ export default function MemoirPage() {
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <main className="min-h-screen bg-[#f4f9ff] px-4 py-4 text-[#1a304c] sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1680px]">
       {/* Memoir Title Header */}
-      <header className="mb-8 text-center">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs text-stone-600 tabular-nums">
-          {isEarly
-            ? `这一生停在了 ${finalAge} 岁`
-            : `18 岁 — ${finalAge} 岁 · 临近退休`}
+      <header className="mb-4 flex flex-col gap-5 rounded-[26px] bg-gradient-to-r from-[#287ef0] via-[#368bf6] to-[#4c9bfa] px-6 py-7 text-white shadow-sm sm:flex-row sm:items-end sm:justify-between sm:px-9 sm:py-8">
+        <div className="min-w-0 max-w-3xl">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1 text-xs text-white/95 tabular-nums">
+            {isEarly
+              ? `这一生停在了 ${finalAge} 岁`
+              : `18 岁 — ${finalAge} 岁 · 临近退休`}
+          </div>
+          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-[42px] sm:leading-[1.15]">
+            {memoir.title}
+          </h1>
+          <p className="mt-3 text-sm leading-7 text-white/90 sm:text-base">
+            {memoir.epitaph}
+          </p>
         </div>
-        <h1 className="font-serif-editorial text-3xl font-semibold text-stone-900 sm:text-4xl">
-          {memoir.title}
-        </h1>
-        <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-stone-600">
-          {memoir.epitaph}
-        </p>
+        <div className="hidden shrink-0 text-right sm:block">
+          <div className="font-mono text-xs tracking-[0.18em] text-white/65">
+            LIFE MEMOIR
+          </div>
+          <div className="mt-1 font-mono text-2xl font-semibold tracking-tight text-white/95 tabular-nums">
+            18 → {finalAge}
+          </div>
+        </div>
       </header>
 
       {/* Registration + Share Card Preview */}
@@ -286,7 +298,7 @@ export default function MemoirPage() {
           type="button"
           onClick={handleExport}
           disabled={exporting}
-          className="mb-4 cursor-pointer rounded-lg bg-stone-900 px-4 py-2 text-sm text-white transition hover:bg-stone-800 disabled:opacity-50"
+          className="mb-4 cursor-pointer rounded-lg bg-[#2882f2] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#1b71df] disabled:opacity-50"
         >
           {exporting ? '正在生成图片…' : '保存分享卡图片'}
         </button>
@@ -297,7 +309,7 @@ export default function MemoirPage() {
         )}
 
         {/* 4-Axis Life Texture */}
-        <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4">
+        <div className="rounded-xl border border-stone-200 bg-[#f7faff] p-4">
           <div className="mb-1 flex items-baseline justify-between">
             <span className="text-xs font-medium text-stone-500">人生纹理</span>
             <span className="font-serif-editorial text-lg font-semibold text-stone-900">
@@ -348,7 +360,7 @@ export default function MemoirPage() {
           </div>
         </div>
 
-        <div className="relative space-y-8 border-l-2 border-stone-200 pl-5 sm:pl-7">
+        <div className="relative space-y-8 border-l-2 border-[#cbe2fd] pl-5 sm:pl-7">
           {stageOrder.map((stageId) => {
             const stageDef = content.stages.find((s) => s.id === stageId);
             const chapter = memoir.chapters.find((c) => c.stage === stageId);
@@ -371,7 +383,7 @@ export default function MemoirPage() {
             return (
               <div key={stageId} className="relative">
                 {/* Stage dot */}
-                <span className="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-stone-900 bg-[#faf8f4] sm:-left-[35px]" />
+                <span className="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-[#2882f2] bg-[#f4f9ff] sm:-left-[35px]" />
 
                 <div className="mb-3 flex flex-wrap items-baseline gap-2">
                   <h3 className="font-serif-editorial text-xl font-semibold text-stone-900">
@@ -404,7 +416,7 @@ export default function MemoirPage() {
                             key={item.index}
                             type="button"
                             onClick={() => handleJumpToSource(item.index)}
-                            className="cursor-pointer rounded-full border border-blue-200 bg-blue-50/60 px-2 py-0.5 font-medium text-[#1772f6] transition hover:bg-blue-100"
+                            className="cursor-pointer rounded-full border border-[#c5defc] bg-[#e9f3ff] px-2 py-0.5 font-medium text-[#1f76e6] transition hover:bg-[#dbeaff]"
                           >
                             [{item.index}] @{item.source.authorName}
                           </button>
@@ -436,7 +448,7 @@ export default function MemoirPage() {
 
                 {/* Night Chats Memory during this Stage */}
                 {stageChats.length > 0 && (
-                  <div className="mb-4 space-y-1.5 rounded-xl border border-stone-200/80 bg-[#faf8f4] px-3.5 py-2.5 text-xs text-stone-600">
+                  <div className="mb-4 space-y-1.5 rounded-xl border border-stone-200/80 bg-[#f7faff] px-3.5 py-2.5 text-xs text-stone-600">
                     <div className="text-[11px] font-medium text-stone-400">
                       这一程你停下来和看山的闲聊
                     </div>
@@ -476,11 +488,11 @@ export default function MemoirPage() {
                         className="rounded-xl border border-stone-200 bg-white p-4 shadow-2xs"
                       >
                         <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <span className="rounded bg-stone-900 px-2 py-0.5 font-medium text-white tabular-nums">
+                          <span className="rounded bg-[#2882f2] px-2 py-0.5 font-medium text-white tabular-nums">
                             {dec.age} 岁 · {dec.year} 年
                           </span>
                           {topic && (
-                            <span className="text-[#1772f6]">
+                            <span className="text-[#1f76e6]">
                               知乎议题：{topic.name}
                             </span>
                           )}
@@ -505,7 +517,7 @@ export default function MemoirPage() {
                         <div className="mt-3.5 border-t border-stone-100 pt-3">
                           {cardSources.length > 0 ? (
                             <div className="space-y-2.5">
-                              <div className="text-[11px] font-medium text-[#1772f6]">
+                              <div className="text-[11px] font-medium text-[#1f76e6]">
                                 知乎上走过同一道坎的人这样说：
                               </div>
                               {cardSources.map((src) => {
@@ -539,7 +551,7 @@ export default function MemoirPage() {
 
       {/* Parallel Life Counterfactual Reflection ("平行人生的回声 · 未走之路") */}
       {parallelNote && (
-        <section className="mb-8 rounded-2xl border border-stone-300/80 bg-[#faf8f4] p-6">
+        <section className="mb-8 rounded-2xl border border-stone-300/80 bg-[#f7faff] p-6">
           <div className="mb-3 flex items-center gap-3">
             <KanshanAvatar mood="thinking" size="sm" />
             <div>
@@ -598,13 +610,21 @@ export default function MemoirPage() {
       )}
 
       {/* Kanshan Farewell */}
-      <section className="mb-10 flex items-start gap-4 rounded-2xl border border-stone-200 bg-white p-6">
-        <KanshanAvatar mood="warm" size="md" />
+      <section className="mb-10 flex items-center gap-4 rounded-2xl border border-[#dceafa] bg-gradient-to-r from-[#f1f8ff] via-white to-[#eef6ff] p-6">
+        <div className="h-24 w-24 shrink-0">
+          <KanshanFigure
+            mood="warm"
+            activity="idle"
+            variant="full"
+            className="h-full w-full"
+            label="刘看山向你挥手告别"
+          />
+        </div>
         <div>
-          <div className="mb-1 text-xs font-medium text-stone-500">
+          <div className="mb-1 text-xs font-medium text-[#547194]">
             刘看山的告别
           </div>
-          <p className="leading-7 text-stone-800">{memoir.farewell}</p>
+          <p className="leading-7 text-[#2b425e]">{memoir.farewell}</p>
         </div>
       </section>
 
@@ -613,10 +633,11 @@ export default function MemoirPage() {
         <button
           type="button"
           onClick={handleRestart}
-          className="cursor-pointer rounded-xl bg-stone-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-stone-800"
+          className="cursor-pointer rounded-xl bg-[#2882f2] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1b71df]"
         >
           再走另一种人生
         </button>
+      </div>
       </div>
     </main>
   );

@@ -8,6 +8,7 @@ import {
   buildStageReviewPayload,
   createRng,
   deriveSeed,
+  getEligibleMilestones,
   getAvailableActions,
   getCalendarYear,
   getKanshanMoodForState,
@@ -28,7 +29,7 @@ import type {
 } from '@/engine';
 import { fallbackStageReview } from '@/llm/fallback';
 import { DilemmaModal } from '@/components/DilemmaModal';
-import { KanshanAvatar } from '@/components/KanshanAvatar';
+import { KanshanCompanion } from '@/components/KanshanCompanion';
 import { KanshanChatDrawer } from '@/components/KanshanChatDrawer';
 import { LifeMap } from '@/components/LifeMap';
 import { StageReviewOverlay } from '@/components/StageReviewOverlay';
@@ -93,7 +94,9 @@ export default function LifePage() {
       return;
     }
     setState(loaded);
-  }, [router]);
+    const openingMilestone = getEligibleMilestones(loaded, content)[0];
+    if (openingMilestone) setActiveEvent(openingMilestone);
+  }, [content, router]);
 
   const fetchStageReview = useCallback(
     (snapshot: LifeState, stageId: StageId): Promise<StageReview> => {
@@ -355,7 +358,7 @@ export default function LifePage() {
 
   if (!state) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-3xl items-center justify-center px-4 text-sm text-stone-500">
+      <main className="flex min-h-screen items-center justify-center bg-[#f4f9ff] px-4 text-sm text-stone-500">
         正在铺开这一生的长卷…
       </main>
     );
@@ -388,17 +391,19 @@ export default function LifePage() {
   const visiblePastLogs = showAllLogs ? pastLogsDesc : pastLogsDesc.slice(0, 4);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-6 sm:px-6 sm:py-8">
+    <main className="min-h-screen bg-[#f4f9ff] px-4 py-4 text-[#1a304c] sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1680px]">
       {/* Quiet Top Bar */}
-      <header className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
-          <span className="font-medium text-stone-800">{state.name}</span>
-          <span>·</span>
+      <header className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#287ef0] via-[#368bf6] to-[#4c9bfa] px-4 py-3 text-white shadow-sm sm:px-5">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-white/85">
+          <span className="h-2 w-2 rounded-full bg-white/90" aria-hidden="true" />
+          <span className="font-semibold text-white">{state.name}</span>
+          <span className="text-white/40">/</span>
           <span>{stageDef?.name}</span>
           {trackDef && (
             <>
-              <span>·</span>
-              <span className="rounded-full border border-stone-200 bg-white px-2.5 py-0.5 text-stone-700">
+              <span className="text-white/40">/</span>
+              <span className="rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 font-medium text-white">
                 {trackDef.name}
               </span>
             </>
@@ -408,7 +413,7 @@ export default function LifePage() {
         <button
           type="button"
           onClick={() => router.push('/')}
-          className="cursor-pointer rounded-lg border border-stone-200/90 bg-white/80 px-2.5 py-1 text-xs text-stone-500 transition hover:border-stone-400 hover:text-stone-800"
+          className="cursor-pointer rounded-lg border border-white/30 bg-white/15 px-2.5 py-1 text-xs text-white/95 transition hover:border-white/60 hover:bg-white/25"
         >
           返回开局
         </button>
@@ -425,16 +430,17 @@ export default function LifePage() {
         <LifeMap state={state} />
       </div>
 
-      {/* HERO STAGE: The Living Current Year (1in8b-style narrative spotlight) */}
-      <section className="mb-4 rounded-2xl border border-stone-200/95 bg-white p-5 shadow-xs sm:p-7">
+      <div className="grid gap-4 xl:grid-cols-12 xl:items-start">
+      {/* HERO STAGE: The Living Current Year */}
+      <section className="mb-4 rounded-2xl border border-[#dceafa] bg-white p-5 shadow-2xs xl:col-span-8 sm:p-7">
         {/* Stage Header + Time Controls */}
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
           <div>
             <div className="flex items-baseline gap-3">
-              <h1 className="font-serif-editorial text-4xl font-semibold tracking-tight text-stone-950 tabular-nums sm:text-[42px]">
+              <h1 className="font-mono text-4xl font-semibold tracking-[-0.08em] text-stone-950 tabular-nums sm:text-[42px]">
                 {state.age} 岁
               </h1>
-              <span className="font-serif-editorial text-lg text-stone-500 tabular-nums">
+              <span className="font-mono text-lg text-stone-500 tabular-nums">
                 {year} 年
               </span>
               <span className="text-xs text-stone-400">
@@ -461,8 +467,8 @@ export default function LifePage() {
                 }}
                 className={`cursor-pointer rounded-lg border px-2 py-1 text-xs font-medium tabular-nums transition ${
                   speed === s && !paused
-                    ? 'border-[#1772f6] bg-blue-50 text-[#1772f6]'
-                    : 'border-stone-200 bg-white text-stone-500 hover:border-stone-400'
+                    ? 'border-[#2882f2] bg-[#e8f2ff] text-[#1f76e6]'
+                    : 'border-[#d2e3f8] bg-white text-stone-500 hover:border-[#78b3fa]'
                 }`}
               >
                 {s}×
@@ -480,7 +486,7 @@ export default function LifePage() {
                 !!state.ended
               }
               title="直接走完今年，进入下一年"
-              className="cursor-pointer rounded-lg border border-stone-200 bg-[#faf8f4] px-2.5 py-1 text-xs font-medium text-stone-700 transition hover:border-stone-400 hover:bg-stone-100 disabled:opacity-40"
+              className="cursor-pointer rounded-lg border border-[#d2e3f8] bg-[#f5faff] px-2.5 py-1 text-xs font-medium text-[#3b5b82] transition hover:border-[#4e99f7] hover:bg-[#eaf3ff] disabled:opacity-40"
             >
               下一年
             </button>
@@ -495,7 +501,7 @@ export default function LifePage() {
                 chatOpen ||
                 !!state.ended
               }
-              className="cursor-pointer rounded-lg bg-stone-900 px-3 py-1 text-xs font-medium text-white transition hover:bg-stone-800 disabled:opacity-40"
+              className="cursor-pointer rounded-lg bg-[#2882f2] px-3 py-1 text-xs font-medium text-white transition hover:bg-[#1b71df] disabled:opacity-40"
             >
               跳至分岔 →
             </button>
@@ -504,9 +510,9 @@ export default function LifePage() {
 
         {/* Per-year meditative flowing progress bar */}
         <div className="mb-6">
-          <div className="h-1 w-full overflow-hidden rounded-full bg-stone-100">
+          <div className="h-1 w-full overflow-hidden rounded-full bg-[#e6f1fe]">
             <div
-              className="h-full rounded-full bg-stone-800/85 transition-[width] duration-75 ease-linear"
+              className="h-full rounded-full bg-[#2f88f5] transition-[width] duration-75 ease-linear"
               style={{ width: `${Math.min(100, yearProgress)}%` }}
             />
           </div>
@@ -526,7 +532,7 @@ export default function LifePage() {
         <div key={state.age} className="animate-year-enter min-h-[96px]">
           {primarySlice ? (
             <div className="flex items-start justify-between gap-4">
-              <p className="font-serif-editorial text-lg leading-8 text-stone-900 sm:text-[21px] sm:leading-9">
+              <p className="text-lg font-medium leading-8 text-stone-900 sm:text-[21px] sm:leading-9">
                 {primarySlice.entry.text}
               </p>
               <button
@@ -540,14 +546,14 @@ export default function LifePage() {
                 className={`mt-1 shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-xs transition ${
                   primarySlice.entry.starred
                     ? 'border-amber-300 bg-amber-50 text-amber-700'
-                    : 'border-stone-200 bg-[#faf8f4] text-stone-400 hover:border-amber-300 hover:text-amber-600'
+                    : 'border-stone-200 bg-[#f7faff] text-stone-400 hover:border-amber-300 hover:text-amber-600'
                 }`}
               >
                 {primarySlice.entry.starred ? '★ 已记住' : '☆ 记住'}
               </button>
             </div>
           ) : (
-            <p className="font-serif-editorial text-lg leading-8 text-stone-600">
+            <p className="text-lg font-medium leading-8 text-stone-600">
               这一年平静地翻开，日常按部就班地往前走着。
             </p>
           )}
@@ -560,7 +566,7 @@ export default function LifePage() {
                 return (
                   <div
                     key={`${entry.age}-${index}`}
-                    className="animate-year-enter rounded-xl border border-stone-200/90 bg-[#faf8f4] px-4 py-3"
+                    className="animate-year-enter rounded-xl border border-stone-200/90 bg-[#f7faff] px-4 py-3"
                   >
                     <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="font-medium text-stone-700">
@@ -602,39 +608,26 @@ export default function LifePage() {
           )}
         </div>
 
-        {/* Full-width Liu Kanshan Companion Remark inside the Stage */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200/75 bg-[#faf8f4]/90 px-3.5 py-3">
-          <div className="flex min-w-0 flex-1 items-start gap-3">
-            <KanshanAvatar mood={kanshanMood} size="sm" />
-            <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-medium text-stone-400">
-                刘看山在旁白
-              </div>
-              <p className="text-xs leading-5 text-stone-700 sm:text-sm sm:leading-6">
-                {kanshanWhisper}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setChatOpen(true)}
-            disabled={
-              !!activeEvent ||
-              !!resolvedOutcome ||
-              !!pendingReview ||
-              reviewLoading ||
-              !!state.ended
-            }
-            className="shrink-0 cursor-pointer rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:border-stone-800 hover:text-stone-950 disabled:opacity-50"
-          >
-            和看山聊两句（{remainingChats}）
-          </button>
-        </div>
+        <KanshanCompanion
+          mood={kanshanMood}
+          message={kanshanWhisper}
+          chatLabel={`和看山聊两句（${remainingChats}）`}
+          isFlowing={!isFlowBlocked}
+          speed={speed}
+          reactionSignal={`${state.decisions.length}-${state.actionHistory?.length ?? 0}`}
+          disabled={
+            !!activeEvent ||
+            !!resolvedOutcome ||
+            !!pendingReview ||
+            reviewLoading ||
+            !!state.ended
+          }
+          onChat={() => setChatOpen(true)}
+        />
       </section>
 
       {/* VOLUNTARY YEARLY ACTIONS + DAILY FOCUS PANEL */}
-      <section className="mb-4 rounded-2xl border border-stone-200/90 bg-white p-4 shadow-2xs sm:p-5">
+      <section className="mb-4 h-fit rounded-2xl border border-[#dceafa] bg-white p-4 shadow-2xs xl:col-span-4 sm:p-5">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-stone-900">
@@ -650,7 +643,7 @@ export default function LifePage() {
         </div>
 
         {actedThisYear ? (
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#faf8f4] px-4 py-3 text-xs text-stone-600">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dceafa] bg-[#f7fbff] px-4 py-3 text-xs text-stone-600">
             <span>
               今年你已选择了「
               <strong className="font-medium text-stone-900">
@@ -669,13 +662,13 @@ export default function LifePage() {
                 chatOpen ||
                 !!state.ended
               }
-              className="cursor-pointer rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-stone-800 disabled:opacity-40"
+              className="cursor-pointer rounded-lg bg-[#2882f2] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#1b71df] disabled:opacity-40"
             >
               直接步入 {state.age + 1} 岁 →
             </button>
           </div>
         ) : (
-          <div className="mb-4 grid gap-2 sm:grid-cols-2">
+          <div className="mb-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
             {availableActions.map(({ action, locked, hint }) => {
               const cat = CATEGORY_META[action.category];
               return (
@@ -687,7 +680,7 @@ export default function LifePage() {
                   className={`group flex flex-col justify-between rounded-xl border p-3 text-left transition ${
                     locked
                       ? 'cursor-not-allowed border-stone-200/70 bg-stone-50/80 opacity-65'
-                      : 'cursor-pointer border-stone-200 bg-[#faf8f4]/70 hover:border-stone-900 hover:bg-white'
+                      : 'cursor-pointer border-[#d2e3f8] bg-[#f5faff] hover:border-[#4e99f7] hover:bg-white'
                   }`}
                 >
                   <div className="mb-1 flex items-center justify-between gap-2">
@@ -728,8 +721,8 @@ export default function LifePage() {
                   onClick={() => handleChangeFocus(focusKey)}
                   className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                     active
-                      ? 'border-stone-900 bg-stone-900 text-white'
-                      : 'border-stone-200 bg-[#faf8f4] text-stone-600 hover:border-stone-400'
+                      ? 'border-[#2882f2] bg-[#2882f2] text-white'
+                      : 'border-[#d2e3f8] bg-[#f5faff] text-[#405d80] hover:border-[#4e99f7]'
                   }`}
                 >
                   {eff.label}
@@ -739,6 +732,7 @@ export default function LifePage() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* QUIET PAST CHRONICLE */}
       {pastLogsDesc.length > 0 && (
@@ -842,6 +836,7 @@ export default function LifePage() {
           onClose={() => setChatOpen(false)}
         />
       )}
+      </div>
     </main>
   );
 }

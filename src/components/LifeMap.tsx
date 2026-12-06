@@ -19,7 +19,7 @@ export function LifeMap({ state }: LifeMapProps) {
   const ages = Array.from({ length: 43 }, (_, i) => 18 + i); // 18..60
 
   return (
-    <div className="rounded-xl border border-stone-200/80 bg-white/90 px-3.5 py-2.5">
+    <div className="rounded-xl border border-[#dceafa] bg-white/95 px-3.5 py-2.5">
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-400">
         <span>人生色带（18–60 岁 · 按当年心境着色，圆点为关键节点）</span>
         <div className="flex items-center gap-2.5">

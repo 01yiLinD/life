@@ -19,20 +19,20 @@ export function SourceCard({
     <div
       className={`rounded-xl border p-3.5 text-sm transition-all duration-500 ${
         highlighted
-          ? 'border-[#1772f6] bg-blue-50/80 ring-2 ring-[#1772f6]/25'
-          : 'border-blue-100 bg-blue-50/40'
+          ? 'border-[#2882f2] bg-[#e8f2ff] ring-2 ring-[#2882f2]/25'
+          : 'border-[#d2e3f8] bg-[#f1f7ff]'
       }`}
     >
       <div className="mb-1.5 flex items-start justify-between gap-2">
         <div className="font-medium text-stone-900">
           {index !== undefined && (
-            <span className="mr-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded bg-[#1772f6] px-1 text-[10px] font-semibold text-white">
+            <span className="mr-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded bg-[#2882f2] px-1 text-[10px] font-semibold text-white">
               {index}
             </span>
           )}
           {cleanQuestionTitle(source.questionTitle)}
         </div>
-        <span className="shrink-0 rounded-full border border-blue-100 bg-white px-2 py-0.5 text-[11px] text-[#1772f6] tabular-nums">
+        <span className="shrink-0 rounded-full border border-[#cce0fb] bg-white px-2 py-0.5 text-[11px] text-[#1f76e6] tabular-nums">
           {source.voteUpCount} 赞同
         </span>
       </div>
@@ -45,7 +45,7 @@ export function SourceCard({
           href={source.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-[#1772f6] hover:underline"
+          className="font-medium text-[#1f76e6] hover:underline"
         >
           去知乎看原回答 →
         </a>

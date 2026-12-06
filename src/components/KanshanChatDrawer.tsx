@@ -162,9 +162,9 @@ export function KanshanChatDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center bg-stone-950/40 p-4 backdrop-blur-[2px] sm:items-center">
-      <div className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl border border-stone-200 bg-[#faf8f4] p-5 shadow-xl">
-        <div className="mb-3 flex items-center justify-between border-b border-stone-200/80 pb-3">
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-[#4f729c]/32 p-4 backdrop-blur-[2px] sm:items-center">
+      <div className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl border border-[#d6e8fd] bg-[#f8fbff] p-5 shadow-xl">
+        <div className="mb-3 flex items-center justify-between border-b border-[#e2effd] pb-3">
           <div className="flex items-center gap-3">
             <KanshanAvatar
               mood={turns[turns.length - 1]?.mood ?? baseMood}
@@ -199,12 +199,12 @@ export function KanshanChatDrawer({
               <div
                 className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm leading-6 ${
                   turn.role === 'user'
-                    ? 'bg-stone-900 text-white'
-                    : 'border border-stone-200 bg-white text-stone-800'
+                    ? 'bg-[#2882f2] text-white'
+                    : 'border border-[#d2e3f8] bg-white text-stone-800'
                 }`}
               >
                 {turn.age !== undefined && turn.role === 'user' && (
-                  <div className="mb-0.5 text-[10px] text-stone-400">
+                  <div className="mb-0.5 text-[10px] text-white/80">
                     {turn.age} 岁时你说
                   </div>
                 )}
@@ -226,7 +226,7 @@ export function KanshanChatDrawer({
                   type="button"
                   disabled={sending}
                   onClick={() => void sendMessage(prompt)}
-                  className="cursor-pointer rounded-full border border-stone-200 bg-white px-2.5 py-1 text-xs text-stone-600 transition hover:border-stone-400 hover:text-stone-900 disabled:opacity-50"
+                  className="cursor-pointer rounded-full border border-[#c8defa] bg-white px-2.5 py-1 text-xs text-[#3c5c84] transition hover:border-[#2882f2] hover:text-[#1f76e6] disabled:opacity-50"
                 >
                   {prompt}
                 </button>
@@ -247,12 +247,12 @@ export function KanshanChatDrawer({
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="说点什么（最多 60 字）…"
                 disabled={sending}
-                className="flex-1 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 outline-none focus:border-stone-900"
+                className="flex-1 rounded-xl border border-[#c5ddf9] bg-white px-3.5 py-2 text-sm text-stone-900 outline-none focus:border-[#2882f2]"
               />
               <button
                 type="submit"
                 disabled={sending || !input.trim()}
-                className="cursor-pointer rounded-xl bg-stone-900 px-4 py-2 text-xs font-medium text-white hover:bg-stone-800 disabled:opacity-50"
+                className="cursor-pointer rounded-xl bg-[#2882f2] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#1b71df] disabled:opacity-50"
               >
                 发送
               </button>

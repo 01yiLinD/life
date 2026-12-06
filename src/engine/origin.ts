@@ -125,7 +125,7 @@ export function createInitialLifeState(params: {
       {
         age: startAge,
         year: startYear,
-        text: `${startYear} 年夏天，${startAge} 岁的你从${hometownLabel}出发，站在成年的起点上。`,
+        text: `${startYear} 年夏天，高考结束。${startAge} 岁的你从${hometownLabel}出发，站在人生第一个重要分岔口。`,
       },
     ],
     decisions: [],

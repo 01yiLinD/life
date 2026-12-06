@@ -31,7 +31,7 @@ export function CitedText({ text, onSelectCite }: CitedTextProps) {
               }
             }}
             title={`查看引用的第 ${citeNum} 条知乎真实回答`}
-            className="mx-0.5 inline-flex h-4 min-w-4 -translate-y-0.5 cursor-pointer items-center justify-center rounded bg-[#1772f6] px-1 font-sans text-[10px] font-semibold text-white transition hover:bg-blue-700"
+            className="mx-0.5 inline-flex h-4 min-w-4 -translate-y-0.5 cursor-pointer items-center justify-center rounded bg-[#2882f2] px-1 font-sans text-[10px] font-semibold text-white transition hover:bg-[#1b71df]"
           >
             {citeNum}
           </button>

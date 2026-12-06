@@ -23,6 +23,18 @@ function findStageForAge(stages: StageDef[], age: number): StageDef {
   return stages[stages.length - 1];
 }
 
+export function getEligibleMilestones(
+  state: LifeState,
+  content: GameContent,
+): LifeEvent[] {
+  return content.events.filter(
+    (event) =>
+      event.kind === 'milestone' &&
+      !state.seenEventIds.includes(event.id) &&
+      evaluateCondition(event.when, state),
+  );
+}
+
 function pickEventForYear(
   state: LifeState,
   content: GameContent,
@@ -31,9 +43,7 @@ function pickEventForYear(
   const unseen = content.events.filter((e) => !state.seenEventIds.includes(e.id));
 
   // 1. Milestones take priority regardless of cooldown
-  const milestones = unseen.filter(
-    (e) => e.kind === 'milestone' && evaluateCondition(e.when, state),
-  );
+  const milestones = getEligibleMilestones(state, content);
   if (milestones.length > 0) {
     return rng.weightedPick(milestones, (e) => e.weight);
   }

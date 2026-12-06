@@ -8,6 +8,7 @@ import {
   createRng,
   evaluateCondition,
   getAvailableActions,
+  getEligibleMilestones,
   getAvailableChoices,
   getCalendarYear,
   performLifeAction,
@@ -32,6 +33,27 @@ describe('content schema & integrity', () => {
 
 describe('origin & allocation rules', () => {
   const content = loadContent();
+
+  it('offers the major-choice milestone immediately at the 18-year-old starting point', () => {
+    const state = createInitialLifeState({
+      seed: 42,
+      name: '测试',
+      origin: {
+        hometown: 'county',
+        family: 'normal',
+        familyTag: 'only_child',
+        cohort: 2026,
+        gender: 'f',
+      },
+      allocation: { ability: 6, mood: 6 },
+      content,
+    });
+
+    expect(state.age).toBe(18);
+    expect(getEligibleMilestones(state, content).map((event) => event.id)).toContain(
+      'study_major',
+    );
+  });
 
   it('rejects allocating points to wealth or exceeding budget/cap', () => {
     expect(validateAllocation({ wealth: 1 }, content.origins).valid).toBe(false);

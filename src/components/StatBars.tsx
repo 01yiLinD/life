@@ -9,11 +9,11 @@ interface StatBarsProps {
 }
 
 const STAT_META: Array<{ key: StatKey; label: string; barColor: string }> = [
-  { key: 'health', label: '健康', barColor: 'bg-emerald-600' },
-  { key: 'wealth', label: '物质', barColor: 'bg-amber-600' },
-  { key: 'ability', label: '能力', barColor: 'bg-sky-600' },
+  { key: 'health', label: '健康', barColor: 'bg-[#2f88f5]' },
+  { key: 'wealth', label: '物质', barColor: 'bg-amber-500' },
+  { key: 'ability', label: '能力', barColor: 'bg-sky-500' },
   { key: 'mood', label: '心态', barColor: 'bg-violet-500' },
-  { key: 'bonds', label: '羁绊', barColor: 'bg-rose-500' },
+  { key: 'bonds', label: '羁绊', barColor: 'bg-rose-400' },
 ];
 
 export function formatDeltaBadges(delta?: Delta): Array<{
@@ -70,7 +70,7 @@ export function StatBars({
         return (
           <div
             key={item.key}
-            className={`rounded-xl border border-stone-200/80 bg-white/90 ${
+            className={`rounded-xl border border-[#dceafa] bg-white/95 ${
               compact ? 'px-2 py-1.5 sm:px-2.5 sm:py-2' : 'px-2.5 py-2'
             }`}
           >
