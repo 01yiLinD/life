@@ -1,0 +1,171 @@
+[
+  {
+    "id": "early_career_town_boundary",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        24,
+        29
+      ],
+      "stages": [
+        "early_career"
+      ],
+      "tracks": [
+        "small_town"
+      ]
+    },
+    "weight": 65,
+    "topicId": "stay_or_return",
+    "title": "熟人介绍的“帮忙”",
+    "body": "亲戚在饭桌上撮合你帮他朋友做一单专业活，嘴上说着“都是自己人，好处少不了”，却始终不提具体报酬。",
+    "choices": [
+      {
+        "id": "quote_clearly",
+        "label": "礼貌把工作量和费用先说清楚",
+        "lean": {
+          "others": -1,
+          "ideal": -1
+        },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": {
+              "ability": 0.4
+            },
+            "delta": {
+              "wealth": 4,
+              "ability": 2,
+              "mood": 2,
+              "bonds": -1
+            },
+            "log": "丑话说在前头反而省心，对方爽快付了定金，你也第一次在熟人圈立住了规矩。"
+          },
+          {
+            "weight": 40,
+            "delta": {
+              "mood": -2,
+              "bonds": -4
+            },
+            "log": "对方笑着说“再看看”，事后亲戚私下念叨你太见外，小城的人情边界果然不好拿捏。"
+          }
+        ]
+      },
+      {
+        "id": "decline_politely",
+        "label": "以工作忙为由婉拒，不搅进人情账",
+        "lean": {
+          "risk": -1,
+          "others": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "mood": 3,
+              "health": 2,
+              "bonds": -1
+            },
+            "log": "你借口年底项目紧推掉了，省下两个周末，也免去一场可能扯皮的烂尾账。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -1,
+              "bonds": -3
+            },
+            "log": "饭桌气氛冷了几分钟，好在过年再见时大家都默契地没再提这茬。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_town_shop",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "small_town"
+      ]
+    },
+    "weight": 65,
+    "topicId": "side_hustle",
+    "title": "街角的店面转让",
+    "body": "熟悉的店主打算把生意转出去，地段你天天路过，但真实毛利和淡季损耗外人看不清。接手得掏出一笔积蓄。",
+    "choices": [
+      {
+        "id": "test_shop",
+        "label": "先跟着盯半个月账，合适就盘下来",
+        "requires": {
+          "stat": {
+            "wealth": {
+              "min": 28
+            }
+          }
+        },
+        "requiresHint": "至少需要一定积蓄（物质 ≥ 28）才能考虑盘店",
+        "lean": {
+          "risk": 2,
+          "ideal": 1
+        },
+        "outcomes": [
+          {
+            "weight": 55,
+            "weightBy": {
+              "ability": 0.5
+            },
+            "delta": {
+              "wealth": 7,
+              "ability": 4,
+              "health": -3,
+              "mood": 2
+            },
+            "setTrack": "freelance",
+            "log": "你算清了房租和熟客复购才动手，小店撑过了头三个月，慢慢成了稳当的营生。"
+          },
+          {
+            "weight": 45,
+            "delta": {
+              "wealth": -8,
+              "mood": -4,
+              "ability": 2
+            },
+            "log": "盘下来才发现淡季流水远不如转让前好看，撑了半年及时转手，交了一笔实在的学费。"
+          }
+        ]
+      },
+      {
+        "id": "keep_day_job",
+        "label": "不动积蓄，安心守着现有工作",
+        "lean": {
+          "risk": -2,
+          "ideal": -1
+        },
+        "outcomes": [
+          {
+            "weight": 70,
+            "delta": {
+              "mood": 2,
+              "health": 2,
+              "wealth": 1
+            },
+            "log": "你把那笔存款继续留在卡里，后来听说接手小店的人换了两茬，心里暗暗庆幸。"
+          },
+          {
+            "weight": 30,
+            "delta": {
+              "mood": -2
+            },
+            "log": "路过那家重新装修后生意红火的小店时，你偶尔还是会想，如果当初试一把会怎样。"
+          }
+        ]
+      }
+    ]
+  }
+]

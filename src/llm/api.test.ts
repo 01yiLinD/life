@@ -6,10 +6,12 @@ import { POST as memoirPost } from '@/app/api/memoir/route';
 import { POST as reviewPost } from '@/app/api/review/route';
 import { loadContent } from '@/content';
 import {
+  buildContextSearchQuery,
   buildMemoirPayload,
   buildStageReviewPayload,
   createInitialLifeState,
   createRng,
+  rankSourcesForContext,
   resolveChoice,
 } from '@/engine';
 import { sanitizeInlineCitations } from './client';
@@ -181,5 +183,74 @@ describe('API routes & graceful degradation (zero env vars)', () => {
     expect(res.status).toBe(200);
     const data = (await res.json()) as { reply: string; mood: string };
     expect(data.reply).toContain('最想留住宿舍熄灯后的夜谈');
+  });
+
+  it('matches Zhihu sources to the exact choice perspective (married vs single, rent vs buy, return vs stay)', () => {
+    const marriageTopic = content.topics.find((t) => t.id === 'marriage_child')!;
+    const marriedRanked = rankSourcesForContext(marriageTopic.sources, {
+      eventTitle: '三十岁后的亲密与家庭',
+      choiceLabel: '定下来，组建自己的小家庭',
+      outcomeLog: '你们办了场不算铺张的婚礼，几年后迎来新生命。',
+    });
+    expect(marriedRanked[0].questionTitle).toContain('婚姻生活');
+
+    const singleRanked = rankSourcesForContext(marriageTopic.sources, {
+      eventTitle: '三十岁后的亲密与家庭',
+      choiceLabel: '不为了凑合而结婚，按自己的节奏生活',
+      outcomeLog: '你把精力留给了工作、朋友和独处。',
+    });
+    expect(singleRanked[0].questionTitle).toContain('不曾结婚');
+
+    const houseTopic = content.topics.find((t) => t.id === 'buy_house')!;
+    const rentRanked = rankSourcesForContext(houseTopic.sources, {
+      eventTitle: '要不要咬牙上车买房',
+      choiceLabel: '继续租房，把现金流和选择权留在手里',
+      outcomeLog: '你没有背上长债，手里的现金让你睡得安稳许多。',
+    });
+    expect(rentRanked[0].questionTitle).toContain('不买房');
+
+    const buyRanked = rankSourcesForContext(houseTopic.sources, {
+      eventTitle: '要不要咬牙上车买房',
+      choiceLabel: '凑齐首付签合同，给自己一个落脚处',
+      outcomeLog: '拿到钥匙那天，你第一次觉得在这座城市站稳了。',
+    });
+    expect(buyRanked[0].questionTitle).toContain('买房');
+
+    const q = buildContextSearchQuery({
+      eventTitle: '股票解禁与金手铐',
+      choiceLabel: '解禁即分批卖出落袋为安',
+      trackName: '互联网大厂',
+    });
+    expect(q).toContain('互联网大厂');
+    expect(q).toContain('股票解禁与金手铐');
+  });
+
+  it('carries live fetchedSources from decisions into Memoir payload', () => {
+    const majorEvent = content.events.find((e) => e.id === 'study_major')!;
+    const afterChoice = resolveChoice(
+      sampleState,
+      majorEvent,
+      majorEvent.choices[0].id,
+      content,
+      createRng(42),
+    ).state;
+    const liveSource = {
+      id: 'live-custom-001',
+      questionTitle: '大一转专业到底值不值得？',
+      authorName: '实时知乎答主',
+      voteUpCount: 1234,
+      url: 'https://www.zhihu.com/question/12345/answer/67890',
+      excerpt: '大一硬拼绩点成功转专业到热门实战方向，虽然补课很累但毕业出路宽了很多。',
+      fetchedAt: '2026-12-06T07:00:00.000Z',
+    };
+    const stateWithLive = {
+      ...afterChoice,
+      decisions: afterChoice.decisions.map((d) => ({
+        ...d,
+        fetchedSources: [liveSource],
+      })),
+    };
+    const payload = buildMemoirPayload(stateWithLive, content);
+    expect(payload.sources.some((s) => s.source.id === 'live-custom-001')).toBe(true);
   });
 });

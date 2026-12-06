@@ -1,3 +1,8 @@
+import {
+  getMajorCategoryDef,
+  getStudyRegionDef,
+  getUniversityTierDef,
+} from './gaokao';
 import type {
   Condition,
   Delta,
@@ -37,7 +42,7 @@ export function applyDelta(stats: Stats, delta?: Delta): Stats {
 
 export function evaluateCondition(
   condition: Condition | undefined,
-  state: Pick<LifeState, 'age' | 'stage' | 'track' | 'tags' | 'stats' | 'origin'>,
+  state: Pick<LifeState, 'age' | 'stage' | 'track' | 'tags' | 'stats' | 'origin' | 'finance'>,
 ): boolean {
   if (!condition) return true;
 
@@ -87,6 +92,32 @@ export function evaluateCondition(
     }
   }
 
+  if (condition.finance) {
+    const fin = state.finance;
+    if (!fin) return false;
+    if (condition.finance.cashMin !== undefined && fin.cashWan < condition.finance.cashMin) {
+      return false;
+    }
+    if (condition.finance.cashMax !== undefined && fin.cashWan > condition.finance.cashMax) {
+      return false;
+    }
+    if (condition.finance.debtMin !== undefined && fin.debtWan < condition.finance.debtMin) {
+      return false;
+    }
+    if (
+      condition.finance.netWorthMin !== undefined &&
+      fin.netWorthWan < condition.finance.netWorthMin
+    ) {
+      return false;
+    }
+    if (
+      condition.finance.netWorthMax !== undefined &&
+      fin.netWorthWan > condition.finance.netWorthMax
+    ) {
+      return false;
+    }
+  }
+
   if (condition.origin) {
     for (const [k, allowed] of Object.entries(condition.origin)) {
       if (!allowed || allowed.length === 0) continue;
@@ -117,6 +148,14 @@ export function formatTemplate(
     state.origin.familyTag;
   const trackLabel =
     content.tracks.find((t) => t.id === state.track)?.name ?? state.track;
+  const universityLabel =
+    getUniversityTierDef(state.origin.universityTier)?.label ?? '大学院校';
+  const studyRegionLabel =
+    getStudyRegionDef(state.origin.studyRegion)?.label ?? '求学城市';
+  const majorLabel =
+    getMajorCategoryDef(state.origin.majorCategory)?.label ?? '所选专业';
+  const gaokaoScoreLabel =
+    state.origin.gaokaoScore !== undefined ? `${state.origin.gaokaoScore}` : '高考';
 
   return template
     .replaceAll('{name}', state.name)
@@ -126,7 +165,11 @@ export function formatTemplate(
     .replaceAll('{hometown}', hometownLabel)
     .replaceAll('{family}', familyLabel)
     .replaceAll('{familyTag}', familyTagLabel)
-    .replaceAll('{track}', trackLabel);
+    .replaceAll('{track}', trackLabel)
+    .replaceAll('{university}', universityLabel)
+    .replaceAll('{studyRegion}', studyRegionLabel)
+    .replaceAll('{major}', majorLabel)
+    .replaceAll('{gaokaoScore}', gaokaoScoreLabel);
 }
 
 export function getWealthTierLabel(wealth: number, content: GameContent): string {

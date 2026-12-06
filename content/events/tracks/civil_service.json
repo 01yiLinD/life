@@ -1,0 +1,251 @@
+[
+  {
+    "id": "early_career_civil_desk",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        24,
+        29
+      ],
+      "stages": [
+        "early_career"
+      ],
+      "tracks": [
+        "civil_service"
+      ]
+    },
+    "weight": 65,
+    "topicId": "stay_or_return",
+    "title": "基层窗口轮岗",
+    "body": "单位安排年轻干部轮岗：去基层窗口每天直面群众，或者留在综合办公室继续写材料。两边都算历练。",
+    "choices": [
+      {
+        "id": "go_frontline",
+        "label": "主动报名去基层窗口历练一年",
+        "lean": {
+          "risk": 1,
+          "others": 2,
+          "ideal": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": {
+              "bonds": 0.4
+            },
+            "delta": {
+              "ability": 4,
+              "bonds": 5,
+              "mood": 2,
+              "health": -2
+            },
+            "log": "在窗口帮老人办完业务听到那句谢谢时，你第一次觉得手里的工作落到了实处。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "ability": 2,
+              "mood": -4,
+              "health": -2
+            },
+            "log": "一连几周被情绪激动的办事人指着鼻子抱怨，下班坐上公交车你一句话都不想说。"
+          }
+        ]
+      },
+      {
+        "id": "stay_office",
+        "label": "留在综合办打磨材料与流程",
+        "lean": {
+          "risk": -1,
+          "ideal": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": {
+              "ability": 0.4
+            },
+            "delta": {
+              "ability": 4,
+              "wealth": 1,
+              "mood": 1
+            },
+            "log": "你把公文和汇报口径练得很熟，领导开会时开始习惯先问你的意见。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -3,
+              "health": -2
+            },
+            "log": "一稿改八遍成了常态，年底看着满屏的文件夹，偶尔会怀疑自己究竟产出了什么。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_civil_transfer",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "civil_service"
+      ]
+    },
+    "weight": 65,
+    "topicId": "stay_or_return",
+    "title": "离家更近的调动机会",
+    "body": "系统内有个新岗位通勤能省下一半时间，方便照顾家里，但日常事务琐碎得多，晋升空间也更窄。",
+    "choices": [
+      {
+        "id": "apply_transfer",
+        "label": "申请调动，把通勤时间还给生活",
+        "lean": {
+          "others": 2,
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 70,
+            "delta": {
+              "bonds": 5,
+              "health": 4,
+              "mood": 3,
+              "ability": -1
+            },
+            "log": "每天多出一个多小时在家吃晚饭，人没那么紧绷了，虽偶有杂事也还扛得住。"
+          },
+          {
+            "weight": 30,
+            "delta": {
+              "bonds": 2,
+              "mood": -3,
+              "health": 1
+            },
+            "log": "确实离家近了，但新科室人际微妙、杂活缠身，你花了大半年才适应过来。"
+          }
+        ]
+      },
+      {
+        "id": "stay_current_post",
+        "label": "留在熟悉的业务口，再冲一冲职级",
+        "lean": {
+          "risk": 1,
+          "others": -1
+        },
+        "outcomes": [
+          {
+            "weight": 55,
+            "weightBy": {
+              "ability": 0.4,
+              "bonds": 0.3
+            },
+            "delta": {
+              "wealth": 3,
+              "ability": 3,
+              "mood": 2,
+              "health": -2
+            },
+            "log": "留在熟悉的平台踩中了提拔节点，辛苦没白费，但接送家人的事还得靠家里多搭手。"
+          },
+          {
+            "weight": 45,
+            "delta": {
+              "mood": -2,
+              "health": -2
+            },
+            "log": "职级排期又往后顺延了一轮，早高峰堵在高架上时，你偶尔会想起那个离家近的岗位。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_civil_care",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        38,
+        49
+      ],
+      "stages": [
+        "midlife"
+      ],
+      "tracks": [
+        "civil_service"
+      ]
+    },
+    "weight": 65,
+    "topicId": "parent_illness",
+    "title": "请假条与陪诊单",
+    "body": "家里老人复查碰上单位专项检查，请假怕给科室添麻烦，不请又放心不下老人独自在医院排队。",
+    "choices": [
+      {
+        "id": "take_leave_care",
+        "label": "坦诚向领导请假，提前交接好材料",
+        "lean": {
+          "others": 2,
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 70,
+            "weightBy": {
+              "bonds": 0.4
+            },
+            "delta": {
+              "bonds": 6,
+              "mood": 3,
+              "health": -1
+            },
+            "log": "你提前两晚把台账理清交给同事，领导爽快批了假，陪完老人心里踏实多了。"
+          },
+          {
+            "weight": 30,
+            "delta": {
+              "bonds": 4,
+              "mood": -2,
+              "health": -2
+            },
+            "log": "人去了医院，手机却一直响个不停，回来后连着加了三天班才把欠账补齐。"
+          }
+        ]
+      },
+      {
+        "id": "coordinate_family",
+        "label": "请亲属或专业陪诊先顶一天，忙完再补陪",
+        "lean": {
+          "risk": -1,
+          "ideal": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "wealth": -2,
+              "bonds": 2,
+              "mood": 1
+            },
+            "log": "花钱请了靠谱的陪诊员全程拍照同步，工作没耽误，周末你又回家做了顿热饭。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "wealth": -2,
+              "bonds": -2,
+              "mood": -3
+            },
+            "log": "老人在电话里嘴上说没事，挂完电话后你看着窗外，还是觉得亏欠了家里。"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,9 +1,11 @@
 import { getWealthTierLabel } from '@/engine/conditions';
-import type { Delta, GameContent, StatKey, Stats } from '@/engine/types';
+import { formatWan } from '@/engine/finance';
+import type { Delta, FinanceState, GameContent, StatKey, Stats } from '@/engine/types';
 
 interface StatBarsProps {
   stats: Stats;
   content: GameContent;
+  finance?: FinanceState;
   compact?: boolean;
   recentDelta?: Delta;
 }
@@ -16,18 +18,42 @@ const STAT_META: Array<{ key: StatKey; label: string; barColor: string }> = [
   { key: 'bonds', label: '羁绊', barColor: 'bg-rose-400' },
 ];
 
-export function formatDeltaBadges(delta?: Delta): Array<{
-  key: StatKey;
+export function formatDeltaBadges(
+  delta?: Delta,
+  cashDeltaWan?: number,
+  debtDeltaWan?: number,
+): Array<{
+  key: string;
   text: string;
   positive: boolean;
 }> {
-  if (!delta) return [];
-  const badges: Array<{ key: StatKey; text: string; positive: boolean }> = [];
+  const badges: Array<{ key: string; text: string; positive: boolean }> = [];
+
+  if (cashDeltaWan && cashDeltaWan !== 0) {
+    badges.push({
+      key: 'cash',
+      text: `现金 ${formatWan(cashDeltaWan, { signed: true })}`,
+      positive: cashDeltaWan > 0,
+    });
+  }
+  if (debtDeltaWan && debtDeltaWan !== 0) {
+    badges.push({
+      key: 'debt',
+      text:
+        debtDeltaWan > 0
+          ? `负债 +${formatWan(debtDeltaWan)}`
+          : `减债 ${formatWan(Math.abs(debtDeltaWan))}`,
+      positive: debtDeltaWan < 0,
+    });
+  }
+
+  if (!delta) return badges;
 
   for (const item of STAT_META) {
     const val = delta[item.key];
     if (!val || val === 0) continue;
     if (item.key === 'wealth') {
+      if (cashDeltaWan && cashDeltaWan !== 0) continue;
       const arrow = Math.abs(val) >= 5 ? (val > 0 ? '↑↑' : '↓↓') : val > 0 ? '↑' : '↓';
       badges.push({
         key: item.key,
@@ -49,6 +75,7 @@ export function formatDeltaBadges(delta?: Delta): Array<{
 export function StatBars({
   stats,
   content,
+  finance,
   compact = false,
   recentDelta,
 }: StatBarsProps) {
@@ -64,7 +91,10 @@ export function StatBars({
     >
       {STAT_META.map((item) => {
         const value = stats[item.key];
-        const isDanger = item.key === 'health' && value <= 25;
+        const isDanger =
+          (item.key === 'health' && value <= 25) ||
+          (item.key === 'mood' && value <= 22) ||
+          (item.key === 'wealth' && Boolean(finance && finance.cashWan < 0));
         const deltaVal = recentDelta?.[item.key] ?? 0;
 
         return (
@@ -83,7 +113,11 @@ export function StatBars({
                   isDanger ? 'text-rose-600' : 'text-stone-800'
                 }`}
               >
-                {item.key === 'wealth' ? wealthTier : value}
+                {item.key === 'wealth'
+                  ? finance
+                    ? `${wealthTier} · ${formatWan(finance.netWorthWan)}`
+                    : wealthTier
+                  : value}
                 {deltaVal !== 0 && item.key !== 'wealth' && (
                   <span
                     className={`ml-0.5 text-[10px] font-normal ${

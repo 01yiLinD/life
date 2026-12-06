@@ -1,0 +1,98 @@
+[
+  {
+    "id": "thirties_overseas_roots",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "overseas"
+      ]
+    },
+    "weight": 92,
+    "topicId": "stay_or_return",
+    "title": "异国长居，还是归国回乡",
+    "body": "在海外熬过了最难的适应期，长期居留的窗口就在眼前；可每次视频电话里，国内父母的头发都比上次更白了一点，一万公里的时差横在中间。",
+    "choices": [
+      {
+        "id": "settle_abroad",
+        "label": "办下长期身份留在海外，守住这边的生活边界",
+        "lean": {
+          "away": 3,
+          "others": -2,
+          "ideal": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "wealth": 9,
+              "mood": 5,
+              "health": 3,
+              "bonds": -6
+            },
+            "log": "你在异国安了家，工作与生活的边界清爽分明，只是每年春节成了日历上最安静的一天。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "wealth": 6,
+              "mood": -2,
+              "bonds": -7
+            },
+            "log": "收入与福利都很稳，但职场隐形天花板与故乡渐行渐远的距离感，偶尔会在深夜泛上来。"
+          }
+        ]
+      },
+      {
+        "id": "return_china",
+        "label": "趁三十出头带着海外履历回国，离父母更近一些",
+        "lean": {
+          "away": -3,
+          "others": 3,
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": {
+              "ability": 0.5
+            },
+            "delta": {
+              "bonds": 10,
+              "wealth": 4,
+              "ability": 3,
+              "health": -3
+            },
+            "removeTags": [
+              "went_overseas"
+            ],
+            "addTags": [
+              "ever_bigtech"
+            ],
+            "setTrack": "bigtech",
+            "log": "你退掉了异国公寓飞回国内，虽然重新卷进了快节奏职场，但周末坐高铁就能吃到家里的热饭。"
+          },
+          {
+            "weight": 40,
+            "delta": {
+              "bonds": 8,
+              "mood": -3,
+              "wealth": -2
+            },
+            "removeTags": [
+              "went_overseas"
+            ],
+            "setTrack": "regular_corp",
+            "log": "回国后花了大半年重新适应国内的汇报节奏与人情往来，落差不小，但父母脸上的笑容多了很多。"
+          }
+        ]
+      }
+    ]
+  }
+]

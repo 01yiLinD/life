@@ -4,6 +4,7 @@ import {
   formatTemplate,
   getCalendarYear,
 } from './conditions';
+import { applyActionFinance } from './finance';
 import { computeOutcomeWeight } from './outcomes';
 import type { Rng } from './rng';
 import type {
@@ -105,17 +106,28 @@ export function performLifeAction(
   const eligible = action.outcomes.filter((o) => evaluateCondition(o.when, state));
   const pool = eligible.length > 0 ? eligible : action.outcomes;
 
+  const peerOutcomes = pool.map((o) => ({ ...o, setTrack: undefined }));
   const picked = rng.weightedPick(pool, (o) =>
-    computeOutcomeWeight({ ...o, setTrack: undefined }, state),
+    computeOutcomeWeight({ ...o, setTrack: undefined }, state, peerOutcomes),
   );
 
-  const nextStats = applyDelta(state.stats, picked.delta);
+  const finResult = applyActionFinance(state, picked.delta, picked.cashDeltaWan);
+  const rawNextStats = applyDelta(state.stats, picked.delta);
+  const nextStats = {
+    ...rawNextStats,
+    wealth: finResult.syncedWealthStat,
+  };
   const tagSet = new Set(state.tags);
   if (picked.addTags) {
     for (const t of picked.addTags) tagSet.add(t);
   }
   if (picked.removeTags) {
     for (const t of picked.removeTags) tagSet.delete(t);
+  }
+  if (finResult.finance.cashWan < 0) {
+    tagSet.add('cash_crisis');
+  } else {
+    tagSet.delete('cash_crisis');
   }
 
   const nextLean = { ...state.lean };
@@ -141,6 +153,7 @@ export function performLifeAction(
   const nextState: LifeState = {
     ...state,
     stats: nextStats,
+    finance: finResult.finance,
     tags: Array.from(tagSet),
     lean: nextLean,
     lastActionAge: state.age,
@@ -167,6 +180,7 @@ export function performLifeAction(
         actionId: action.id,
         actionLabel: action.label,
         delta: picked.delta,
+        cashDeltaWan: finResult.cashDeltaWan !== 0 ? finResult.cashDeltaWan : undefined,
         kanshanComment,
       },
     ],

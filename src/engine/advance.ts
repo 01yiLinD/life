@@ -4,6 +4,7 @@ import {
   formatTemplate,
   getCalendarYear,
 } from './conditions';
+import { advanceYearlyFinance } from './finance';
 import type { Rng } from './rng';
 import type {
   AdvanceResult,
@@ -33,6 +34,35 @@ export function getEligibleMilestones(
       !state.seenEventIds.includes(event.id) &&
       evaluateCondition(event.when, state),
   );
+}
+
+export function isTrackExclusiveEvent(
+  event: LifeEvent,
+  trackId: string,
+): boolean {
+  return (
+    Array.isArray(event.when.tracks) &&
+    event.when.tracks.length === 1 &&
+    event.when.tracks[0] === trackId
+  );
+}
+
+function getEffectiveDilemmaWeight(
+  event: LifeEvent,
+  state: LifeState,
+  stageTrackEventCount: number,
+): number {
+  let weight = event.weight;
+  if (isTrackExclusiveEvent(event, state.track)) {
+    if (stageTrackEventCount === 0) {
+      weight *= state.cooldown.stageEventCount >= 1 ? 3.0 : 1.9;
+    } else if (stageTrackEventCount === 1) {
+      weight *= 1.1;
+    } else {
+      weight *= 0.55;
+    }
+  }
+  return weight;
 }
 
 function pickEventForYear(
@@ -67,7 +97,24 @@ function pickEventForYear(
     sinceLast >= minGap + 2 ? 0.9 : sinceLast >= minGap + 1 ? 0.72 : 0.58;
   if (rng.next() > triggerChance) return undefined;
 
-  return rng.weightedPick(dilemmas, (e) => e.weight);
+  // Balance track-exclusive career arcs with universal life events per stage
+  const eventById = new Map(content.events.map((e) => [e.id, e]));
+  let stageTrackEventCount = 0;
+  for (const decision of state.decisions) {
+    if (decision.stage !== state.stage) continue;
+    const prevEvent = eventById.get(decision.eventId);
+    if (
+      prevEvent &&
+      prevEvent.kind === 'dilemma' &&
+      prevEvent.when.tracks?.length === 1
+    ) {
+      stageTrackEventCount += 1;
+    }
+  }
+
+  return rng.weightedPick(dilemmas, (e) =>
+    getEffectiveDilemmaWeight(e, state, stageTrackEventCount),
+  );
 }
 
 function pickFlavorEntry(
@@ -148,6 +195,46 @@ export function advanceYear(
   };
   stats = applyDelta(stats, microNoise);
 
+  // Persistent consequences of unresolved stress/overwork/burnout/debt
+  if (tagSet.has('overworked')) {
+    stats = applyDelta(stats, {
+      health: -1,
+      mood: nextAge % 2 === 0 ? -1 : 0,
+    });
+  }
+  if (tagSet.has('parent_ill') && !tagSet.has('parent_gone')) {
+    stats = applyDelta(stats, { mood: -1 });
+  }
+  if (stats.mood <= 18) {
+    stats = applyDelta(stats, { health: -1, ability: -1 });
+  }
+
+  // Advance real annual wealth ledger (income, living, mortgage, child, medical, debt interest)
+  const financeStep = advanceYearlyFinance(
+    state,
+    nextAge,
+    stats,
+    tagSet,
+    rng,
+  );
+  if (financeStep.mortgagePaidOff) {
+    tagSet.delete('mortgage');
+  }
+  if (financeStep.inCashCrisis) {
+    tagSet.add('cash_crisis');
+    stats = applyDelta(stats, {
+      mood: -2,
+      health: financeStep.finance.cashWan <= -15 ? -1 : 0,
+      bonds: -1,
+    });
+  } else {
+    tagSet.delete('cash_crisis');
+  }
+  stats = {
+    ...stats,
+    wealth: financeStep.syncedWealthStat,
+  };
+
   const year = getCalendarYear(state.origin, nextAge);
 
   const yearDelta: Delta = {
@@ -163,6 +250,7 @@ export function advanceYear(
     age: nextAge,
     stage: nextStageDef.id,
     stats,
+    finance: financeStep.finance,
     tags: Array.from(tagSet),
     cooldown: stageChanged
       ? { lastEventAge: state.cooldown.lastEventAge, stageEventCount: 0 }

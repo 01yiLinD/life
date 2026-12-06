@@ -92,7 +92,8 @@ export const sourceRefInputSchema = z.object({
 
 export const memoirRequestSchema = z.object({
   name: z.string().min(1).max(32),
-  originSummary: z.string().min(1).max(160),
+  originSummary: z.string().min(1).max(200),
+  trackName: z.string().max(40).optional(),
   ended: z.object({
     age: z.number().int(),
     reason: z.enum(['retire', 'health']),
@@ -114,6 +115,7 @@ export const memoirRequestSchema = z.object({
   decisions: z
     .array(
       z.object({
+        eventId: z.string().max(60).optional(),
         age: z.number().int(),
         stage: stageIdSchema,
         title: z.string().max(80),
@@ -139,6 +141,7 @@ export const memoirRequestSchema = z.object({
       z.object({
         index: z.number().int().positive(),
         topicId: z.string().max(60),
+        matchedEventId: z.string().max(60).optional(),
         source: sourceRefInputSchema,
       }),
     )
@@ -148,9 +151,12 @@ export const memoirRequestSchema = z.object({
 export const askRequestSchema = z.object({
   topicId: z.string().min(1).max(60),
   hometownLabel: z.string().min(1).max(32),
-  originSummary: z.string().min(1).max(160),
+  originSummary: z.string().min(1).max(200),
   age: z.number().int().min(18).max(60),
   eventTitle: z.string().min(1).max(80),
+  trackName: z.string().max(40).optional(),
+  majorLabel: z.string().max(40).optional(),
+  universityLabel: z.string().max(40).optional(),
   choices: z.array(z.string().max(120)).max(5).optional(),
   statSummary: z.string().max(220).optional(),
 });

@@ -27,6 +27,15 @@ export const conditionSchema = z.object({
   tagsAny: z.array(z.string()).optional(),
   tagsNone: z.array(z.string()).optional(),
   stat: z.record(statKeySchema, statBoundSchema).optional(),
+  finance: z
+    .object({
+      cashMin: z.number().optional(),
+      cashMax: z.number().optional(),
+      debtMin: z.number().optional(),
+      netWorthMin: z.number().optional(),
+      netWorthMax: z.number().optional(),
+    })
+    .optional(),
   origin: z
     .object({
       hometown: z
@@ -40,6 +49,32 @@ export const conditionSchema = z.object({
         .array(z.union([z.literal(2010), z.literal(2018), z.literal(2026)]))
         .optional(),
       gender: z.array(z.enum(['m', 'f'])).optional(),
+      universityTier: z
+        .array(
+          z.enum([
+            'c9_985',
+            'tier_985',
+            'tier_211',
+            'tier_yiben',
+            'tier_erben',
+            'tier_vocational',
+          ]),
+        )
+        .optional(),
+      studyRegion: z
+        .array(z.enum(['tier1', 'new_tier1', 'provincial', 'local_or_remote']))
+        .optional(),
+      majorCategory: z
+        .array(
+          z.enum([
+            'cs_ee',
+            'finance_econ',
+            'engineering',
+            'medicine_normal',
+            'humanities_pure',
+          ]),
+        )
+        .optional(),
     })
     .optional(),
 });
@@ -158,6 +193,9 @@ export const outcomeSchema = z.object({
   weight: z.number().positive(),
   weightBy: z.record(statKeySchema, z.number()).optional(),
   delta: z.record(statKeySchema, z.number()),
+  cashDeltaWan: z.number().optional(),
+  debtDeltaWan: z.number().optional(),
+  assetDeltaWan: z.number().optional(),
   addTags: z.array(z.string()).optional(),
   removeTags: z.array(z.string()).optional(),
   setTrack: z.string().optional(),
@@ -184,7 +222,7 @@ export const lifeEventSchema = z.object({
   topicId: z.string().min(1),
   title: z.string().min(1),
   body: z.string().min(1),
-  choices: z.array(choiceSchema).min(2).max(4),
+  choices: z.array(choiceSchema).min(2).max(8),
 });
 
 export const flavorSchema = z.object({
@@ -199,6 +237,7 @@ export const actionOutcomeSchema = z.object({
   weight: z.number().positive(),
   weightBy: z.record(statKeySchema, z.number()).optional(),
   delta: z.record(statKeySchema, z.number()),
+  cashDeltaWan: z.number().optional(),
   addTags: z.array(z.string()).optional(),
   removeTags: z.array(z.string()).optional(),
   log: z.string().min(1),

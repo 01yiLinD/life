@@ -1,0 +1,165 @@
+[
+  {
+    "id": "early_career_corp_train",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        24,
+        29
+      ],
+      "stages": [
+        "early_career"
+      ],
+      "tracks": [
+        "regular_corp"
+      ]
+    },
+    "weight": 65,
+    "topicId": "quit_or_hop",
+    "title": "外派培训名额",
+    "body": "公司有一个去总部封闭培训一个月的名额，回来大概率接新业务线；但你手头这摊日常活还没人顶。",
+    "choices": [
+      {
+        "id": "go_training",
+        "label": "加班写好交接文档，争取去总部",
+        "lean": {
+          "risk": 2,
+          "away": 1
+        },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": {
+              "ability": 0.5
+            },
+            "delta": {
+              "ability": 6,
+              "wealth": 3,
+              "mood": 2,
+              "health": -2
+            },
+            "log": "培训让你跳出了琐碎执行层，回来后顺理成章接手了利润更高的新条线。"
+          },
+          {
+            "weight": 40,
+            "delta": {
+              "ability": 3,
+              "bonds": -2,
+              "mood": -2
+            },
+            "log": "学到了新方法，但回来发现原部门已重新分工，你花了好几个月才找回位置。"
+          }
+        ]
+      },
+      {
+        "id": "stay_and_consolidate",
+        "label": "把名额让出去，先守好手头业务",
+        "lean": {
+          "risk": -2,
+          "away": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "bonds": 3,
+              "mood": 2,
+              "health": 2
+            },
+            "log": "老客户和部门节奏都稳住了，没有大起大落，但也隐约看到天花板就在不远处。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -3,
+              "ability": -1
+            },
+            "log": "半年后新业务成了公司重点，当初去培训的同事已经开始带小组了。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_corp_raise",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "regular_corp"
+      ]
+    },
+    "weight": 65,
+    "topicId": "buy_house",
+    "title": "涨薪与通勤的交换",
+    "body": "另一家公司开出高 25% 的薪水，但单程通勤要多四十分钟。家里花钱的地方越来越多，精力也越来越紧。",
+    "choices": [
+      {
+        "id": "take_raise",
+        "label": "接下新岗位，先把家庭现金流垫厚",
+        "lean": {
+          "risk": 1,
+          "ideal": -1
+        },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": {
+              "ability": 0.4
+            },
+            "delta": {
+              "wealth": 7,
+              "ability": 3,
+              "health": -4,
+              "bonds": -2
+            },
+            "log": "每个月进账多了实打实的一截，代价是早出晚归，在地铁上补觉成了日常。"
+          },
+          {
+            "weight": 40,
+            "delta": {
+              "wealth": 4,
+              "health": -5,
+              "mood": -4
+            },
+            "log": "新公司流程混乱、加班频繁，多出来的薪水有一半像是在补贴疲惫和外卖。"
+          }
+        ]
+      },
+      {
+        "id": "keep_commute",
+        "label": "留住现在的作息，不拿精力换这点差价",
+        "lean": {
+          "risk": -1,
+          "others": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "health": 3,
+              "mood": 3,
+              "bonds": 4
+            },
+            "log": "你婉拒了 offer，保住了六点半准时回家的日常，家里气氛松弛了不少。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "mood": -2,
+              "wealth": -2,
+              "bonds": 1
+            },
+            "log": "日子过得不累，但年底盘点家庭账单时，还是感到手里余粮紧巴巴的。"
+          }
+        ]
+      }
+    ]
+  }
+]

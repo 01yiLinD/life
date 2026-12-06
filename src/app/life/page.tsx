@@ -8,6 +8,8 @@ import {
   buildStageReviewPayload,
   createRng,
   deriveSeed,
+  ensureFinanceState,
+  formatTemplate,
   getEligibleMilestones,
   getAvailableActions,
   getCalendarYear,
@@ -24,6 +26,7 @@ import type {
   LifeEvent,
   LifeState,
   ResolveChoiceResult,
+  SourceRef,
   StageId,
   StageReview,
 } from '@/engine';
@@ -34,6 +37,7 @@ import { KanshanChatDrawer } from '@/components/KanshanChatDrawer';
 import { LifeMap } from '@/components/LifeMap';
 import { StageReviewOverlay } from '@/components/StageReviewOverlay';
 import { StatBars, formatDeltaBadges } from '@/components/StatBars';
+import { WealthLedgerCard } from '@/components/WealthLedgerCard';
 import { loadLifeState, saveLifeState } from '@/lib/storage';
 
 type Speed = 0.5 | 1 | 2 | 4;
@@ -70,6 +74,7 @@ export default function LifePage() {
   const [recentDelta, setRecentDelta] = useState<Delta | undefined>(undefined);
 
   const [activeEvent, setActiveEvent] = useState<LifeEvent | null>(null);
+  const [dilemmaMinimized, setDilemmaMinimized] = useState(false);
   const [resolvedOutcome, setResolvedOutcome] =
     useState<ResolveChoiceResult | null>(null);
 
@@ -82,6 +87,7 @@ export default function LifePage() {
   } | null>(null);
 
   const prefetchedReviews = useRef<Partial<Record<StageId, Promise<StageReview>>>>({});
+  const fetchedSourcesRef = useRef<Record<string, SourceRef[]>>({});
 
   useEffect(() => {
     const loaded = loadLifeState();
@@ -164,6 +170,7 @@ export default function LifePage() {
 
       if (result.happenings.event) {
         setActiveEvent(result.happenings.event);
+        setDilemmaMinimized(false);
         setResolvedOutcome(null);
         return { stopped: true };
       }
@@ -259,16 +266,28 @@ export default function LifePage() {
       ),
     );
     const resolved = resolveChoice(state, activeEvent, choiceId, content, rng);
-    saveLifeState(resolved.state);
-    setState(resolved.state);
+    const liveSources = fetchedSourcesRef.current[activeEvent.id];
+    const nextState: LifeState =
+      liveSources && liveSources.length > 0 && resolved.state.decisions.length > 0
+        ? {
+            ...resolved.state,
+            decisions: resolved.state.decisions.map((d, idx, arr) =>
+              idx === arr.length - 1 ? { ...d, fetchedSources: liveSources } : d,
+            ),
+          }
+        : resolved.state;
+    delete fetchedSourcesRef.current[activeEvent.id];
+    saveLifeState(nextState);
+    setState(nextState);
     setRecentDelta(resolved.delta);
-    setResolvedOutcome(resolved);
+    setResolvedOutcome({ ...resolved, state: nextState });
   };
 
   const handleConfirmOutcome = () => {
     if (!state) return;
     setResolvedOutcome(null);
     setActiveEvent(null);
+    setDilemmaMinimized(false);
     yearProgressRef.current = 55;
     setYearProgress(55);
 
@@ -365,6 +384,7 @@ export default function LifePage() {
   }
 
   const year = getCalendarYear(state.origin, state.age);
+  const finance = ensureFinanceState(state);
   const stageDef = content.stages.find((s) => s.id === state.stage);
   const trackDef = content.tracks.find((t) => t.id === state.track);
   const kanshanMood = getKanshanMoodForState(state);
@@ -419,16 +439,42 @@ export default function LifePage() {
         </button>
       </header>
 
-      {/* Compact 5-Dimension Ribbon + 43-Year Color Strip */}
+      {/* Compact 5-Dimension Ribbon + Wealth Ledger + 43-Year Color Strip */}
       <div className="mb-3 space-y-2.5">
         <StatBars
           stats={state.stats}
+          finance={finance}
           content={content}
           compact
           recentDelta={recentDelta}
         />
+        <WealthLedgerCard finance={finance} compact />
         <LifeMap state={state} />
       </div>
+
+      {/* Reopen Banner when a Dilemma/Milestone is Temporarily Minimized */}
+      {activeEvent && dilemmaMinimized && !resolvedOutcome && (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#8dbdf8] bg-[#e9f3ff] px-4 py-3 text-sm shadow-2xs">
+          <div className="min-w-0 text-[#1a304c]">
+            <span className="mr-2 inline-flex rounded-full bg-[#2882f2] px-2 py-0.5 text-[11px] font-medium text-white">
+              待定分岔 · 时间已暂停
+            </span>
+            <span className="font-semibold">
+              「{formatTemplate(activeEvent.title, state, content)}」
+            </span>
+            <span className="ml-1.5 text-xs text-stone-600">
+              你可以先查看当前财务、历史记录或找看山聊两句，想好了再继续做决定。
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setDilemmaMinimized(false)}
+            className="shrink-0 cursor-pointer rounded-xl bg-[#2882f2] px-4 py-1.5 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#1b71df]"
+          >
+            继续做决定 →
+          </button>
+        </div>
+      )}
 
       <div className="grid gap-4 xl:grid-cols-12 xl:items-start">
       {/* HERO STAGE: The Living Current Year */}
@@ -492,9 +538,15 @@ export default function LifePage() {
             </button>
             <button
               type="button"
-              onClick={handleFastForward}
+              onClick={() => {
+                if (activeEvent && dilemmaMinimized) {
+                  setDilemmaMinimized(false);
+                } else {
+                  handleFastForward();
+                }
+              }}
               disabled={
-                !!activeEvent ||
+                (!!activeEvent && !dilemmaMinimized) ||
                 !!resolvedOutcome ||
                 !!pendingReview ||
                 reviewLoading ||
@@ -503,7 +555,7 @@ export default function LifePage() {
               }
               className="cursor-pointer rounded-lg bg-[#2882f2] px-3 py-1 text-xs font-medium text-white transition hover:bg-[#1b71df] disabled:opacity-40"
             >
-              跳至分岔 →
+              {activeEvent && dilemmaMinimized ? '回到待定分岔 →' : '跳至分岔 →'}
             </button>
           </div>
         </div>
@@ -562,7 +614,7 @@ export default function LifePage() {
           {extraImprints.length > 0 && (
             <div className="mt-4 space-y-2.5 border-t border-stone-100 pt-3.5">
               {extraImprints.map(({ entry, index }) => {
-                const badges = formatDeltaBadges(entry.delta);
+                const badges = formatDeltaBadges(entry.delta, entry.cashDeltaWan);
                 return (
                   <div
                     key={`${entry.age}-${index}`}
@@ -616,7 +668,7 @@ export default function LifePage() {
           speed={speed}
           reactionSignal={`${state.decisions.length}-${state.actionHistory?.length ?? 0}`}
           disabled={
-            !!activeEvent ||
+            (!!activeEvent && !dilemmaMinimized) ||
             !!resolvedOutcome ||
             !!pendingReview ||
             reviewLoading ||
@@ -809,8 +861,13 @@ export default function LifePage() {
           event={activeEvent}
           content={content}
           resolvedOutcome={resolvedOutcome}
+          minimized={dilemmaMinimized}
+          onMinimize={() => setDilemmaMinimized(true)}
           onChoose={handleChoose}
           onConfirmOutcome={handleConfirmOutcome}
+          onSourcesFetched={(eventId, sources) => {
+            fetchedSourcesRef.current[eventId] = sources;
+          }}
         />
       )}
 

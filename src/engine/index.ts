@@ -1,6 +1,8 @@
 export * from './types';
 export * from './rng';
 export * from './conditions';
+export * from './gaokao';
+export * from './finance';
 export * from './origin';
 export * from './outcomes';
 export * from './actions';
@@ -8,4 +10,5 @@ export * from './badges';
 export * from './advance';
 export * from './texture';
 export * from './whispers';
+export * from './sources';
 export * from './summary';

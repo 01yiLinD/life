@@ -1,0 +1,369 @@
+[
+  {
+    "id": "thirties_free_contract",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "freelance"
+      ]
+    },
+    "weight": 65,
+    "topicId": "side_hustle",
+    "title": "一份排他长约",
+    "body": "老客户愿意签一年保底合同，但要求你不能再接同行单子。现金流稳当了，却也有点像变相回到坐班。",
+    "choices": [
+      {
+        "id": "sign_retainer",
+        "label": "签下长约，先换一年踏实收入",
+        "lean": {
+          "risk": -2,
+          "ideal": -1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "wealth": 7,
+              "mood": 3,
+              "ability": 1
+            },
+            "log": "不用每个月到处找单子后，你终于有整块时间把交付质量提上一个台阶。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "wealth": 4,
+              "mood": -3,
+              "health": -2
+            },
+            "log": "客户仗着包年不断加需求，你一边干活一边意识到，把鸡蛋放进一个篮子还是太被动。"
+          }
+        ]
+      },
+      {
+        "id": "keep_multiple_clients",
+        "label": "拒绝排他条款，保留多客户池",
+        "lean": {
+          "risk": 2,
+          "ideal": 1
+        },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": {
+              "ability": 0.5,
+              "bonds": 0.3
+            },
+            "delta": {
+              "wealth": 5,
+              "ability": 4,
+              "mood": 3
+            },
+            "log": "虽然少了保底，但口碑滚起来后，你手里的客户结构反而比以前更健康。"
+          },
+          {
+            "weight": 40,
+            "delta": {
+              "wealth": -4,
+              "mood": -3
+            },
+            "log": "接下来有两个月出现空档期，看着零进账的账单，你不得不重新审视自己的抗风险底线。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_free_deposit",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        30,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "freelance"
+      ]
+    },
+    "weight": 65,
+    "topicId": "side_hustle",
+    "title": "新客户的付款条件",
+    "body": "一个大单子催你马上开工，但对方坚持全部验收后才结款。这个月手头正好没有别的进账。",
+    "choices": [
+      {
+        "id": "insist_milestone_pay",
+        "label": "坚持先付定金、按阶段结款",
+        "lean": {
+          "risk": -1,
+          "ideal": 1
+        },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": {
+              "ability": 0.4
+            },
+            "delta": {
+              "wealth": 6,
+              "mood": 3,
+              "ability": 2
+            },
+            "log": "对方犹豫了一天还是按合同付了首款，守住底线反而让后面的沟通顺畅得多。"
+          },
+          {
+            "weight": 40,
+            "delta": {
+              "wealth": -2,
+              "mood": -2
+            },
+            "log": "客户转身找了更便宜的团队，你空了一周，但也避开了一笔可能拖成坏账的买卖。"
+          }
+        ]
+      },
+      {
+        "id": "do_small_pilot",
+        "label": "先做一版付费小样，降低双方顾虑",
+        "lean": {
+          "risk": 1,
+          "others": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": {
+              "ability": 0.4
+            },
+            "delta": {
+              "wealth": 5,
+              "bonds": 3,
+              "ability": 2,
+              "health": -2
+            },
+            "log": "三天的小样打消了客户疑虑，不仅顺利签约，后来对方还给你介绍了新客户。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "wealth": 1,
+              "mood": -3,
+              "health": -2
+            },
+            "log": "小样交上去后对方迟迟没推进正单，你只收回一点辛苦费，学乖了以后不再轻易垫工。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_scale_or_steady",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        32,
+        37
+      ],
+      "stages": [
+        "thirties"
+      ],
+      "tracks": [
+        "freelance"
+      ]
+    },
+    "weight": 65,
+    "topicId": "side_hustle",
+    "title": "小生意迎来放大窗口",
+    "body": "手里的业务口碑不错，订单开始接不过来。你可以借一笔钱租办公室招人扩大规模，或者守住小而美，甚至趁行情好谈一次并购退出。",
+    "choices": [
+      {
+        "id": "expand_team",
+        "label": "加杠杆招人扩团队，冲一把更大的盘子",
+        "requires": {
+          "stat": {
+            "wealth": {
+              "min": 35
+            }
+          }
+        },
+        "requiresHint": "需要一定资金底气（物质 ≥ 35）才能承担固定人力成本",
+        "lean": {
+          "risk": 3,
+          "ideal": 1
+        },
+        "outcomes": [
+          {
+            "weight": 50,
+            "weightBy": {
+              "ability": 0.6,
+              "bonds": 0.3
+            },
+            "delta": {
+              "wealth": 14,
+              "ability": 5,
+              "mood": 4,
+              "health": -4
+            },
+            "log": "熬过头半年的管理磨合后，团队跑出稳定复购，你的收入迈上了一个全新台阶。"
+          },
+          {
+            "weight": 50,
+            "delta": {
+              "wealth": -12,
+              "mood": -6,
+              "health": -4,
+              "ability": 3
+            },
+            "log": "固定工资和房租像沙漏一样往下漏，撑了一年不得不裁员收缩，切身体会了现金流的残酷。"
+          }
+        ]
+      },
+      {
+        "id": "stay_boutique",
+        "label": "不盲目扩张，提单价守住“小而美”的高利润",
+        "lean": {
+          "risk": -2,
+          "ideal": 2
+        },
+        "outcomes": [
+          {
+            "weight": 75,
+            "delta": {
+              "wealth": 6,
+              "mood": 5,
+              "health": 3
+            },
+            "log": "你只服务少数懂行的老客户，没有房租和发薪焦虑，赚得不多不少，日子却很自由。"
+          },
+          {
+            "weight": 25,
+            "delta": {
+              "wealth": 2,
+              "mood": -1
+            },
+            "log": "安稳是安稳，只是看着当年一起起步的同行做大了规模，心里难免泛起一点波澜。"
+          }
+        ]
+      },
+      {
+        "id": "merge_and_cashout",
+        "label": "和行业大团队谈合作并入，趁高点落袋为安",
+        "lean": {
+          "risk": -1,
+          "ideal": -2
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": {
+              "wealth": 10,
+              "health": 2,
+              "mood": 2
+            },
+            "setTrack": "regular_corp",
+            "log": "拿到一笔实在的并购款后你转任业务顾问，卸下了每天睁眼算账的紧绷感。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "wealth": 5,
+              "mood": -3
+            },
+            "setTrack": "regular_corp",
+            "log": "并入大公司后流程处处受限，你拿到尾款后开始怀念当年自己说了算的痛快。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_free_partner",
+    "kind": "dilemma",
+    "when": {
+      "age": [
+        38,
+        49
+      ],
+      "stages": [
+        "midlife"
+      ],
+      "tracks": [
+        "freelance"
+      ]
+    },
+    "weight": 65,
+    "topicId": "side_hustle",
+    "title": "一个人接不完的单子",
+    "body": "两个大项目撞在同一周交付，靠自己通宵肯定扛不住。拉一位靠谱同行分包，意味着要让出一半利润和部分话语权。",
+    "choices": [
+      {
+        "id": "partner_up",
+        "label": "找同行分工协作，试着不再单打独斗",
+        "lean": {
+          "others": 2,
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": {
+              "bonds": 0.4
+            },
+            "delta": {
+              "wealth": 5,
+              "bonds": 5,
+              "health": 2,
+              "ability": 2
+            },
+            "log": "你们提前写清了权责和分成，两单都按时交付，你也第一次有了能互相托底的搭档。"
+          },
+          {
+            "weight": 35,
+            "delta": {
+              "wealth": 1,
+              "mood": -4,
+              "bonds": -2
+            },
+            "log": "对方交付标准和你想的有偏差，最后两天你不得不亲自返工，赚的钱全贴在了情绪上。"
+          }
+        ]
+      },
+      {
+        "id": "scale_down",
+        "label": "主动推掉一单，保住口碑和身体",
+        "lean": {
+          "risk": -1,
+          "ideal": 1
+        },
+        "outcomes": [
+          {
+            "weight": 70,
+            "delta": {
+              "health": 4,
+              "mood": 3,
+              "wealth": -2
+            },
+            "log": "你把精力集中在更有把握的那个项目上，客户很满意，也没把自己熬垮。"
+          },
+          {
+            "weight": 30,
+            "delta": {
+              "wealth": -4,
+              "mood": -2,
+              "health": 2
+            },
+            "log": "推掉的那位老客户后来转去了别家，看着当月账单，你安慰自己至少睡了个好觉。"
+          }
+        ]
+      }
+    ]
+  }
+]

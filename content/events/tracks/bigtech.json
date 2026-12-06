@@ -1,0 +1,915 @@
+[
+  {
+    "id": "bigtech_probation_ship",
+    "kind": "dilemma",
+    "when": {
+      "age": [23, 26],
+      "stages": ["early_career"],
+      "tracks": ["bigtech"]
+    },
+    "weight": 80,
+    "topicId": "overtime_health",
+    "title": "试用期的大促主链路",
+    "body": "进大厂刚满半年，业务线迎来年度关键节点。组里有一块年代久远、文档残缺的核心旧模块没人愿接，导师私下问你敢不敢趁这个窗口认领下来。",
+    "choices": [
+      {
+        "id": "grab_core_module",
+        "label": "接下没人敢碰的核心旧模块，熬出不可替代的实战履历",
+        "lean": { "risk": 2, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 52,
+            "weightBy": { "ability": 0.45 },
+            "delta": { "ability": 6, "wealth": 5, "health": -5, "mood": 2 },
+            "addTags": ["bt_core_owner", "overworked"],
+            "log": "你连着三个周末泡在园区里把旧代码一行行啃透，大促零故障扛过去那天，主管在全组周报里点名表扬了你。"
+          },
+          {
+            "weight": 28,
+            "delta": { "ability": 4, "wealth": 2, "health": -6, "mood": -4 },
+            "addTags": ["bt_core_owner", "overworked"],
+            "log": "上线当晚出了次小抖动，你通宵回滚救火才勉强兜住。虽然没拿到最高档评语，但整个组现在只有你最懂这套底层逻辑。"
+          },
+          {
+            "weight": 20,
+            "delta": { "ability": 1, "wealth": -2, "health": -7, "mood": -7 },
+            "addTags": ["overworked"],
+            "log": "老模块的隐藏债务远超预期，大促峰值突发雪崩故障。你背了主要复盘责任，不仅奖金泡汤，试用期也险些延期。"
+          }
+        ]
+      },
+      {
+        "id": "deliver_cleanly",
+        "label": "稳稳把手头需求做到零事故、文档清晰，靠靠谱立口碑",
+        "lean": { "risk": -1, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 58,
+            "delta": { "ability": 3, "bonds": 5, "mood": 3, "health": -1 },
+            "addTags": ["bt_reputation"],
+            "log": "你没有盲目揽雷，却把上下游联调和交接文档做得极细致。合作方和同组人都说，把活交给你最省心。"
+          },
+          {
+            "weight": 24,
+            "delta": { "ability": 2, "bonds": 2, "mood": -1 },
+            "log": "试用期稳稳转正了，只是年终述职时你明显感到，按部就班的贡献在汇报 PPT 里不太抢眼。"
+          },
+          {
+            "weight": 18,
+            "delta": { "ability": 1, "wealth": -2, "mood": -5 },
+            "log": "年底团队压缩调薪名额，稳扎稳打的你因为缺少「亮眼攻坚战绩」被归为平庸档，错过了首轮涨薪。"
+          }
+        ]
+      },
+      {
+        "id": "pair_with_senior",
+        "label": "先找资深老员工结对评估风险，划清边界后再分担其中一半",
+        "lean": { "risk": 0, "others": 2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 52,
+            "weightBy": { "bonds": 0.35, "ability": 0.25 },
+            "delta": { "ability": 5, "bonds": 4, "wealth": 3, "health": -2 },
+            "addTags": ["bt_core_owner", "bt_reputation"],
+            "log": "老员工欣赏你的分寸感，手把手带你避开了几个历史大坑。你既摸到了核心业务，又没把自己推进孤立无援的火坑。"
+          },
+          {
+            "weight": 28,
+            "delta": { "ability": 3, "health": -3, "mood": -2 },
+            "log": "前期沟通拉扯耗掉了不少精力，最后脏活累活还是多落在了你头上，但你也算摸清了大厂协作的潜规则。"
+          },
+          {
+            "weight": 20,
+            "delta": { "ability": 2, "bonds": -5, "mood": -6, "health": -3 },
+            "log": "压测出问题时老员工率先撇清责任，把历史遗留坑全推到了你头上。你吃了一记闷亏，也彻底明白了口头承诺靠不住。"
+          }
+        ]
+      },
+      {
+        "id": "shadow_product_biz",
+        "label": "本职之外多旁听业务复盘，尽早弄懂产品到底靠什么赚钱",
+        "lean": { "risk": 1, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 50,
+            "weightBy": { "ability": 0.35 },
+            "delta": { "ability": 5, "wealth": 3, "mood": 3 },
+            "log": "你不再只盯着自己那几行需求，开始从营收和留存视角提建议，老板很快注意到你身上少见的业务敏感度。"
+          },
+          {
+            "weight": 28,
+            "delta": { "ability": 2, "mood": -2, "bonds": -1 },
+            "log": "有资深同事私下提醒你先把本职基本功打牢再聊宏大叙事，你收敛了锋芒，但看问题的视野已经回不去了。"
+          },
+          {
+            "weight": 22,
+            "delta": { "ability": -1, "mood": -6, "bonds": -3, "wealth": -1 },
+            "log": "精力分散导致本职交付接连出现低级疏漏，转正评审会上被导师当场打断，要求你延期一个月整改。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "early_career_tech_oncall",
+    "kind": "dilemma",
+    "when": {
+      "age": [24, 29],
+      "stages": ["early_career"],
+      "tracks": ["bigtech"]
+    },
+    "weight": 75,
+    "topicId": "overtime_health",
+    "title": "轮值表上的深夜报警",
+    "body": "核心链路缺人值班，主动多顶一轮容易进晋升提名，但意味着手机 24 小时不能静音、随时可能在凌晨三点被告警电话叫醒。",
+    "choices": [
+      {
+        "id": "take_extra_oncall",
+        "label": "多接一轮值班，顺便把整条核心链路摸透",
+        "lean": { "risk": 1, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 52,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "ability": 5, "wealth": 5, "health": -6, "mood": -1 },
+            "addTags": ["bt_core_owner", "overworked"],
+            "log": "你扛住了两次大促深夜故障，绩效拿了靠前档位，只是从此听见工作软件的提示音就下意识心悸。"
+          },
+          {
+            "weight": 28,
+            "delta": { "ability": 2, "health": -7, "mood": -4 },
+            "addTags": ["overworked"],
+            "log": "凌晨三点爬起来排查了一个历史遗留坑，白天照常开会，连着两周头晕耳鸣，开始怀疑值不值。"
+          },
+          {
+            "weight": 20,
+            "delta": { "wealth": -3, "health": -8, "mood": -7 },
+            "addTags": ["overworked"],
+            "log": "连轴转到后半夜神志发懵，你误执行了一条线上回滚命令导致短时中断，不仅绩效扣档，人也彻底熬垮了。"
+          }
+        ]
+      },
+      {
+        "id": "build_automation",
+        "label": "拒绝盲目人肉救火，拉同事熬两周把自动化降级与监控补齐",
+        "lean": { "risk": 1, "ideal": 2, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 50,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "ability": 6, "bonds": 4, "health": 2, "mood": 4 },
+            "addTags": ["bt_reputation"],
+            "log": "自动化兜底脚本上线后，全组半夜告警量直接掉了一大半。你既没透支身体，还在晋升评审里拿出了最硬的工程亮点。"
+          },
+          {
+            "weight": 26,
+            "delta": { "ability": 3, "health": -3, "mood": -2 },
+            "log": "业务迭代太快，脚本刚写完又被新需求冲散，两头兼顾累得够呛，好在大家记住了你的担当。"
+          },
+          {
+            "weight": 24,
+            "delta": { "ability": 1, "health": -4, "mood": -6, "bonds": -3 },
+            "log": "仓促上线的自动降级脚本暗藏边界漏洞，反而在大促夜触发了连环误切流量。方案被紧急叫停，你也成了复盘会众矢之的。"
+          }
+        ]
+      },
+      {
+        "id": "rotate_fairly",
+        "label": "坚持按排班均摊，非值班时段手机开免打扰守住睡眠",
+        "lean": { "risk": -1, "others": -1 },
+        "outcomes": [
+          {
+            "weight": 55,
+            "delta": { "health": 4, "mood": 3, "bonds": 1 },
+            "log": "你明确了自己的工作边界，周末终于能安心关掉电脑去公园晒太阳，整个人重新活了过来。"
+          },
+          {
+            "weight": 25,
+            "delta": { "health": 2, "mood": -2, "wealth": -1 },
+            "log": "睡眠保住了，但半年述职时，那些凌晨在群里救过火的同事明显更容易被老板看见。"
+          },
+          {
+            "weight": 20,
+            "delta": { "health": 1, "mood": -5, "wealth": -3, "bonds": -2 },
+            "log": "偏偏赶上非值班夜里你负责的下游出事、电话没人接，主管把「缺乏主人翁意识」写进评语，当年晋升直接出局。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bigtech_performance_pip",
+    "kind": "dilemma",
+    "when": {
+      "age": [26, 29],
+      "stages": ["early_career"],
+      "tracks": ["bigtech"]
+    },
+    "weight": 78,
+    "topicId": "quit_or_hop",
+    "title": "季度绩效的 3.25 与暗流",
+    "body": "所在业务线突然收缩，部门强制摊派低绩效名额。前任主管调走后，新老板把不及预期的档位落在了你头上，还话里有话地说下季度要「重点观察」。",
+    "choices": [
+      {
+        "id": "leverage_core_work",
+        "label": "整理核心链路线上数据与关键产出，直接约隔级主管正式复核",
+        "visibleWhen": { "tagsAll": ["bt_core_owner"] },
+        "lean": { "risk": 1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 54,
+            "weightBy": { "ability": 0.35 },
+            "delta": { "wealth": 5, "mood": 6, "ability": 3, "bonds": -1 },
+            "log": "隔级主管看完详实的线上稳定性和大促数据后当场改了口径。你不仅保住了正常绩效和年终奖，还顺势调去了更受重视的条线。"
+          },
+          {
+            "weight": 24,
+            "delta": { "mood": 1, "wealth": 1, "bonds": -3 },
+            "log": "复核没能改掉已落盘的档位，但隔级记住了你的扎实底子，私下帮你牵线了一笔体面的内部转岗。"
+          },
+          {
+            "weight": 22,
+            "delta": { "mood": -7, "bonds": -5, "wealth": -3, "health": -2 },
+            "addTags": ["layoff_risk"],
+            "log": "隔级终究选择维护新老板的权威，维持了原判。越级申诉后你彻底得罪了直属主管，接下来的季度处处受掣肘。"
+          }
+        ]
+      },
+      {
+        "id": "internal_transfer",
+        "label": "趁标签还没贴死，立刻找熟人走「内部活水」转去增长业务组",
+        "lean": { "risk": 0, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 50,
+            "weightBy": { "bonds": 0.4, "ability": 0.3 },
+            "delta": { "mood": 4, "ability": 3, "bonds": 2 },
+            "log": "靠平时攒下的好口碑，一位老同事很快帮你内推到了新事业群。换了土壤后，你发现自己根本不是能力不行，只是站错了坑。"
+          },
+          {
+            "weight": 24,
+            "delta": { "mood": -2, "health": -2, "bonds": -1 },
+            "log": "现主管在流程上拖了两个月才放人，活水折腾得身心俱疲，好在总算离开了一潭死水。"
+          },
+          {
+            "weight": 26,
+            "delta": { "mood": -7, "bonds": -4, "health": -3 },
+            "addTags": ["layoff_risk"],
+            "log": "活水面试走漏了风声，现主管在内部背调里给了负面评价直接卡死转岗。你留在原组彻底坐了冷板凳。"
+          }
+        ]
+      },
+      {
+        "id": "prep_and_jump",
+        "label": "不跟办公室政治耗着，请年假集中刷题面试，拿外部报价离场",
+        "lean": { "risk": 2, "away": 1 },
+        "outcomes": [
+          {
+            "weight": 46,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "wealth": 8, "ability": 4, "mood": 5, "health": -3 },
+            "log": "你把委屈全转化成了面试准备，六周后拿着涨薪 25% 的竞对 offer 递了辞呈，走出旧园区那天脚步格外轻快。"
+          },
+          {
+            "weight": 30,
+            "delta": { "wealth": 1, "mood": -2, "health": 2 },
+            "setTrack": "regular_corp",
+            "log": "头部大厂普遍缩编，聊了一圈后你签了一家待遇稍低但准点下班的中型公司，至少先脱离了窒息的氛围。"
+          },
+          {
+            "weight": 24,
+            "delta": { "wealth": -4, "mood": -7, "health": -3 },
+            "setTrack": "gap",
+            "log": "外部市场比想象中冷得多，连挂几场终面后请假太频又被公司提前约谈，你没拿到下家就被迫进入了空窗期。"
+          }
+        ]
+      },
+      {
+        "id": "take_package_reset",
+        "label": "顺势和 HR 谈妥一笔协商补偿，休整几个月重新校准方向",
+        "requires": { "stat": { "wealth": { "min": 24 } } },
+        "requiresHint": "至少需要一定积蓄底盘（物质 ≥ 24）支撑休整期",
+        "lean": { "risk": 1, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 55,
+            "delta": { "wealth": 3, "health": 6, "mood": 5 },
+            "setTrack": "gap",
+            "log": "签完离职补偿协议那天，你把工牌剪成两半扔进垃圾桶。手里拿着缓冲金，终于可以睡到自然醒再想清楚下一站。"
+          },
+          {
+            "weight": 45,
+            "delta": { "wealth": -7, "health": -1, "mood": -6 },
+            "setTrack": "gap",
+            "log": "HR 咬死绩效不达标只肯给微薄补偿，双方闹得很僵。仓促裸辞后空窗期一拖再拖，看着余额焦虑盖过了一切轻松。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_tech_manager",
+    "kind": "dilemma",
+    "when": {
+      "age": [30, 36],
+      "stages": ["thirties"],
+      "tracks": ["bigtech"]
+    },
+    "weight": 82,
+    "topicId": "overtime_health",
+    "title": "带团队，还是守在专业线",
+    "body": "部门扩编，老板问你愿不愿意转管理带一个八人小组。名头、职级和股票倾斜都好看，但以后一半时间都要泡在对齐会、向上汇报和绩效打分里。",
+    "choices": [
+      {
+        "id": "become_manager",
+        "label": "接下小组正式转管理线，往业务负责人方向走",
+        "lean": { "risk": 1, "others": 1, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 52,
+            "weightBy": { "bonds": 0.35, "ability": 0.25 },
+            "delta": { "wealth": 8, "ability": 3, "bonds": 3, "health": -3 },
+            "addTags": ["bt_manager"],
+            "log": "你慢慢学会把具体工作交出去，替组员挡住不合理需求，也第一次站到更高处看清了业务全局与资源分配。"
+          },
+          {
+            "weight": 26,
+            "delta": { "wealth": 4, "mood": -5, "health": -4, "bonds": -2 },
+            "addTags": ["bt_manager"],
+            "log": "夹在老板的激进指标和下属的情绪之间两头受气，你常常在深夜怀念一个人安静做事的日子。"
+          },
+          {
+            "weight": 22,
+            "delta": { "wealth": -1, "mood": -7, "health": -4, "bonds": -4 },
+            "addTags": ["layoff_risk"],
+            "log": "小组连续两个季度没达标，核心骨干接连离职。年底组织调整时你被撤掉管理头衔降回一线，颜面和精力两头落空。"
+          }
+        ]
+      },
+      {
+        "id": "stay_ic",
+        "label": "留在专业深耕线，继续啃全公司最难的底层架构与核心难题",
+        "lean": { "risk": -1, "ideal": 2, "others": -1 },
+        "outcomes": [
+          {
+            "weight": 56,
+            "weightBy": { "ability": 0.45 },
+            "delta": { "ability": 7, "mood": 4, "wealth": 4 },
+            "addTags": ["bt_principal_ic"],
+            "log": "你成了团队里绕不开的资深专家，不用应付虚头巴脑的汇报拉扯，凭硬实力赢得尊重，心里清爽很多。"
+          },
+          {
+            "weight": 24,
+            "delta": { "ability": 3, "mood": -2, "wealth": 0 },
+            "addTags": ["bt_principal_ic"],
+            "log": "专业依然过硬，但每次组织架构调整和分饼时，你都更明显地感受到纯个人贡献者的话语权边界。"
+          },
+          {
+            "weight": 20,
+            "delta": { "ability": 1, "mood": -6, "wealth": -3 },
+            "addTags": ["layoff_risk"],
+            "log": "公司战略转向后砍掉了你深耕两年的底层专项。没有团队和资源话语权，你在新周期里一下子成了最容易被审视的高薪老员工。"
+          }
+        ]
+      },
+      {
+        "id": "hybrid_tech_lead",
+        "label": "先带三四人的核心专项组试水，既练带人也不彻底脱离一线",
+        "lean": { "risk": 0, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 52,
+            "weightBy": { "ability": 0.35, "bonds": 0.25 },
+            "delta": { "ability": 5, "wealth": 5, "bonds": 4, "health": -2 },
+            "addTags": ["bt_reputation"],
+            "log": "小专项组跑得很顺，你既没丢掉一线手感，也赢得了年轻同事的真心服气，进可攻退可守。"
+          },
+          {
+            "weight": 26,
+            "delta": { "ability": 2, "health": -5, "mood": -2 },
+            "log": "一边写核心方案一边盯进度，活干了两份、管理头衔却还没落袋，那半年累得够呛。"
+          },
+          {
+            "weight": 22,
+            "delta": { "health": -5, "mood": -6, "bonds": -2, "wealth": -1 },
+            "log": "既想自己把代码写漂亮又得应付跨组对齐，结果两头失守。项目延期后，老板评价你「既放不下执行又撑不起团队」。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bigtech_rsu_window",
+    "kind": "dilemma",
+    "when": {
+      "age": [31, 36],
+      "stages": ["thirties"],
+      "tracks": ["bigtech"]
+    },
+    "weight": 78,
+    "topicId": "buy_house",
+    "title": "股票解禁与金手铐",
+    "body": "在公司熬满几个年头，当年写进录用信的股票（RSU）迎来大额归属。此刻股价处在微妙的波动区间，老板又适时批了一笔分四年归属的留任增发包。",
+    "choices": [
+      {
+        "id": "cash_out_safe",
+        "label": "解禁即分批卖出落袋为安，换成现金和稳健资产",
+        "lean": { "risk": -2, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": { "wealth": 9, "mood": 5, "health": 2 },
+            "cashDeltaWan": 48,
+            "addTags": ["steady_saver"],
+            "log": "你不去赌公司股价的长期神话，按纪律落袋换成实打实的家庭安全垫。后来行业震荡时，你睡得比谁都安稳。"
+          },
+          {
+            "weight": 35,
+            "delta": { "wealth": 3, "mood": -5 },
+            "cashDeltaWan": 18,
+            "addTags": ["steady_saver"],
+            "log": "偏偏卖在阶段低点又扣走一大笔高额个税，到手缩水不少。半年后公司股价翻红，茶水间里听着同事聊买房，你心里堵了好一阵。"
+          }
+        ]
+      },
+      {
+        "id": "hold_for_upside",
+        "label": "留下一大半股票博行业周期弹性，把筹码押在公司成长上",
+        "lean": { "risk": 3, "ideal": 0 },
+        "outcomes": [
+          {
+            "weight": 44,
+            "weightBy": { "ability": 0.3 },
+            "delta": { "wealth": 16, "mood": 6 },
+            "cashDeltaWan": 95,
+            "addTags": ["bt_rsus_held"],
+            "log": "熬过一轮低谷后公司新业务爆发，股价翻红。这笔长期持有的筹码，让你第一次摸到了「财务从容」的边。"
+          },
+          {
+            "weight": 56,
+            "delta": { "wealth": -9, "mood": -7, "health": -2 },
+            "cashDeltaWan": -28,
+            "addTags": ["bt_rsus_held"],
+            "log": "财报不及预期加上行业估值腰斩，账面浮盈蒸发了一大半。盯着 K 线失眠的那些夜晚，让你真切体会到纸面富贵终究不算数。"
+          }
+        ]
+      },
+      {
+        "id": "sign_golden_handcuff",
+        "label": "签下四年留任增发包，用未来几年的自由换更高总包",
+        "lean": { "risk": 0, "ideal": -2 },
+        "outcomes": [
+          {
+            "weight": 55,
+            "delta": { "wealth": 12, "health": -4, "mood": -2, "bonds": -2 },
+            "cashDeltaWan": 62,
+            "addTags": ["bt_rsus_held", "overworked"],
+            "log": "总包数字确实漂亮，可戴上这副「金手铐」后，每次加班到深夜想辞职时，打开行权日历又默默咽了回去。"
+          },
+          {
+            "weight": 45,
+            "delta": { "wealth": -3, "health": -5, "mood": -8 },
+            "cashDeltaWan": -10,
+            "addTags": ["overworked", "layoff_risk"],
+            "log": "为了等股票归属硬熬了两年，结果业务线突然裁撤、未归属股票全部作废。你既耗干了精力，又白白错过了外部黄金跳槽期。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bigtech_ai_paradigm",
+    "kind": "dilemma",
+    "when": {
+      "age": [32, 37],
+      "stages": ["thirties"],
+      "tracks": ["bigtech"]
+    },
+    "weight": 80,
+    "topicId": "midlife_layoff",
+    "title": "技术浪潮改写游戏规则",
+    "body": "新一代 AI 与自动化工具短短一年就改写了研发和业务范式。公司正在抽调骨干组建高风险的前沿探索组，而你熟悉的传统现金牛业务已悄然停止招人。",
+    "choices": [
+      {
+        "id": "architect_upgrade",
+        "label": "以资深专家身份主导新旧架构融合规范，把代际冲击变成护城河",
+        "visibleWhen": { "tagsAll": ["bt_principal_ic"] },
+        "lean": { "ideal": 2, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 56,
+            "weightBy": { "ability": 0.35 },
+            "delta": { "ability": 8, "wealth": 8, "mood": 6, "health": -2 },
+            "addTags": ["bt_ai_wave", "craft_master"],
+            "log": "年轻人会调工具，但只有你懂复杂系统的边界与稳定性。你把前沿工具落进核心生产链路，成了整个事业群最稀缺的定海神针。"
+          },
+          {
+            "weight": 20,
+            "delta": { "ability": 4, "wealth": 3, "health": -3, "mood": -1 },
+            "addTags": ["bt_ai_wave"],
+            "log": "推动规范落地遇到不少部门阻力，磨掉半层皮后总算跑通了一半，至少站稳了新周期的话语权。"
+          },
+          {
+            "weight": 24,
+            "delta": { "mood": -7, "bonds": -4, "health": -3, "wealth": -2 },
+            "log": "新旧派系利益拉扯远比技术复杂。你力推的融合架构在上线初期爆发兼容事故，方案被紧急叫停，你还成了替罪羊。"
+          }
+        ]
+      },
+      {
+        "id": "jump_into_ai_team",
+        "label": "主动请缨切入前沿新业务组，归零重学一套新工具链",
+        "lean": { "risk": 2, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 50,
+            "weightBy": { "ability": 0.45 },
+            "delta": { "ability": 7, "wealth": 5, "mood": 4, "health": -4 },
+            "addTags": ["bt_ai_wave"],
+            "log": "前三个月像刚毕业一样天天补课熬夜，但当你亲手跑通新范式下的首个标杆项目时，中年焦虑一下子散了大半。"
+          },
+          {
+            "weight": 26,
+            "delta": { "ability": 4, "mood": -3, "health": -4 },
+            "addTags": ["bt_ai_wave"],
+            "log": "探索组一年后因商业化不及预期被合并，过程跌宕，但你攒下的前沿实战履历成了外头猎头最认的硬通货。"
+          },
+          {
+            "weight": 24,
+            "delta": { "ability": 2, "wealth": -4, "mood": -7, "health": -4 },
+            "addTags": ["layoff_risk"],
+            "log": "新方向烧钱太快，半年后整组突然就地解散。原业务线早已招满新人，你在公司里成了无处安放的待定人员。"
+          }
+        ]
+      },
+      {
+        "id": "modernize_legacy",
+        "label": "留在原业务线，率先用新工具重构老流程做提效标杆",
+        "lean": { "risk": 0, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 56,
+            "weightBy": { "ability": 0.35 },
+            "delta": { "ability": 5, "wealth": 4, "bonds": 3, "mood": 3 },
+            "addTags": ["bt_ai_wave", "bt_reputation"],
+            "log": "你没去追最虚的概念，而是实打实用新工具把团队交付效率提了四成，既稳住了基本盘，又成了新旧之间的桥梁。"
+          },
+          {
+            "weight": 22,
+            "delta": { "ability": 2, "mood": -2, "bonds": -2 },
+            "log": "效率提上去后，老板顺势缩减了组里的外包和编制。你保住了位置，却隐约感到了效率红利背后的凉意。"
+          },
+          {
+            "weight": 22,
+            "delta": { "mood": -6, "bonds": -3, "health": -2, "wealth": -2 },
+            "log": "重构老流程时触动了无人知晓的历史兼容逻辑，线上出了资损事故。效率没提上来，反而挨了一顿「没事找事」的通报。"
+          }
+        ]
+      },
+      {
+        "id": "keep_cash_cow",
+        "label": "不盲目追风口，守着最稳的传统现金牛多攒几年家底",
+        "lean": { "risk": -2, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 55,
+            "delta": { "wealth": 6, "health": 3, "mood": 2, "ability": -2 },
+            "addTags": ["layoff_risk"],
+            "log": "这两年日子过得最省心，进账也稳，只是看着外部技术迭代越来越快，心里知道这口安稳饭吃不了一辈子。"
+          },
+          {
+            "weight": 45,
+            "delta": { "wealth": -2, "mood": -5, "ability": -4 },
+            "addTags": ["layoff_risk"],
+            "log": "老业务利润断崖式滑坡，奖金砍半不说，当你试着打开招聘软件时，发现主流岗位的技术栈自己已经看不太懂了。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_tech_mentor",
+    "kind": "dilemma",
+    "when": {
+      "age": [38, 46],
+      "stages": ["midlife"],
+      "tracks": ["bigtech"]
+    },
+    "weight": 78,
+    "topicId": "midlife_layoff",
+    "title": "把经验交出去",
+    "body": "组里招来几位精力旺盛的年轻人。老板让你把历史系统整理成文档带一带他们，你心里清楚，教会了别人，自己的不可替代性也在变薄。",
+    "choices": [
+      {
+        "id": "build_team_system",
+        "label": "借机把零散经验沉淀为部门方法论与评审机制，从「干活」升格为「把关」",
+        "visibleWhen": { "tagsAny": ["bt_manager", "bt_principal_ic"] },
+        "lean": { "others": 2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 56,
+            "weightBy": { "ability": 0.3, "bonds": 0.25 },
+            "delta": { "bonds": 6, "mood": 5, "health": 3, "ability": 3, "wealth": 3 },
+            "addTags": ["bt_reputation"],
+            "log": "你不再和二十多岁的人比熬夜，而是用十几年踩坑攒下的判断力守住关键决策。年轻人服你，老板也离不开你。"
+          },
+          {
+            "weight": 18,
+            "delta": { "bonds": 2, "mood": 0, "health": 1 },
+            "addTags": ["bt_reputation"],
+            "log": "机制搭起来了，日常确实轻省不少，只是关键节点出了乱子还是得你亲自下场兜底。"
+          },
+          {
+            "weight": 26,
+            "delta": { "mood": -6, "wealth": -3, "bonds": -2 },
+            "addTags": ["layoff_risk"],
+            "log": "空降的年轻主管嫌你那套评审流程拖慢迭代速度，直接推翻重来。经验交出去了，你在组里的位置却彻底变得尴尬。"
+          }
+        ]
+      },
+      {
+        "id": "mentor_openly",
+        "label": "坦然带新人，顺势从繁琐救火里抽身多顾点身体和家里",
+        "lean": { "others": 2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 52,
+            "weightBy": { "bonds": 0.35, "ability": 0.25 },
+            "delta": { "bonds": 6, "mood": 4, "health": 3, "ability": 2 },
+            "addTags": ["bt_reputation"],
+            "log": "新人接手了繁琐的日常维护，你终于能按时回家吃晚饭，带出来的几个后辈后来也成了你在行业里的铁杆人脉。"
+          },
+          {
+            "weight": 48,
+            "delta": { "bonds": 1, "mood": -5, "wealth": -3 },
+            "addTags": ["layoff_risk"],
+            "log": "文档交接得无比顺畅，新人上手不过三个月，年底绩效复盘时老板就含蓄地提醒你，你所在岗位的成本实在偏高。"
+          }
+        ]
+      },
+      {
+        "id": "hold_core",
+        "label": "守住最核心的模块不轻易放手，靠黑盒壁垒保住位置",
+        "lean": { "others": -2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 50,
+            "delta": { "wealth": 3, "health": -5, "mood": -3 },
+            "log": "短期内确实没人能替代你，代价是每次全家出游都得背着笔记本电脑，生怕线上出一点岔子。"
+          },
+          {
+            "weight": 50,
+            "delta": { "bonds": -5, "mood": -5, "health": -4 },
+            "addTags": ["layoff_risk"],
+            "log": "团队协作越来越僵硬，老板干脆另拨人手立项重写了新系统。你苦苦守着的老模块一朝下线，自己也被彻底架空。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bigtech_reorg_squeeze",
+    "kind": "dilemma",
+    "when": {
+      "age": [39, 48],
+      "stages": ["midlife"],
+      "tracks": ["bigtech"]
+    },
+    "weight": 85,
+    "topicId": "midlife_layoff",
+    "title": "架构合并与老兵的十字路口",
+    "body": "集团宣布两条大业务线合并，新空降的负责人带来了自己的班底。你所在梯队名额减半，摆在面前的无非几条路：留下来去边缘岗、拿丰厚的 N+1 大礼包体面转身，或是另起炉灶。",
+    "choices": [
+      {
+        "id": "ride_ai_moat",
+        "label": "凭前沿赛道的稀缺实战履历，主动竞聘合并后的核心创新板块",
+        "visibleWhen": { "tagsAll": ["bt_ai_wave"] },
+        "lean": { "risk": 1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 54,
+            "weightBy": { "ability": 0.35 },
+            "delta": { "wealth": 8, "ability": 4, "mood": 6, "health": -2 },
+            "removeTags": ["layoff_risk"],
+            "addTags": ["survived_crisis"],
+            "log": "新负责人最缺的就是既懂大盘旧业务、又跑通前沿工具链的实战老兵。这场让无数人失眠的合并，反而成了你逆势站稳的跳板。"
+          },
+          {
+            "weight": 18,
+            "delta": { "wealth": 3, "mood": 0, "health": -3 },
+            "removeTags": ["layoff_risk"],
+            "addTags": ["survived_crisis"],
+            "log": "你保住了核心席位，只是磨合新班底比想象中耗神，好在饭碗和尊严都稳稳攥在自己手里。"
+          },
+          {
+            "weight": 28,
+            "delta": { "wealth": 1, "mood": -7, "health": -3 },
+            "addTags": ["survived_crisis"],
+            "setTrack": "gap",
+            "log": "你的方案在答辩会上无可挑剔，但新负责人终究把关键席位留给了自己的嫡系班底。竞聘落选后你没再勉强，签字离开进了空窗期。"
+          }
+        ]
+      },
+      {
+        "id": "take_n_plus_1_softland",
+        "label": "干脆谈妥 N+1 大礼包，带大厂履历去节奏更稳的外企或国企科技部软着陆",
+        "lean": { "risk": -1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 56,
+            "weightBy": { "ability": 0.35 },
+            "delta": { "wealth": 4, "health": 7, "mood": 6, "bonds": 4 },
+            "removeTags": ["layoff_risk", "overworked"],
+            "addTags": ["bt_soft_landed", "survived_crisis"],
+            "setTrack": "regular_corp",
+            "log": "揣着一笔可观的补偿金离开园区后，你去了家六点准时下班的成熟企业。年薪降了三成，但体检单上的箭头和家里的晚饭都回来了。"
+          },
+          {
+            "weight": 18,
+            "delta": { "wealth": 0, "health": 4, "mood": 0 },
+            "removeTags": ["layoff_risk"],
+            "addTags": ["bt_soft_landed", "survived_crisis"],
+            "setTrack": "regular_corp",
+            "log": "求职比预想多花了一个季度，最后落脚的平台薪水缩水不少，但终于不用再盯着大厂的季度考核提心吊胆。"
+          },
+          {
+            "weight": 26,
+            "delta": { "wealth": -8, "health": -2, "mood": -7 },
+            "addTags": ["survived_crisis"],
+            "setTrack": "gap",
+            "log": "走出园区才发现外企也在缩编、国企社招门槛极窄。四十多岁的简历石沉大海大半年，赔偿金快花完时你才尝到真正的寒意。"
+          }
+        ]
+      },
+      {
+        "id": "stay_quiet_corner",
+        "label": "放下虚名，调去边缘维稳岗保住薪资与福利，把精力还给生活",
+        "lean": { "risk": -2, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 56,
+            "delta": { "wealth": 3, "health": 4, "mood": 2, "bonds": 3, "ability": -2 },
+            "log": "你不争升职也不抢风头，准点干完维稳活就回家接送家人。看着年轻人在核心线卷得焦头烂额，你心里出奇地平静。"
+          },
+          {
+            "weight": 44,
+            "delta": { "wealth": -5, "mood": -6, "health": -2 },
+            "setTrack": "gap",
+            "log": "安稳日子没过满一年，整个边缘维稳线被打包给了外包公司。你被动离场，还错过了前一年本可体面转身的窗口。"
+          }
+        ]
+      },
+      {
+        "id": "team_up_venture",
+        "label": "拉上同样离开的几位靠谱老战友，合办细分技术服务或独立产品工作室",
+        "visibleWhen": { "tagsAll": ["bt_reputation"] },
+        "lean": { "risk": 3, "others": 2, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 48,
+            "weightBy": { "ability": 0.35, "bonds": 0.35 },
+            "delta": { "wealth": 10, "mood": 7, "bonds": 5, "ability": 4, "health": -2 },
+            "cashDeltaWan": 52,
+            "removeTags": ["layoff_risk"],
+            "addTags": ["bt_soft_landed", "survived_crisis"],
+            "setTrack": "freelance",
+            "log": "几位合作过十年的老搭档不用磨合就能上阵，靠老东家生态里的口碑接下第一批企业客户，你们真正把命运握回了自己手里。"
+          },
+          {
+            "weight": 24,
+            "delta": { "wealth": -4, "mood": -2, "bonds": 2, "ability": 3 },
+            "cashDeltaWan": -16,
+            "removeTags": ["layoff_risk"],
+            "addTags": ["survived_crisis"],
+            "setTrack": "freelance",
+            "log": "离开大平台光环后才发现获客比写方案难得多，头一年紧巴巴地熬着，好在身边有能说实话的战友互相托底。"
+          },
+          {
+            "weight": 28,
+            "delta": { "wealth": -11, "mood": -8, "bonds": -5, "health": -3 },
+            "cashDeltaWan": -45,
+            "addTags": ["survived_crisis"],
+            "setTrack": "gap",
+            "log": "大客户拖欠尾款导致现金流断裂，合伙人之间又因方向和股权彻底闹翻。工作室草草清算，折了积蓄也伤了十年交情。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bigtech_late_second_act",
+    "kind": "dilemma",
+    "when": {
+      "age": [50, 58],
+      "stages": ["late"],
+      "tracks": ["bigtech", "regular_corp", "freelance", "small_town"],
+      "tagsAny": [
+        "ever_bigtech",
+        "bt_core_owner",
+        "bt_manager",
+        "bt_principal_ic",
+        "bt_ai_wave",
+        "bt_rsus_held",
+        "bt_soft_landed"
+      ]
+    },
+    "weight": 95,
+    "topicId": "retire_or_return",
+    "title": "走出园区之后",
+    "body": "当年同批进互联网的老同事，大多早已换了跑道。五十多岁的你体力不如从前，脑子里却装着二十多年见证过的技术潮汐与商业起落。此刻几份不同的下半场摆在了桌前。",
+    "choices": [
+      {
+        "id": "senior_advisor",
+        "label": "不再全职坐班，做两三家成长型企业的常年顾问，每周只干两天",
+        "lean": { "risk": 0, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 58,
+            "weightBy": { "ability": 0.3 },
+            "delta": { "wealth": 7, "mood": 6, "health": 3, "bonds": 4 },
+            "addTags": ["bt_soft_landed"],
+            "log": "你帮年轻创始人避开了好几个你三十岁时踩过的坑。既没和社会脱节、进账体面，又把大部分早晨留给了散步和喝茶。"
+          },
+          {
+            "weight": 18,
+            "delta": { "wealth": 3, "mood": 1, "health": -1 },
+            "addTags": ["bt_soft_landed"],
+            "log": "小公司变化快、听劝的老板不多，做完一年你只留下最投缘的一家，日子反倒更轻快。"
+          },
+          {
+            "weight": 24,
+            "delta": { "wealth": -3, "mood": -6, "health": -3, "bonds": -1 },
+            "log": "碰上只画期权大饼不付咨询费的老板，折腾大半年项目停摆还差点卷进对方的合同纠纷，你气得干脆提前解约。"
+          }
+        ]
+      },
+      {
+        "id": "teach_and_write",
+        "label": "退居幕后写行业实战笔记、去高校做客座分享，把弯路留给后来人",
+        "lean": { "ideal": 3, "others": 2 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "delta": { "mood": 9, "bonds": 7, "health": 4, "ability": 2 },
+            "addTags": ["craft_master", "bt_soft_landed"],
+            "log": "你把二十年的架构复盘和职场得失整理成册。台下二十岁出头的学生眼睛发亮地追问时，你仿佛隔空拍了拍年轻时的自己。"
+          },
+          {
+            "weight": 18,
+            "delta": { "mood": 4, "bonds": 3, "health": 2 },
+            "addTags": ["bt_soft_landed"],
+            "log": "看长文的人不如从前多，但隔三差五收到陌生年轻人的感谢私信，让你觉得这半生折腾挺值得。"
+          },
+          {
+            "weight": 22,
+            "delta": { "mood": -5, "bonds": -2, "health": 0 },
+            "log": "行业玩法早已换了几代，你花半年心血整理出的复盘发到网上反响冷清，还有年轻人留言说「这套早过时了」，你对着屏幕沉默了很久。"
+          }
+        ]
+      },
+      {
+        "id": "clean_fire_retire",
+        "label": "彻底交还工牌退出所有工作群，去舒服的小城过自己的慢日子",
+        "requires": { "stat": { "wealth": { "min": 45 } } },
+        "requiresHint": "需要物质达到「小有积蓄」（≥45）支撑体面退场",
+        "lean": { "risk": -1, "away": -1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "delta": { "health": 8, "mood": 9, "bonds": 5, "wealth": -3 },
+            "addTags": ["bt_soft_landed"],
+            "setTrack": "small_town",
+            "log": "卸载掉办公软件那一刻，手机屏幕从未如此安静。前半生替系统跑了二十年高并发，后半生你只打算照顾好自己和眼前的一日三餐。"
+          },
+          {
+            "weight": 30,
+            "delta": { "health": -2, "mood": -4, "wealth": -8 },
+            "setTrack": "small_town",
+            "log": "刚退下来半年，骤然失去社会坐标的空虚感撞上了家里一笔计划外的医疗开销。你失眠了好几周，只好重新收紧生活预算。"
+          }
+        ]
+      },
+      {
+        "id": "rsu_dividend_freedom",
+        "label": "盘点多年攒下的股票与资产底盘，抽出一小笔设个青年助学基金",
+        "visibleWhen": { "tagsAll": ["bt_rsus_held"] },
+        "requires": { "stat": { "wealth": { "min": 55 } } },
+        "requiresHint": "需要物质达到「小有积蓄」高段（≥55）",
+        "lean": { "others": 3, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 68,
+            "delta": { "mood": 10, "bonds": 8, "health": 5, "wealth": -4 },
+            "addTags": ["bt_soft_landed"],
+            "log": "当年赌对周期攒下的底气，如今化作了回馈母校学弟学妹的一盏灯。你不再焦虑明天会不会被时代淘汰，因为你已经安稳走完了属于自己的那阵风。"
+          },
+          {
+            "weight": 32,
+            "delta": { "mood": -6, "health": -2, "wealth": -10 },
+            "log": "恰逢市场深度回撤叠加跨境税务与合规琐事缠身，筹备到一半资产大幅缩水，你焦头烂额地收缩了原定计划，才感叹守财比挣钱更难。"
+          }
+        ]
+      }
+    ]
+  }
+]

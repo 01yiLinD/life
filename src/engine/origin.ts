@@ -1,4 +1,14 @@
 import { applyDelta, getCalendarYear } from './conditions';
+import { createInitialFinance } from './finance';
+import {
+  MAJOR_CATEGORIES,
+  STUDY_REGIONS,
+  getMajorCategoryDef,
+  getOriginEducationEffects,
+  getStudyRegionDef,
+  getUniversityTierDef,
+  pickBestEligibleUniversityTier,
+} from './gaokao';
 import type { Rng } from './rng';
 import type {
   Delta,
@@ -11,12 +21,44 @@ import type {
 } from './types';
 
 export function rollOrigin(config: OriginConfig, rng: Rng): Origin {
+  const hometown = rng.weightedPick(config.hometowns, (o) => o.weight).id;
+  const family = rng.weightedPick(config.families, (o) => o.weight).id;
+  const familyTag = rng.weightedPick(config.familyTags, (o) => o.weight).id;
+  const cohort = rng.weightedPick(config.cohorts, (o) => o.weight).id;
+  const gender = rng.weightedPick(config.genders, (o) => o.weight).id;
+
+  const regionBonus =
+    hometown === 'tier1'
+      ? 14
+      : hometown === 'tier2'
+        ? 8
+        : hometown === 'county'
+          ? -4
+          : hometown === 'village'
+            ? -8
+            : 0;
+  const rawScore = Math.round(
+    (rng.int(410, 685) + rng.int(450, 670)) / 2 + regionBonus,
+  );
+  const gaokaoScore = Math.max(360, Math.min(705, rawScore));
+  const studyRegion = rng.pick([...STUDY_REGIONS]).id;
+  const majorCategory = rng.pick([...MAJOR_CATEGORIES]).id;
+  const universityTier = pickBestEligibleUniversityTier(
+    gaokaoScore,
+    studyRegion,
+    majorCategory,
+  );
+
   return {
-    hometown: rng.weightedPick(config.hometowns, (o) => o.weight).id,
-    family: rng.weightedPick(config.families, (o) => o.weight).id,
-    familyTag: rng.weightedPick(config.familyTags, (o) => o.weight).id,
-    cohort: rng.weightedPick(config.cohorts, (o) => o.weight).id,
-    gender: rng.weightedPick(config.genders, (o) => o.weight).id,
+    hometown,
+    family,
+    familyTag,
+    cohort,
+    gender,
+    gaokaoScore,
+    universityTier,
+    studyRegion,
+    majorCategory,
   };
 }
 
@@ -42,6 +84,10 @@ export function computeOriginBase(
       for (const tag of part.addTags) tags.add(tag);
     }
   }
+
+  const edu = getOriginEducationEffects(origin);
+  stats = applyDelta(stats, edu.delta);
+  for (const tag of edu.addTags) tags.add(tag);
 
   return { stats, tags: Array.from(tags) };
 }
@@ -102,6 +148,13 @@ export function createInitialLifeState(params: {
   const hometownLabel =
     content.origins.hometowns.find((h) => h.id === origin.hometown)?.label ??
     origin.hometown;
+  const uniDef = getUniversityTierDef(origin.universityTier);
+  const regionDef = getStudyRegionDef(origin.studyRegion);
+  const majorDef = getMajorCategoryDef(origin.majorCategory);
+  const eduSentence =
+    origin.gaokaoScore && uniDef && regionDef && majorDef
+      ? `凭高考 ${origin.gaokaoScore} 分被${regionDef.label}的${uniDef.label}「${majorDef.label}」方向录取，`
+      : '';
 
   return {
     version: 1,
@@ -111,6 +164,7 @@ export function createInitialLifeState(params: {
     age: startAge,
     stage: firstStage.id,
     stats,
+    finance: createInitialFinance(origin, startAge),
     tags: base.tags,
     track: content.origins.initialTrack,
     focus: 'grow',
@@ -125,7 +179,7 @@ export function createInitialLifeState(params: {
       {
         age: startAge,
         year: startYear,
-        text: `${startYear} 年夏天，高考结束。${startAge} 岁的你从${hometownLabel}出发，站在人生第一个重要分岔口。`,
+        text: `${startYear} 年夏天，高考出分。${startAge} 岁的你从${hometownLabel}出发，${eduSentence}站在人生第一个重要分岔口。`,
       },
     ],
     decisions: [],

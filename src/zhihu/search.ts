@@ -1,3 +1,5 @@
+import { rankSourcesForContext } from '@/engine/sources';
+import type { SourceRankContext } from '@/engine/sources';
 import type { SourceRef, Topic } from '@/engine/types';
 
 interface CacheEntry {
@@ -165,32 +167,47 @@ export interface SearchWithFallbackResult {
   tier: 'realtime_specific' | 'realtime_broad' | 'offline' | 'empty';
 }
 
+export async function searchZhihuByQuery(
+  query: string,
+  timeoutMs = 2600,
+): Promise<SourceRef[]> {
+  if (!process.env.ZHIHU_ACCESS_SECRET || !query.trim()) {
+    return [];
+  }
+  const res = await queryZhihuApi(query.trim(), timeoutMs);
+  return res.sources;
+}
+
 /**
  * 4-tier fallback search:
- * 1. Context-specific query against zhihu_search
+ * 1. Context-specific query (user's event/track/choice or {hometown}) against zhihu_search
  * 2. Broad topic query (only if 0 results and not rate-limited 30001)
- * 3. Offline curated sources from content/topics.json
+ * 3. Relevance-ranked offline curated sources from content/topics.json
  * 4. Honest empty result (never fabricate)
  */
 export async function searchTopicWithFallback(params: {
   topic: Topic;
   hometownLabel: string;
+  customQuery?: string;
+  rankContext?: SourceRankContext;
 }): Promise<SearchWithFallbackResult> {
-  const { topic, hometownLabel } = params;
+  const { topic, hometownLabel, customQuery, rankContext } = params;
   const startedAt = Date.now();
   const TOTAL_BUDGET_MS = 3000;
 
   if (process.env.ZHIHU_ACCESS_SECRET) {
-    // Tier 1: Specific query (prefer a query containing {hometown} if present)
+    // Tier 1: Context-specific query (prefer custom event/choice/track query, else {hometown} template)
     const specificTemplate =
       topic.queries.find((q) => q.includes('{hometown}')) ?? topic.queries[0];
-    const specificQuery = specificTemplate
+    const templateQuery = specificTemplate
       .replaceAll('{hometown}', hometownLabel)
       .trim();
+    const specificQuery = customQuery?.trim() || templateQuery;
 
     const first = await queryZhihuApi(specificQuery, TOTAL_BUDGET_MS);
     if (first.sources.length > 0) {
-      return { sources: first.sources.slice(0, 4), tier: 'realtime_specific' };
+      const ranked = rankSourcesForContext(first.sources, rankContext);
+      return { sources: ranked.slice(0, 4), tier: 'realtime_specific' };
     }
 
     // Tier 2: Broad fallback query if not rate-limited and time remains
@@ -199,14 +216,18 @@ export async function searchTopicWithFallback(params: {
     if (!first.rateLimited && remaining > 500 && broadQuery !== specificQuery) {
       const second = await queryZhihuApi(broadQuery, remaining);
       if (second.sources.length > 0) {
-        return { sources: second.sources.slice(0, 4), tier: 'realtime_broad' };
+        const ranked = rankSourcesForContext(second.sources, rankContext);
+        return { sources: ranked.slice(0, 4), tier: 'realtime_broad' };
       }
     }
   }
 
-  // Tier 3: Offline curated sources
+  // Tier 3: Offline curated sources ranked to match the player's current context/choice
   if (topic.sources.length > 0) {
-    return { sources: topic.sources, tier: 'offline' };
+    const rankedOffline = rankContext
+      ? rankSourcesForContext(topic.sources, rankContext)
+      : topic.sources;
+    return { sources: rankedOffline, tier: 'offline' };
   }
 
   // Tier 4: Honest empty

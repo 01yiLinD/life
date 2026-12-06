@@ -1,4 +1,11 @@
 import { getWealthTierLabel } from './conditions';
+import { ensureFinanceState, formatWan } from './finance';
+import {
+  getMajorCategoryDef,
+  getStudyRegionDef,
+  getUniversityTierDef,
+} from './gaokao';
+import { pickBestSourcesForDecision } from './sources';
 import { computeTexture } from './texture';
 import type {
   GameContent,
@@ -30,6 +37,7 @@ export interface StageReviewPayload {
 export interface MemoirPayload {
   name: string;
   originSummary: string;
+  trackName?: string;
   ended: { age: number; reason: 'retire' | 'health' };
   texture: { code: string; name: string };
   stageReviews: Array<{
@@ -39,6 +47,7 @@ export interface MemoirPayload {
     kanshanReply?: string;
   }>;
   decisions: Array<{
+    eventId?: string;
     age: number;
     stage: StageId;
     title: string;
@@ -49,7 +58,12 @@ export interface MemoirPayload {
   }>;
   actionHighlights?: string[];
   chatHighlights?: Array<{ age: number; userText: string }>;
-  sources: Array<{ index: number; topicId: string; source: SourceRef }>;
+  sources: Array<{
+    index: number;
+    topicId: string;
+    matchedEventId?: string;
+    source: SourceRef;
+  }>;
 }
 
 export function formatOriginSummary(state: LifeState, content: GameContent): string {
@@ -65,7 +79,14 @@ export function formatOriginSummary(state: LifeState, content: GameContent): str
   const gender =
     content.origins.genders.find((g) => g.id === state.origin.gender)?.label ??
     state.origin.gender;
-  return `${state.origin.cohort} 届、${hometown}、${family}家庭（${familyTag}）、${gender}`;
+  const uni = getUniversityTierDef(state.origin.universityTier)?.shortLabel;
+  const studyRegion = getStudyRegionDef(state.origin.studyRegion)?.label;
+  const major = getMajorCategoryDef(state.origin.majorCategory)?.label;
+  const eduPart =
+    state.origin.gaokaoScore && uni && studyRegion && major
+      ? `、高考 ${state.origin.gaokaoScore} 分（${studyRegion}·${uni}·${major}）`
+      : '';
+  return `${state.origin.cohort} 届、${hometown}、${family}家庭（${familyTag}）、${gender}${eduPart}`;
 }
 
 export function buildStageReviewPayload(
@@ -98,11 +119,12 @@ export function buildStageReviewPayload(
     [...state.yearly].reverse().find((y) => y.age <= endAge) ??
     state.yearly[state.yearly.length - 1];
 
+  const finance = ensureFinanceState(state);
   const statChanges =
     startSnap && endSnap
       ? [
           `健康 ${startSnap.stats.health}→${endSnap.stats.health}`,
-          `物质 ${getWealthTierLabel(startSnap.stats.wealth, content)}→${getWealthTierLabel(endSnap.stats.wealth, content)}`,
+          `物质 ${getWealthTierLabel(startSnap.stats.wealth, content)}→${getWealthTierLabel(endSnap.stats.wealth, content)}（当前现金 ${formatWan(finance.cashWan)}，净资产 ${formatWan(finance.netWorthWan)}${finance.debtWan > 0 ? `，负债 ${formatWan(finance.debtWan)}` : ''}）`,
           `能力 ${startSnap.stats.ability}→${endSnap.stats.ability}`,
           `心态 ${startSnap.stats.mood}→${endSnap.stats.mood}`,
           `羁绊 ${startSnap.stats.bonds}→${endSnap.stats.bonds}`,
@@ -146,22 +168,52 @@ export function buildMemoirPayload(
   content: GameContent,
 ): MemoirPayload {
   const texture = computeTexture(state.lean);
+  const trackName =
+    content.tracks.find((t) => t.id === state.track)?.name ?? state.track;
   const seenSourceIds = new Set<string>();
   const sources: MemoirPayload['sources'] = [];
 
+  // Pass 1: pick the single best choice-matched (or live-fetched) source for each decision
   for (const dec of state.decisions) {
     if (sources.length >= 10) break;
-    const topic = content.topics.find((t) => t.id === dec.topicId);
-    if (!topic) continue;
-    for (const src of topic.sources) {
+    const picked = pickBestSourcesForDecision({
+      decision: dec,
+      content,
+      trackName,
+      usedSourceIds: seenSourceIds,
+      limit: 1,
+    });
+    for (const src of picked) {
       if (sources.length >= 10) break;
-      if (seenSourceIds.has(src.id)) continue;
-      seenSourceIds.add(src.id);
       sources.push({
         index: sources.length + 1,
-        topicId: topic.id,
+        topicId: dec.topicId,
+        matchedEventId: dec.eventId,
         source: src,
       });
+    }
+  }
+
+  // Pass 2: if still under 10 and there were few decisions, fill with secondary perspective sources
+  if (sources.length < 6) {
+    for (const dec of state.decisions) {
+      if (sources.length >= 10) break;
+      const picked = pickBestSourcesForDecision({
+        decision: dec,
+        content,
+        trackName,
+        usedSourceIds: seenSourceIds,
+        limit: 1,
+      });
+      for (const src of picked) {
+        if (sources.length >= 10) break;
+        sources.push({
+          index: sources.length + 1,
+          topicId: dec.topicId,
+          matchedEventId: dec.eventId,
+          source: src,
+        });
+      }
     }
   }
 
@@ -176,6 +228,7 @@ export function buildMemoirPayload(
   return {
     name: state.name,
     originSummary: formatOriginSummary(state, content),
+    trackName,
     ended: state.ended ?? { age: state.age, reason: 'retire' },
     texture: { code: texture.code, name: texture.name },
     stageReviews: state.reviews.map((r) => ({
@@ -190,6 +243,7 @@ export function buildMemoirPayload(
         ? ev.choices.filter((c) => c.id !== d.choiceId).map((c) => c.label)
         : [];
       return {
+        eventId: d.eventId,
         age: d.age,
         stage: d.stage,
         title: d.eventTitle,

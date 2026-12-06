@@ -57,6 +57,32 @@
     }
   },
   {
+    "id": "bigtech_veteran",
+    "name": "穿越周期的人",
+    "description": "在大厂数轮技术换代与架构浪潮里既拥抱了新范式，又守住了身心底线",
+    "priority": 89,
+    "when": {
+      "age": [45, 60],
+      "tagsAll": ["bt_ai_wave"],
+      "stat": {
+        "health": { "min": 40 },
+        "ability": { "min": 62 }
+      }
+    }
+  },
+  {
+    "id": "graceful_landing",
+    "name": "体面转身",
+    "description": "曾在大厂高压浪潮里全力以赴，也在恰当的路口为自己完成了从容软着陆",
+    "priority": 85,
+    "when": {
+      "tagsAll": ["bt_soft_landed"],
+      "stat": {
+        "mood": { "min": 58 }
+      }
+    }
+  },
+  {
     "id": "ocean_crosser",
     "name": "漂洋过海",
     "description": "曾拖着行李箱跨越时区与语言，在异国他乡独自开荒闯荡",

@@ -8,10 +8,16 @@ import {
   buildMemoirPayload,
   computeLifeBadges,
   computeTexture,
+  ensureFinanceState,
   formatTemplate,
+  formatWan,
+  getMajorCategoryDef,
+  getStudyRegionDef,
+  getUniversityTierDef,
   getWealthTierLabel,
+  pickBestSourcesForDecision,
 } from '@/engine';
-import type { LifeState, Memoir, StageId } from '@/engine';
+import type { LifeState, Memoir, MemoirPayload, StageId } from '@/engine';
 import { fallbackMemoir } from '@/llm/fallback';
 import { CitedText } from '@/components/CitedText';
 import { KanshanAvatar } from '@/components/KanshanAvatar';
@@ -19,6 +25,7 @@ import { KanshanFigure } from '@/components/KanshanFigure';
 import { LifeMap } from '@/components/LifeMap';
 import { SourceCard } from '@/components/SourceCard';
 import { StatBars } from '@/components/StatBars';
+import { WealthLedgerCard } from '@/components/WealthLedgerCard';
 import {
   clearLifeState,
   loadCachedMemoir,
@@ -32,6 +39,9 @@ export default function MemoirPage() {
 
   const [state, setState] = useState<LifeState | null>(null);
   const [memoir, setMemoir] = useState<Memoir | null>(null);
+  const [resolvedSources, setResolvedSources] = useState<
+    MemoirPayload['sources'] | null
+  >(null);
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState('');
@@ -61,9 +71,15 @@ export default function MemoirPage() {
     })
       .then(async (res) => {
         if (!res.ok) throw new Error('Memoir failed');
-        const data = (await res.json()) as { memoir: Memoir };
+        const data = (await res.json()) as {
+          memoir: Memoir;
+          sources?: MemoirPayload['sources'];
+        };
         saveCachedMemoir(loaded.seed, data.memoir);
         setMemoir(data.memoir);
+        if (data.sources && data.sources.length > 0) {
+          setResolvedSources(data.sources);
+        }
       })
       .catch(() => {
         const fb = fallbackMemoir(payload);
@@ -102,9 +118,11 @@ export default function MemoirPage() {
   }
 
   const texture = computeTexture(state.lean);
+  const finance = ensureFinanceState(state);
   const earnedBadges = computeLifeBadges(state, content, 4);
   const payload = buildMemoirPayload(state, content);
-  const sourceByIndex = new Map(payload.sources.map((s) => [s.index, s]));
+  const activeSources = resolvedSources ?? payload.sources;
+  const sourceByIndex = new Map(activeSources.map((s) => [s.index, s]));
   const isEarly = state.ended?.reason === 'health';
   const finalAge = state.ended?.age ?? state.age;
 
@@ -116,6 +134,9 @@ export default function MemoirPage() {
     content.origins.familyTags.find((t) => t.id === state.origin.familyTag)?.label ?? '';
   const genderLabel =
     content.origins.genders.find((g) => g.id === state.origin.gender)?.label ?? '';
+  const universityLabel = getUniversityTierDef(state.origin.universityTier)?.shortLabel;
+  const studyRegionLabel = getStudyRegionDef(state.origin.studyRegion)?.label;
+  const majorLabel = getMajorCategoryDef(state.origin.majorCategory)?.label;
 
   const stageOrder: StageId[] = [
     'study',
@@ -164,33 +185,34 @@ export default function MemoirPage() {
     }
   };
 
-  const hasAnyCuratedSource = payload.sources.length > 0;
+  const hasAnyCuratedSource = activeSources.length > 0;
+  const trackName =
+    content.tracks.find((t) => t.id === state.track)?.name ?? state.track;
 
-  // Assign non-repeating Zhihu sources per decision card when a topic appears multiple times
+  // Match each decision card to the Zhihu answer that best fits the player's actual choice
   const decisionSourceMap = new Map<string, typeof content.topics[number]['sources']>();
   {
+    const usedIds = new Set<string>();
     const countsByTopic = new Map<string, number>();
     for (const dec of state.decisions) {
       countsByTopic.set(dec.topicId, (countsByTopic.get(dec.topicId) ?? 0) + 1);
     }
-    const cursorByTopic = new Map<string, number>();
 
     state.decisions.forEach((dec, idx) => {
-      const topic = content.topics.find((t) => t.id === dec.topicId);
-      const sources = topic?.sources ?? [];
       const key = `${dec.eventId}-${dec.age}-${idx}`;
-      if (sources.length === 0) {
-        decisionSourceMap.set(key, []);
-        return;
-      }
+      const matchedLive = activeSources
+        .filter((s) => s.matchedEventId === dec.eventId)
+        .map((s) => s.source);
       const totalForTopic = countsByTopic.get(dec.topicId) ?? 1;
-      const cursor = cursorByTopic.get(dec.topicId) ?? 0;
-      if (totalForTopic === 1) {
-        decisionSourceMap.set(key, sources.slice(0, 2));
-      } else {
-        decisionSourceMap.set(key, [sources[cursor % sources.length]]);
-        cursorByTopic.set(dec.topicId, cursor + 1);
-      }
+      const picked = pickBestSourcesForDecision({
+        decision: dec,
+        content,
+        trackName,
+        extraSources: matchedLive,
+        usedSourceIds: usedIds,
+        limit: totalForTopic === 1 ? 2 : 1,
+      });
+      decisionSourceMap.set(key, picked);
     });
   }
 
@@ -257,13 +279,24 @@ export default function MemoirPage() {
             </>
           )}
           <span>{genderLabel}</span>
+          {state.origin.gaokaoScore && universityLabel && (
+            <span className="rounded bg-[#eaf3ff] px-2 py-0.5 text-xs text-[#1e4f8a] tabular-nums">
+              高考 {state.origin.gaokaoScore} 分 · {studyRegionLabel ? `${studyRegionLabel} · ` : ''}
+              {universityLabel}
+              {majorLabel ? ` · ${majorLabel}` : ''}
+            </span>
+          )}
           <span className="rounded bg-amber-50 px-2 py-0.5 text-xs text-amber-900">
-            终局物质：{getWealthTierLabel(state.stats.wealth, content)}
+            终局物质：{getWealthTierLabel(state.stats.wealth, content)}（净资产 {formatWan(finance.netWorthWan)}）
           </span>
         </div>
 
+        <div className="mb-4">
+          <StatBars stats={state.stats} finance={finance} content={content} />
+        </div>
+
         <div className="mb-5">
-          <StatBars stats={state.stats} content={content} />
+          <WealthLedgerCard finance={finance} />
         </div>
 
         <div className="mb-5">
@@ -521,7 +554,7 @@ export default function MemoirPage() {
                                 知乎上走过同一道坎的人这样说：
                               </div>
                               {cardSources.map((src) => {
-                                const numbered = payload.sources.find(
+                                const numbered = activeSources.find(
                                   (s) => s.source.id === src.id,
                                 );
                                 return (
@@ -596,7 +629,7 @@ export default function MemoirPage() {
             手记与平行回声中引用的真实知乎回答索引（点击上方蓝色编号可直接定位至此）
           </p>
           <div className="space-y-2.5">
-            {payload.sources.map((item) => (
+            {activeSources.map((item) => (
               <div key={item.source.id} id={`memoir-source-${item.index}`}>
                 <SourceCard
                   source={item.source}

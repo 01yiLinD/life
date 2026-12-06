@@ -1,0 +1,92 @@
+一、会话交接摘要（供下一个智能体直接读取）
+
+更新时间：2026-12-06
+项目：《十万种人生体验馆》（知乎黑客松 S3，18–60 岁互动人生推演 + 知乎过来人参照 + 刘看山陪伴）
+工作目录：/Users/doruimon/project/life_museum
+技术栈：Next.js 15（App Router, standalone）+ TypeScript strict + Tailwind v4 + zod + vitest（pnpm）
+必读入口：readme.md、src/content/index.ts、src/engine/index.ts
+
+------------------------------------------------------------
+二、当前内容与验证状态（全绿可运行）
+
+- 内容规模：
+  - 5 个人生阶段（content/stages.json，18–60 岁，而立/中年 maxDilemmas=4、暮年 maxDilemmas=3）
+  - 10 条人生轨道（content/tracks.json）
+  - 63 个事件（通用包 38 个 + 轨道专属包 25 个）
+  - 15 个知乎议题 / 42 条经接口溯源精选的真实高赞知乎回答（content/topics.json）
+  - 118 条年度白描（content/flavor.json）、11 项自主年度行动（content/actions.json）、16 枚人生印记徽章（content/badges.json）
+- 验证状态：
+  - pnpm test：32/32 通过（src/engine/engine.test.ts 23 项 + src/llm/api.test.ts 9 项）
+  - pnpm typecheck：0 报错
+  - pnpm build：编译、Lint、静态页生成全部 0 警告 0 报错通过
+- 本地环境（.env.local，仅记录配置状态不含密钥）：
+  - ZHIHU_ACCESS_SECRET、LLM_BASE_URL、LLM_MODEL、ZHIHU_OAUTH_APP_ID、ZHIHU_OAUTH_APP_KEY、SESSION_SECRET 已设置
+  - LLM_API_KEY、ZHIHU_OAUTH_REDIRECT_URI 当前为空（若 LLM_BASE_URL 指向 developer.zhihu.com，src/llm/client.ts 会自动复用 ZHIHU_ACCESS_SECRET）
+
+------------------------------------------------------------
+三、已完成的核心功能与本轮重点升级
+
+1. 第一步「18 岁真实起点 + 高考分数/地域/专业/院校联动」
+   - 规则模块：src/engine/gaokao.ts；前端 UI：src/app/page.tsx；手记展示：src/app/memoir/page.tsx
+   - 全国 750 分制（350–710 分，滑块 + 输入框 + 常用分数预设 + 随机试试），联动 4 档就读地域（一线 +18 / 新一线 +6 / 普通省会 0 / 本省地市或偏远 -15）与 5 大专业方向（计算机电子 +14 / 经管金融法学 +8 / 医学师范 +4 / 传统工科 0 / 基础人文艺术 -10），实时计算 6 档院校（顶尖 985/C9、中坚 985、211、普通一本、普通二本、高职专科）的「稳录 / 可冲 / 差 X 分」。
+   - 真实影响：初始能力/心态/羁绊/标签、大学四年生活开销（一线 2.6 万/年 vs 偏远 1.3 万/年）、求职早期学历加分与二本/专科初筛门槛、开局日志、刘看山复盘语境与登记卡。
+   - 18 岁开局事件（content/events/common/study.json -> study_major）已重构为「大一的转专业窗口」（冲转专业 / 留在本专业深耕 / 听家里建议转或辅修），消除重复填志愿冲突。
+
+2. 事件池「通用包 + 轨道专属包」双层架构与 bigtech 完整样板间
+   - 目录结构：
+     - content/events/common/{study,early_career,thirties,midlife,late,consequences}.json
+     - content/events/tracks/{bigtech,civil_service,regular_corp,small_town,freelance,grad_school,overseas,academia}.json
+   - 加载器校验（src/content/index.ts、src/content/schema.ts）：choices 上限放宽至 8（兼容多身份 visibleWhen 挂载），新增 event.id / choice.id 去重校验、when.tracks 合法性及轨道归属校验。
+   - bigtech（互联网大厂）已完成全生命周期样板间：
+     - content/events/tracks/bigtech.json 共 9 个深度事件（23–58 岁全覆盖），全部为 3–4 个高张力选项 + 跨阶段伏笔标签（ever_bigtech / bt_core_owner / bt_reputation / bt_manager / bt_principal_ic / bt_rsus_held / bt_ai_wave / bt_soft_landed）+ 真实失败分支 + 真实万元金额；
+     - 在 5 个通用事件（倦怠期、买房、副业、中年裁员、临近退休）中注入大厂专属选项；
+     - 补充 5 条大厂状态白描与 2 枚大厂印记徽章（「穿越周期的人」「体面转身」）。
+   - 引擎抽卡与 Bug 修复（src/engine/advance.ts）：新增 isTrackExclusiveEvent 轨道亲和动态加权（平衡职业主线与通用人生大事）；修复 early_stay_or_return / early_quit_or_hop 误覆写 bigtech 为 regular_corp 等轨道错配问题。
+
+3. 真实财富统计账本（万元级）
+   - 引擎：src/engine/finance.ts（createInitialFinance / advanceYearlyFinance / applyDecisionFinance / applyActionFinance / formatWan）
+   - 追踪现金存款（cashWan，可为负）、负债（debtWan）、房产估值（assetWan）、净资产（netWorthWan）、年入/年支/净结余、累计收支、最高净资产与最低现金低谷；支持年度房贷本息摊还（还清自动移除 mortgage）、育儿教育、医疗照护、欠款利息，并与 stats.wealth 双向同步。
+   - UI：新增 src/components/WealthLedgerCard.tsx，接入 /life 顶部实时财务条（含现金流警报与年度刚性账单）及 /memoir「半生财富统计账单」；StatBars 与结果弹窗/日志展示真实万元变动（如 现金 -65万、负债 +210万）。
+
+4. 属性驱动成功概率计算、决策失败反馈与弹窗暂先收起
+   - 概率引擎（src/engine/outcomes.ts）：
+     - 同选项内采用相对评分定性 success / mixed / failure；
+     - 属性权重以 50 为中枢双向修正 (stat - 50) * factor * 1.3；
+     - 引入低健康、过劳（overworked）、心态低迷、现金流紧张（现金 < 0）、35+ layoff_risk 与早期学历初筛门槛等全局阻力；
+     - estimateChoiceOdds 严格对应真正 success 的把握百分比。
+   - 弹窗体验（src/components/DilemmaModal.tsx + src/app/life/page.tsx）：
+     - 选择界面彻底移除解锁提示（echoHint 文案与特殊高亮），所有选项视觉平权，仅平权显示实时「顺利把握约 X% · 主要看... · 受...拖累」；
+     - 结果揭示页按 outcomeValence 清晰区分「达成预期（蓝）」「喜忧参半（琥珀）」「决策受挫（玫红）」；
+     - 支持暂时关闭/收起选择窗口（「暂先收起 ×」/ 点击遮罩 / Esc），收起期间时间暂停、保留「问问看山」结果、允许查看财务/记录及「和看山聊两句」，顶部横条与按钮可一键回到待定分岔。
+
+5. 持续后果与危机连锁事件
+   - 新增 content/events/common/consequences.json（4 个后果事件）：
+     - consequence_cash_crunch（现金 <= -6 万立即触发 milestone：折价卖房 / 向亲友借债 / 降开支兼职硬扛）
+     - consequence_mental_burnout（心态 <= 18 立即触发 milestone：心理科休养 / 向亲友求助 / 硬撑躯体化）
+     - consequence_gap_pressure（gap 空窗期触发：降薪回归 / 自由职业自救 / 回老家止损）
+     - consequence_kid_education（有娃中壮年触发：升学与高额教育账单）
+   - 年度推进（src/engine/advance.ts）持续扣减过劳、严重低心态、负现金流利息与心理损耗，打破「一帆风顺」。
+
+6. 选择感知的知乎过来人匹配与终局联动
+   - 模块：src/engine/sources.ts（rankSourcesForContext / buildContextSearchQuery / pickBestSourcesForDecision）、src/zhihu/search.ts
+   - 选择弹窗默认预览卡片不再写死 sources[0]，按事件/轨道/专业/种子动态排序；点「问问看山」时带上 trackName / majorLabel / universityLabel 调 zhihu_search，并将实时搜到的来源写入 DecisionRecord.fetchedSources。
+   - 终局 /api/memoir 与 /memoir 优先继承局内实时来源；有 ZHIHU_ACCESS_SECRET 时会按关键决策（含用户具体选了什么）并行实时拉取高赞回答；离线时按选择视角精准匹配（如结婚 vs 单身、买房 vs 租房、回老家 vs 留大城、创业失败 vs 自由职业）。
+   - 注意：当前「生成搜索词」和「文章排序挑选」是纯规则/关键词打分，LLM 目前仅用于「问问看山」的归纳文案、阶段复盘、夜谈和终局手记写作。
+
+------------------------------------------------------------
+四、待办清单与下一个智能体建议推进方向
+
+1. 横向扩充其余轨道专属事件包（按 bigtech.json 样板标准）：
+   - 优先补齐主力职业：civil_service（现 3 个）、freelance（现 4 个）、regular_corp（现 2 个）、small_town（现 2 个）；
+   - 再补齐特色路线：academia（现 1 个）、overseas（现 1 个）、grad_school（现 3 个）；
+   - 统一规范：覆盖全生命周期（含 50+ 暮年）、3–4 选项、真实失败分支、跨阶段伏笔标签、真实万元金额、通用事件中注入该身份专属选项。
+2. 升级日常「刘看山人生提示」（src/engine/whispers.ts）：
+   - 现状：12 句整岁语录和 4 句状态预警写死，每阶段仅 4–5 句且未引入每局 seed 扰动，也未感知新加的高考/现金流/负债/房贷状态。
+   - 建议：扩充文案库 3–4 倍 + 引入 seed 去重轮换 + 接入财务/房贷/过劳/空窗/高考起点等境遇提醒。
+3. （可选）将 LLM 接入「知乎检索词改写 + 真实回答语义重排与推荐理由」：
+   - 严格保持所有回答原文/作者/赞同数/URL 100% 来自真实 zhihu_search 或 topics.json，不编造来源。
+4. 调整自主年度行动（content/actions.json）风险与金钱刻度：
+   - 目前除 bold_invest 外，其余 10 项年度行动几乎无失败/负面结果，可按需加入轻度波折与更贴切的现金流标注。
+5. 仓库整理与部署前检查：
+   - 根目录有历史未跟踪文件 hand（旧文件，注意与 hand.txt 区分）和 kanshan-three-views.zip，提交前按需清理或加入 .gitignore；
+   - 如需正式提交黑客松线上版，部署获取固定 HTTPS 域名后配置 ZHIHU_OAUTH_REDIRECT_URI 并接通 OAuth。

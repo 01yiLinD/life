@@ -10,6 +10,24 @@ export type HometownId = 'tier1' | 'tier2' | 'prefecture' | 'county' | 'village'
 export type FamilyId = 'poor' | 'normal' | 'comfortable' | 'wealthy';
 export type CohortYear = 2010 | 2018 | 2026;
 export type GenderId = 'm' | 'f';
+export type UniversityTierId =
+  | 'c9_985'
+  | 'tier_985'
+  | 'tier_211'
+  | 'tier_yiben'
+  | 'tier_erben'
+  | 'tier_vocational';
+export type StudyRegionId =
+  | 'tier1'
+  | 'new_tier1'
+  | 'provincial'
+  | 'local_or_remote';
+export type MajorCategoryId =
+  | 'cs_ee'
+  | 'finance_econ'
+  | 'engineering'
+  | 'medicine_normal'
+  | 'humanities_pure';
 
 export type KanshanMood = 'calm' | 'thinking' | 'warm' | 'wry' | 'concerned';
 
@@ -19,6 +37,45 @@ export interface Origin {
   familyTag: string;
   cohort: CohortYear;
   gender: GenderId;
+  gaokaoScore?: number;
+  universityTier?: UniversityTierId;
+  studyRegion?: StudyRegionId;
+  majorCategory?: MajorCategoryId;
+}
+
+export interface FinanceBreakdown {
+  livingWan: number;
+  mortgageWan: number;
+  childWan: number;
+  medicalWan: number;
+  debtInterestWan: number;
+}
+
+export interface FinanceSnapshot {
+  age: number;
+  cashWan: number;
+  debtWan: number;
+  assetWan: number;
+  netWorthWan: number;
+  incomeWan: number;
+  expenseWan: number;
+  netCashflowWan: number;
+}
+
+export interface FinanceState {
+  cashWan: number;
+  debtWan: number;
+  assetWan: number;
+  netWorthWan: number;
+  lastIncomeWan: number;
+  lastExpenseWan: number;
+  lastNetCashflowWan: number;
+  totalEarnedWan: number;
+  totalSpentWan: number;
+  peakNetWorthWan: number;
+  lowestCashWan: number;
+  breakdown: FinanceBreakdown;
+  history: FinanceSnapshot[];
 }
 
 export interface Condition {
@@ -30,6 +87,13 @@ export interface Condition {
   tagsAny?: string[];
   tagsNone?: string[];
   stat?: Partial<Record<StatKey, { min?: number; max?: number }>>;
+  finance?: {
+    cashMin?: number;
+    cashMax?: number;
+    debtMin?: number;
+    netWorthMin?: number;
+    netWorthMax?: number;
+  };
   origin?: Partial<{ [K in keyof Origin]: Origin[K][] }>;
 }
 
@@ -80,6 +144,9 @@ export interface Outcome {
   weight: number;
   weightBy?: Partial<Record<StatKey, number>>;
   delta: Delta;
+  cashDeltaWan?: number;
+  debtDeltaWan?: number;
+  assetDeltaWan?: number;
   addTags?: string[];
   removeTags?: string[];
   setTrack?: string;
@@ -140,6 +207,7 @@ export interface ActionOutcome {
   weight: number;
   weightBy?: Partial<Record<StatKey, number>>;
   delta: Delta;
+  cashDeltaWan?: number;
   addTags?: string[];
   removeTags?: string[];
   log: string;
@@ -208,6 +276,7 @@ export interface LogEntry {
   actionId?: string;
   actionLabel?: string;
   delta?: Delta;
+  cashDeltaWan?: number;
   kanshanComment?: string;
   starred?: boolean;
 }
@@ -224,8 +293,11 @@ export interface DecisionRecord {
   outcomeIndex: number;
   outcomeLog: string;
   delta?: Delta;
+  cashDeltaWan?: number;
+  debtDeltaWan?: number;
   kanshanComment?: string;
   topicId: string;
+  fetchedSources?: SourceRef[];
 }
 
 export interface ChatMemoryEntry {
@@ -252,6 +324,7 @@ export interface LifeState {
   age: number;
   stage: StageId;
   stats: Stats;
+  finance?: FinanceState;
   tags: string[];
   track: string;
   focus: Focus;

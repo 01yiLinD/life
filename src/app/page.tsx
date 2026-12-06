@@ -4,15 +4,32 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { loadContent } from '@/content';
 import {
+  MAJOR_CATEGORIES,
+  STUDY_REGIONS,
+  UNIVERSITY_TIERS,
   applyDelta,
   computeOriginBase,
   createInitialLifeState,
   createRng,
+  evaluateAdmission,
+  getGaokaoScoreLabel,
+  getMajorCategoryDef,
+  getStudyRegionDef,
+  getUniversityTierDef,
   getWealthTierLabel,
+  pickBestEligibleUniversityTier,
   rollOrigin,
   validateAllocation,
 } from '@/engine';
-import type { Delta, LifeState, Origin, StatKey } from '@/engine';
+import type {
+  Delta,
+  LifeState,
+  MajorCategoryId,
+  Origin,
+  StatKey,
+  StudyRegionId,
+  UniversityTierId,
+} from '@/engine';
 import { KanshanFigure } from '@/components/KanshanFigure';
 import { clearLifeState, loadLifeState, saveLifeState } from '@/lib/storage';
 
@@ -29,7 +46,13 @@ const DEFAULT_ORIGIN: Origin = {
   familyTag: 'only_child',
   cohort: 2026,
   gender: 'm',
+  gaokaoScore: 590,
+  studyRegion: 'new_tier1',
+  majorCategory: 'engineering',
+  universityTier: 'tier_211',
 };
+
+const SCORE_PRESETS = [420, 500, 560, 610, 665] as const;
 
 export default function HomePage() {
   const router = useRouter();
@@ -73,6 +96,61 @@ export default function HomePage() {
     setOrigin(rollOrigin(content.origins, rng));
   };
 
+  const gaokaoScore = origin.gaokaoScore ?? 590;
+  const studyRegion: StudyRegionId = origin.studyRegion ?? 'new_tier1';
+  const majorCategory: MajorCategoryId = origin.majorCategory ?? 'engineering';
+  const universityTier: UniversityTierId =
+    origin.universityTier ??
+    pickBestEligibleUniversityTier(gaokaoScore, studyRegion, majorCategory);
+
+  const admissionList = useMemo(
+    () =>
+      UNIVERSITY_TIERS.map((tier) =>
+        evaluateAdmission({
+          score: gaokaoScore,
+          tierId: tier.id,
+          regionId: studyRegion,
+          majorId: majorCategory,
+        }),
+      ),
+    [gaokaoScore, studyRegion, majorCategory],
+  );
+
+  const syncAdmissionOrigin = (next: {
+    gaokaoScore?: number;
+    studyRegion?: StudyRegionId;
+    majorCategory?: MajorCategoryId;
+    universityTier?: UniversityTierId;
+  }) => {
+    setOrigin((prev) => {
+      const nextScore = Math.max(
+        350,
+        Math.min(710, Math.round(next.gaokaoScore ?? prev.gaokaoScore ?? 590)),
+      );
+      const nextRegion = next.studyRegion ?? prev.studyRegion ?? 'new_tier1';
+      const nextMajor = next.majorCategory ?? prev.majorCategory ?? 'engineering';
+      let nextTier = next.universityTier ?? prev.universityTier ?? 'tier_211';
+
+      const evalCurrent = evaluateAdmission({
+        score: nextScore,
+        tierId: nextTier,
+        regionId: nextRegion,
+        majorId: nextMajor,
+      });
+      if (evalCurrent.status === 'locked') {
+        nextTier = pickBestEligibleUniversityTier(nextScore, nextRegion, nextMajor);
+      }
+
+      return {
+        ...prev,
+        gaokaoScore: nextScore,
+        studyRegion: nextRegion,
+        majorCategory: nextMajor,
+        universityTier: nextTier,
+      };
+    });
+  };
+
   const adjustAlloc = (key: Exclude<StatKey, 'wealth'>, delta: number) => {
     setAllocation((prev) => {
       const nextVal = prev[key] + delta;
@@ -112,6 +190,10 @@ export default function HomePage() {
     content.origins.familyTags.find((t) => t.id === origin.familyTag)?.label ?? '';
   const genderLabel =
     content.origins.genders.find((g) => g.id === origin.gender)?.label ?? '';
+  const universityDef = getUniversityTierDef(universityTier);
+  const studyRegionDef = getStudyRegionDef(studyRegion);
+  const majorDef = getMajorCategoryDef(majorCategory);
+  const selectedAdmission = admissionList.find((a) => a.tier.id === universityTier);
 
   return (
     <main className="min-h-screen bg-[#f4f9ff] px-4 py-4 text-[#1a304c] sm:px-6 lg:px-8">
@@ -361,6 +443,250 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+
+          {/* Gaokao Score + Study Region + Major + University Tier */}
+          <div className="space-y-4 rounded-2xl border border-[#cce0fb] bg-[#f7fbff] p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-sm font-semibold text-[#1a304c]">
+                  {origin.cohort - 4} 年高考志愿与录取（750 分制）
+                </div>
+                <p className="mt-0.5 text-xs text-stone-500">
+                  分数、地域与专业会共同决定可录取的院校层次——可以「用地域或冷门专业换名校」，也可以「保热门专业与一线城市」。
+                </p>
+              </div>
+              <span className="rounded-full bg-[#e6f2ff] px-3 py-1 text-xs font-semibold text-[#1f76e6] tabular-nums">
+                {gaokaoScore} 分 · {getGaokaoScoreLabel(gaokaoScore)}
+              </span>
+            </div>
+
+            {/* Score Slider & Presets */}
+            <div className="rounded-xl border border-[#dceafa] bg-white p-3.5">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <label className="text-xs font-medium text-stone-600">
+                  当年高考分数
+                </label>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {SCORE_PRESETS.map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => syncAdmissionOrigin({ gaokaoScore: preset })}
+                      className={`cursor-pointer rounded-md border px-2 py-0.5 text-[11px] tabular-nums transition ${
+                        gaokaoScore === preset
+                          ? 'border-[#2882f2] bg-[#e8f2ff] font-medium text-[#1f76e6]'
+                          : 'border-[#dceafa] bg-[#f7fbff] text-stone-500 hover:border-[#78b3fa]'
+                      }`}
+                    >
+                      {preset}分
+                    </button>
+                  ))}
+                  <input
+                    type="number"
+                    min={350}
+                    max={710}
+                    value={gaokaoScore}
+                    onChange={(e) => {
+                      const parsed = Number(e.target.value);
+                      if (!Number.isNaN(parsed)) {
+                        syncAdmissionOrigin({ gaokaoScore: parsed });
+                      }
+                    }}
+                    aria-label="高考分数"
+                    className="ml-1 w-16 rounded-md border border-[#cce0fb] bg-[#f5faff] px-2 py-0.5 text-right font-mono text-xs font-semibold text-[#1a304c] tabular-nums focus:border-[#2882f2] focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+              <input
+                type="range"
+                min={350}
+                max={710}
+                step={1}
+                value={gaokaoScore}
+                onChange={(e) =>
+                  syncAdmissionOrigin({ gaokaoScore: Number(e.target.value) })
+                }
+                className="h-1.5 w-full cursor-pointer accent-[#2882f2]"
+              />
+              <div className="mt-1 flex justify-between font-mono text-[10px] text-stone-400 tabular-nums">
+                <span>350</span>
+                <span>450 二本线</span>
+                <span>520 一本线</span>
+                <span>570 211</span>
+                <span>615 985</span>
+                <span>710</span>
+              </div>
+            </div>
+
+            {/* Study Region */}
+            <div>
+              <div className="mb-1.5 flex items-baseline justify-between gap-2">
+                <span className="text-xs font-medium text-stone-600">
+                  就读地域（影响分数线溢价、大学生活开销与求职视野）
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {STUDY_REGIONS.map((item) => {
+                  const active = studyRegion === item.id;
+                  const offsetText =
+                    item.scoreOffset > 0
+                      ? `+${item.scoreOffset}分`
+                      : item.scoreOffset < 0
+                        ? `${item.scoreOffset}分`
+                        : '基准线';
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => syncAdmissionOrigin({ studyRegion: item.id })}
+                      className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs transition ${
+                        active
+                          ? 'border-[#2882f2] bg-[#2882f2] text-white shadow-2xs'
+                          : 'border-[#d2e3f8] bg-white text-[#405d80] hover:border-[#4e99f7] hover:bg-[#eaf3ff]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span
+                        className={`ml-1.5 tabular-nums ${
+                          active ? 'text-white/85' : 'text-stone-400'
+                        }`}
+                      >
+                        {offsetText}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              {studyRegionDef && (
+                <p className="mt-1.5 text-[11px] text-stone-500">
+                  {studyRegionDef.description}（在校基本开销约 {studyRegionDef.collegeLivingWan} 万/年）
+                </p>
+              )}
+            </div>
+
+            {/* Major Category */}
+            <div>
+              <div className="mb-1.5 text-xs font-medium text-stone-600">
+                专业方向（热门专业线更高，冷门/基础方向更容易换高一档学校）
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {MAJOR_CATEGORIES.map((item) => {
+                  const active = majorCategory === item.id;
+                  const offsetText =
+                    item.scoreOffset > 0
+                      ? `+${item.scoreOffset}分`
+                      : item.scoreOffset < 0
+                        ? `${item.scoreOffset}分`
+                        : '基准线';
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => syncAdmissionOrigin({ majorCategory: item.id })}
+                      className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs transition ${
+                        active
+                          ? 'border-[#2882f2] bg-[#2882f2] text-white shadow-2xs'
+                          : 'border-[#d2e3f8] bg-white text-[#405d80] hover:border-[#4e99f7] hover:bg-[#eaf3ff]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span
+                        className={`ml-1.5 tabular-nums ${
+                          active ? 'text-white/85' : 'text-stone-400'
+                        }`}
+                      >
+                        {offsetText}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              {majorDef && (
+                <p className="mt-1.5 text-[11px] text-stone-500">
+                  {majorDef.description}
+                </p>
+              )}
+            </div>
+
+            {/* University Tiers */}
+            <div>
+              <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1 text-xs">
+                <span className="font-medium text-stone-600">
+                  录取院校层次（按当前分数 + 地域 + 专业动态匹配）
+                </span>
+                {selectedAdmission && (
+                  <span
+                    className={`text-[11px] font-medium ${
+                      selectedAdmission.status === 'reach'
+                        ? 'text-amber-700'
+                        : 'text-emerald-700'
+                    }`}
+                  >
+                    当前志愿：{selectedAdmission.tier.label} · {selectedAdmission.hint}
+                  </span>
+                )}
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {admissionList.map((item) => {
+                  const active = universityTier === item.tier.id;
+                  const locked = item.status === 'locked';
+                  return (
+                    <button
+                      key={item.tier.id}
+                      type="button"
+                      disabled={locked}
+                      onClick={() =>
+                        syncAdmissionOrigin({ universityTier: item.tier.id })
+                      }
+                      className={`rounded-xl border px-3 py-2.5 text-left transition ${
+                        locked
+                          ? 'cursor-not-allowed border-stone-200 bg-stone-100/80 text-stone-400'
+                          : active
+                            ? 'cursor-pointer border-[#2882f2] bg-[#2882f2] text-white shadow-2xs'
+                            : 'cursor-pointer border-[#d2e3f8] bg-white text-[#1a304c] hover:border-[#4e99f7] hover:bg-[#edf5ff]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="text-xs font-semibold">
+                          {item.tier.label}
+                        </span>
+                        <span
+                          className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium tabular-nums ${
+                            locked
+                              ? 'bg-stone-200/80 text-stone-500'
+                              : active
+                                ? 'bg-white/20 text-white'
+                                : item.status === 'reach'
+                                  ? 'bg-amber-100 text-amber-800'
+                                  : 'bg-emerald-50 text-emerald-700'
+                          }`}
+                        >
+                          {item.status === 'locked'
+                            ? `差${Math.abs(item.diff)}分`
+                            : item.status === 'reach'
+                              ? '可冲'
+                              : '稳录'}
+                        </span>
+                      </div>
+                      <div
+                        className={`mt-1 text-[11px] leading-4 ${
+                          locked
+                            ? 'text-stone-400'
+                            : active
+                              ? 'text-white/85'
+                              : 'text-stone-500'
+                        }`}
+                      >
+                        {item.tier.id === 'tier_vocational'
+                          ? '不卡高分线 · 侧重技能'
+                          : `参考线约 ${item.requiredScore} 分`}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
 
         <p className="mt-5 border-t border-[#e6f0fc] pt-3 text-xs text-stone-400">
@@ -469,6 +795,24 @@ export default function HomePage() {
             <span className="rounded-md bg-white/80 px-2 py-0.5">{familyTagLabel}</span>
             <span className="rounded-md bg-white/80 px-2 py-0.5 tabular-nums">{origin.cohort} 届</span>
             <span className="rounded-md bg-white/80 px-2 py-0.5">{genderLabel}</span>
+            <span className="rounded-md bg-[#dcebff] px-2 py-0.5 font-medium text-[#1e4f8a] tabular-nums">
+              高考 {gaokaoScore} 分
+            </span>
+            {studyRegionDef && (
+              <span className="rounded-md bg-white/80 px-2 py-0.5">
+                {studyRegionDef.label}
+              </span>
+            )}
+            {universityDef && (
+              <span className="rounded-md bg-white/80 px-2 py-0.5 font-medium text-[#1a304c]">
+                {universityDef.label}
+              </span>
+            )}
+            {majorDef && (
+              <span className="rounded-md bg-white/80 px-2 py-0.5">
+                {majorDef.label}
+              </span>
+            )}
           </div>
         </div>
 

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "midlife_academic_tenure",
+    "kind": "dilemma",
+    "echoHint": "✦ 往日伏笔回响：早年甘坐学术冷板凳的长期积累迎来收获",
+    "when": {
+      "age": [
+        39,
+        48
+      ],
+      "stages": [
+        "midlife"
+      ],
+      "tracks": [
+        "academia"
+      ]
+    },
+    "weight": 88,
+    "topicId": "side_hustle",
+    "title": "冷板凳坐热之后",
+    "body": "当当年进大厂的同龄人开始为裁员失眠时，你深耕十余年的专业方向评上了高级职称，企业界也频频邀你担任外部技术顾问。",
+    "choices": [
+      {
+        "id": "focus_pure_research",
+        "label": "守住书斋讲台，专心带学生做真正留得下的研究",
+        "lean": {
+          "ideal": 3,
+          "others": 2,
+          "risk": -1
+        },
+        "outcomes": [
+          {
+            "weight": 80,
+            "delta": {
+              "mood": 9,
+              "ability": 5,
+              "bonds": 5,
+              "wealth": 5
+            },
+            "addTags": [
+              "craft_master"
+            ],
+            "log": "脱离了早年的考核焦虑，你在讲台和书桌之间找到了最舒展的节奏，带出的几届学生常回来看你。"
+          },
+          {
+            "weight": 20,
+            "delta": {
+              "mood": 4,
+              "ability": 3,
+              "wealth": 3
+            },
+            "log": "行政杂务偶尔还是会打断研究，但这份越老越醇厚的笃定感让你格外知足。"
+          }
+        ]
+      },
+      {
+        "id": "combine_industry",
+        "label": "兼顾产学研转化，把十几年积累落地变现",
+        "lean": {
+          "ideal": -1,
+          "risk": 1
+        },
+        "outcomes": [
+          {
+            "weight": 70,
+            "weightBy": {
+              "ability": 0.5
+            },
+            "delta": {
+              "wealth": 14,
+              "ability": 4,
+              "mood": 5,
+              "health": -3
+            },
+            "addTags": [
+              "craft_master"
+            ],
+            "log": "两项成果顺利转化落地，把你前半生清贫攒下的专业壁垒一次性兑现成了丰厚的家庭底气。"
+          },
+          {
+            "weight": 30,
+            "delta": {
+              "wealth": 6,
+              "health": -4,
+              "mood": -1
+            },
+            "log": "两边兼顾让你忙得连寒暑假都没了，进账宽裕不少，只是看书的清净时间少了大半。"
+          }
+        ]
+      }
+    ]
+  }
+]

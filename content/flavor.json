@@ -24,6 +24,11 @@
   { "id": "f_bigtech_10", "pool": "bigtech", "text": "发薪日看着还不错的进账，顺手给自己换了把护腰的人体工学椅。" },
   { "id": "f_bigtech_11", "pool": "bigtech", "when": { "age": [33, 60] }, "text": "通宵发版渐渐扛不住了，你开始学会把经验沉淀成流程，不再靠硬熬拼体力。" },
   { "id": "f_bigtech_12", "pool": "bigtech", "when": { "tagsAll": ["layoff_risk"] }, "text": "隔壁部门缩编的消息传了半个月，你默默更新了一版多年没动过的简历。" },
+  { "id": "f_bigtech_13", "pool": "bigtech", "when": { "tagsAll": ["bt_manager"] }, "text": "日历从上午十点排到傍晚七点，你在一场场对齐会之间抽空吞了两口早已凉掉的轻食。" },
+  { "id": "f_bigtech_14", "pool": "bigtech", "when": { "tagsAll": ["bt_principal_ic"] }, "text": "年轻同事拿着棘手的线上故障来找你画架构图，三笔下去，混乱的链路清晰了下来。" },
+  { "id": "f_bigtech_15", "pool": "bigtech", "when": { "tagsAll": ["bt_ai_wave"] }, "text": "新工具把以前要写三天的样板活缩到了半小时，你把省下的时间拿来重新想清楚业务的本质。" },
+  { "id": "f_bigtech_16", "pool": "bigtech", "when": { "tagsAll": ["bt_rsus_held"] }, "text": "股票归属短信准时弹进手机，你瞥了一眼当天的行情，顺手把交易软件挪到了第二屏。" },
+  { "id": "f_bigtech_17", "pool": "bigtech", "when": { "age": [45, 60] }, "text": "园区里走过的新面孔越来越年轻，你不再和谁比拼工位灯亮到几点，只在关键决策时稳稳开口。" },
 
   { "id": "f_civil_1", "pool": "civil", "text": "材料改到第四稿终于签发下来，走出办公楼时天色还亮着。" },
   { "id": "f_civil_2", "pool": "civil", "text": "单位食堂的菜谱按周轮换，同事们端着餐盘聊起学区、天气和周末去哪散步。" },

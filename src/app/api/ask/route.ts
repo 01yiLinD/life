@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { loadContent } from '@/content';
+import { buildContextSearchQuery } from '@/engine/sources';
 import { callLlmJson, sanitizeInlineCitations } from '@/llm/client';
 import { fallbackAskText } from '@/llm/fallback';
 import { buildAskPrompt } from '@/llm/prompts';
@@ -28,6 +29,9 @@ export async function POST(request: Request) {
     originSummary,
     age,
     eventTitle,
+    trackName,
+    majorLabel,
+    universityLabel,
     choices,
     statSummary,
   } = parsed.data;
@@ -37,9 +41,34 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Topic not found' }, { status: 404 });
   }
 
+  const hasRichContext = Boolean(
+    trackName || majorLabel || universityLabel || (choices && choices.length > 0),
+  );
+  const customQuery = hasRichContext
+    ? buildContextSearchQuery({
+        eventTitle,
+        trackName,
+        majorLabel,
+        universityLabel,
+        hometownLabel,
+        topicName: topic.name,
+      })
+    : undefined;
+
   const { sources, tier } = await searchTopicWithFallback({
     topic,
     hometownLabel,
+    customQuery,
+    rankContext: hasRichContext
+      ? {
+          eventTitle,
+          trackName,
+          majorLabel,
+          universityLabel,
+          hometownLabel,
+          choices,
+        }
+      : undefined,
   });
 
   const llmResult = await callLlmJson({

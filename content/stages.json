@@ -24,7 +24,7 @@
     "subtitle": "家庭、房子与不再能随便撤回的决定",
     "paceMultiplier": 1.0,
     "minEventGap": 2,
-    "maxDilemmas": 3
+    "maxDilemmas": 4
   },
   {
     "id": "midlife",
@@ -32,8 +32,8 @@
     "ageRange": [38, 49],
     "subtitle": "上有老、下有小，也直面自己的边界",
     "paceMultiplier": 0.9,
-    "minEventGap": 3,
-    "maxDilemmas": 3
+    "minEventGap": 2,
+    "maxDilemmas": 4
   },
   {
     "id": "late",
@@ -42,6 +42,6 @@
     "subtitle": "风慢下来了，整理走过的这一程",
     "paceMultiplier": 0.85,
     "minEventGap": 3,
-    "maxDilemmas": 2
+    "maxDilemmas": 3
   }
 ]

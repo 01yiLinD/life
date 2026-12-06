@@ -1,0 +1,322 @@
+[
+  {
+    "id": "consequence_cash_crunch",
+    "kind": "milestone",
+    "when": {
+      "age": [24, 58],
+      "finance": {
+        "cashMax": -6
+      }
+    },
+    "weight": 120,
+    "topicId": "buy_house",
+    "title": "账单逾期与现金流警报",
+    "body": "银行卡里的活钱彻底见了底，信用卡分期、房贷或日常刚性开销接连撞期。每天睁眼都是催款和扣款短信，你必须立刻止血，否则债务雪球会越滚越大。",
+    "choices": [
+      {
+        "id": "sell_home_stop_loss",
+        "label": "忍痛折价卖房还贷，把现金流从悬崖边拉回来",
+        "visibleWhen": {
+          "tagsAll": ["homeowner"]
+        },
+        "lean": { "risk": -2, "away": 1 },
+        "outcomes": [
+          {
+            "weight": 68,
+            "delta": { "wealth": 8, "mood": -4, "health": 2, "bonds": -2 },
+            "removeTags": ["homeowner", "mortgage", "cash_crisis"],
+            "log": "低于市场价挂牌两个月终于成交。还清银行尾款交出钥匙那天，你在空荡荡的客厅站了十分钟，心里发酸，但压在胸口的巨石终于搬走了。"
+          },
+          {
+            "weight": 32,
+            "delta": { "wealth": 2, "mood": -8, "bonds": -4, "health": -2 },
+            "cashDeltaWan": -12,
+            "removeTags": ["homeowner", "mortgage", "cash_crisis"],
+            "log": "行情冷清，房子一再降价才脱手，算上利息和违约金几乎亏光了当年首付。至少不用再怕断供，只是半生积蓄一夜清零。"
+          }
+        ]
+      },
+      {
+        "id": "borrow_from_network",
+        "label": "拉下脸面向亲友逐个开口周转，签借条承诺分期还清",
+        "lean": { "others": 1, "risk": 0 },
+        "outcomes": [
+          {
+            "weight": 48,
+            "weightBy": { "bonds": 0.65 },
+            "delta": { "wealth": 6, "bonds": -4, "mood": -2 },
+            "cashDeltaWan": 22,
+            "debtDeltaWan": 22,
+            "log": "两位平时靠谱的老友和亲戚二话没说转了账。你把每笔欠款和还款日期工整记进备忘录，暗下决心再难也不能寒了他们的心。"
+          },
+          {
+            "weight": 52,
+            "delta": { "bonds": -7, "mood": -7, "health": -2 },
+            "cashDeltaWan": 4,
+            "debtDeltaWan": 4,
+            "log": "电话打了一圈，大多数人委婉推脱说手头也紧。只勉强凑来一点杯水车薪，挂掉电话那刻，你真切体会了什么叫「穷在闹市无人问」。"
+          }
+        ]
+      },
+      {
+        "id": "grind_and_slash_cost",
+        "label": "彻底削减生活开支，退租搬去远郊并兼职接零活硬扛还债",
+        "lean": { "risk": -1, "ideal": -2 },
+        "outcomes": [
+          {
+            "weight": 54,
+            "weightBy": { "health": 0.45, "ability": 0.35 },
+            "delta": { "wealth": 7, "health": -6, "mood": -3, "bonds": -2 },
+            "cashDeltaWan": 18,
+            "addTags": ["overworked"],
+            "log": "你把房租压到最低、戒掉一切额外消费，下班后连轴接私单熬了一整年。人瘦了一大圈，但账上的窟窿终于开始慢慢收口。"
+          },
+          {
+            "weight": 46,
+            "delta": { "wealth": 1, "health": -10, "mood": -7 },
+            "cashDeltaWan": 5,
+            "addTags": ["overworked"],
+            "log": "高强度透支没撑过半年就进了医院，医药费反倒把辛苦挣来的一点外快吞得干干净净，债务依然压得喘不过气。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "consequence_mental_burnout",
+    "kind": "milestone",
+    "when": {
+      "age": [23, 55],
+      "stat": {
+        "mood": {
+          "max": 18
+        }
+      }
+    },
+    "weight": 115,
+    "topicId": "health_alarm",
+    "title": "情绪崩盘的临界点",
+    "body": "连续几年的紧绷、挫败与失眠终于堆到了顶点。某个普通的周一清晨，你坐在床边看着穿到一半的袜子，突然怎么也迈不出门——心里那根弦彻底松不动了。",
+    "choices": [
+      {
+        "id": "seek_therapy_pause",
+        "label": "正视情绪生病，挂号看心理科并停下来彻底休整一阵",
+        "lean": { "risk": -1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 66,
+            "delta": { "mood": 18, "health": 6, "wealth": -5 },
+            "cashDeltaWan": -8,
+            "removeTags": ["overworked"],
+            "setTrack": "gap",
+            "log": "你第一次不再责怪自己「太脆弱」。按时服药、咨询、每天去公园晒一小时太阳，花掉一笔积蓄和几个月空窗，但你把自己从深水里捞了回来。"
+          },
+          {
+            "weight": 34,
+            "delta": { "mood": 8, "health": 1, "wealth": -7 },
+            "cashDeltaWan": -12,
+            "setTrack": "gap",
+            "log": "恢复远比想象中反复，停薪休养带来的开销压力又不时反噬情绪，你学会了接受低谷也是人生的一部分。"
+          }
+        ]
+      },
+      {
+        "id": "reach_out_loved_ones",
+        "label": "不再独自硬扛，把真实困境向家人或挚友和盘托出",
+        "lean": { "others": 2, "risk": 0 },
+        "outcomes": [
+          {
+            "weight": 52,
+            "weightBy": { "bonds": 0.65 },
+            "delta": { "mood": 14, "bonds": 6, "health": 3 },
+            "log": "说出「我快撑不住了」那晚你痛哭了一场。身边人的接住没法立刻替你解决所有账单，但至少让你知道自己不是一个人在黑夜里走。"
+          },
+          {
+            "weight": 48,
+            "delta": { "mood": -2, "bonds": -4, "health": -3 },
+            "log": "对方急着给你讲大道理、劝你「别想太多」，反而让你更深地体会到成年人之间难以言说的隔阂，话到嘴边又咽了回去。"
+          }
+        ]
+      },
+      {
+        "id": "push_through_numb",
+        "label": "不敢断收入，吞下止痛药和咖啡继续硬撑着去打卡",
+        "lean": { "risk": 2, "ideal": -2 },
+        "outcomes": [
+          {
+            "weight": 38,
+            "weightBy": { "health": 0.4 },
+            "delta": { "wealth": 2, "mood": 2, "health": -8, "ability": -2 },
+            "addTags": ["overworked"],
+            "log": "你像一台生锈的机器靠惯性熬过了最灰暗的几个月。岗位勉强没丢，只是整个人从此变得麻木迟钝了许多。"
+          },
+          {
+            "weight": 62,
+            "delta": { "health": -16, "mood": -6, "ability": -4, "wealth": -5 },
+            "cashDeltaWan": -10,
+            "addTags": ["overworked"],
+            "setTrack": "gap",
+            "log": "情绪长期淤积终于化作了剧烈的躯体化症状，你在地铁站里眼前一黑被送进急诊。这一次，身体替你强行按下了暂停键。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "consequence_gap_pressure",
+    "kind": "dilemma",
+    "when": {
+      "age": [25, 52],
+      "tracks": ["gap"]
+    },
+    "weight": 115,
+    "topicId": "midlife_layoff",
+    "title": "空窗期拉长之后",
+    "body": "赋闲的日子不知不觉过去了好几个月，账户里的活钱每天都在往外流。招聘软件上已读不回越来越多，HR 开口第一句总要问起这段空窗期的原因。",
+    "choices": [
+      {
+        "id": "reenter_corp_compromise",
+        "label": "放下身段接受降薪与更长通勤，先尽快回归职场止血",
+        "lean": { "risk": -1, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 54,
+            "weightBy": { "ability": 0.5, "mood": 0.25 },
+            "delta": { "wealth": 3, "mood": 4, "ability": 1, "health": -2 },
+            "setTrack": "regular_corp",
+            "log": "投出八十多份简历后终于拿到一家踏实公司的录用通知。薪水比巅峰时少了一截，但重新收到发薪短信那天，你踏实睡了个好觉。"
+          },
+          {
+            "weight": 46,
+            "delta": { "wealth": -4, "mood": -6, "health": -2 },
+            "cashDeltaWan": -6,
+            "log": "连着三轮面试都在薪资和年龄环节被卡掉，空窗期被迫再拖半年，看着账单你不得不重新盘算退路。"
+          }
+        ]
+      },
+      {
+        "id": "bootstrap_freelance",
+        "label": "不等别人给工位了，靠手艺接散单做自由职业自救",
+        "lean": { "risk": 2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 45,
+            "weightBy": { "ability": 0.55, "bonds": 0.4 },
+            "delta": { "wealth": 5, "ability": 4, "mood": 5, "health": -2 },
+            "cashDeltaWan": 10,
+            "setTrack": "freelance",
+            "log": "你把过往案例重新打包发给老同学和前同事，接下第一批靠谱私单后现金流终于转正，走出了自己的独立节奏。"
+          },
+          {
+            "weight": 55,
+            "delta": { "wealth": -6, "mood": -5, "health": -2 },
+            "cashDeltaWan": -8,
+            "log": "零散外包压价极狠、回款还慢，折腾半年连房租和社保都覆盖不住，你不得不承认单干比上班难得多。"
+          }
+        ]
+      },
+      {
+        "id": "retreat_hometown_reset",
+        "label": "果断退掉大城市租房，回{hometown}大幅降低开销重新起步",
+        "lean": { "away": -2, "risk": -2 },
+        "outcomes": [
+          {
+            "weight": 68,
+            "delta": { "health": 5, "bonds": 5, "mood": 3, "wealth": 1 },
+            "removeTags": ["left_hometown"],
+            "setTrack": "small_town",
+            "log": "搬回熟悉的小城后生活成本瞬间砍掉三分之二。虽然收入平平，但现金流不再流血，人也慢慢缓过劲来。"
+          },
+          {
+            "weight": 32,
+            "delta": { "bonds": 2, "mood": -4, "wealth": -2 },
+            "removeTags": ["left_hometown"],
+            "setTrack": "small_town",
+            "log": "回来后免不了要应付亲戚邻居的打听和落差感，本地岗位也窄，你咬着牙先找份普通工作把日子稳住。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "consequence_kid_education",
+    "kind": "dilemma",
+    "when": {
+      "age": [35, 47],
+      "stages": ["thirties", "midlife"],
+      "tagsAll": ["has_kid"]
+    },
+    "weight": 85,
+    "topicId": "marriage_child",
+    "title": "孩子的升学与教育账单",
+    "body": "孩子到了升学关键期，家长群里天天刷屏竞赛班、一对一补习和学区置换。算下来一年要额外掏出十几万，而你手头的现金流与精力都在同时见紧。",
+    "choices": [
+      {
+        "id": "heavy_education_invest",
+        "label": "咬牙缩减自己一切开销，砸钱报重点辅导和规划升学路径",
+        "requires": {
+          "stat": {
+            "wealth": { "min": 30 }
+          }
+        },
+        "requiresHint": "需要一定财务底气（物质 ≥ 30）才能承担高额教育投入",
+        "lean": { "others": 2, "risk": 1, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 54,
+            "weightBy": { "wealth": 0.35, "bonds": 0.3 },
+            "delta": { "wealth": -8, "bonds": 5, "mood": 3, "health": -3 },
+            "cashDeltaWan": -28,
+            "log": "连着几年掏空结余接送补课，孩子总算考进了理想学校。拿到录取通知那天，你看着镜子里多出的白发长舒了一口气。"
+          },
+          {
+            "weight": 46,
+            "delta": { "wealth": -9, "bonds": -4, "mood": -6, "health": -4 },
+            "cashDeltaWan": -32,
+            "log": "钱花出去像流水，孩子却在高压下越发抵触厌学，家里为成绩吵了无数次。你第一次开始怀疑这场军备竞赛究竟图什么。"
+          }
+        ]
+      },
+      {
+        "id": "steady_public_accompany",
+        "label": "不盲目跟风内卷，就近读公立并抽出晚间亲自陪伴学习与阅读",
+        "lean": { "others": 2, "ideal": 2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 58,
+            "weightBy": { "bonds": 0.4, "mood": 0.3 },
+            "delta": { "bonds": 8, "mood": 5, "wealth": -2, "health": -1 },
+            "cashDeltaWan": -6,
+            "log": "少了焦虑的鸡娃账单，一家人晚饭后一起散步读书。孩子成绩不算顶尖，但眼里有光、性格舒展，这比什么都让你心安。"
+          },
+          {
+            "weight": 42,
+            "delta": { "bonds": 2, "mood": -4, "wealth": -2 },
+            "cashDeltaWan": -6,
+            "log": "模考排名出来时，看着别人家花钱请名师提上去的分数，你夜里还是忍不住反复怀疑自己是不是耽误了孩子。"
+          }
+        ]
+      },
+      {
+        "id": "balance_budget_focus_strength",
+        "label": "算清家庭底线，只针对孩子真正有兴趣的一两项特长精准投入",
+        "lean": { "risk": 0, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "ability": 0.35, "bonds": 0.25 },
+            "delta": { "bonds": 6, "mood": 4, "wealth": -4 },
+            "cashDeltaWan": -14,
+            "log": "你没被家长群带偏节奏，把有限预算花在了刀刃上。家里现金流没伤筋动骨，孩子也在喜欢的事上找到了自信。"
+          },
+          {
+            "weight": 40,
+            "delta": { "wealth": -5, "mood": -3, "bonds": -1 },
+            "cashDeltaWan": -16,
+            "log": "特长班学了两年半途而废，升学依然要靠硬分数说话。钱没省下多少，回头还是得补齐基础课。"
+          }
+        ]
+      }
+    ]
+  }
+]

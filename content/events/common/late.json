@@ -25,27 +25,46 @@
         },
         "outcomes": [
           {
-            "when": { "tagsAll": ["cherished_parents"] },
+            "when": {
+              "tagsAll": [
+                "cherished_parents"
+              ]
+            },
             "weight": 80,
             "delta": {
               "mood": 1,
               "bonds": 6,
               "health": -1
             },
-            "addTags": ["parent_gone"],
-            "removeTags": ["parent_ill"],
+            "addTags": [
+              "parent_gone"
+            ],
+            "removeTags": [
+              "parent_ill"
+            ],
             "log": "你在老屋住了两周，翻看这些年陪他们吃饭、体检和出游的照片。悲伤仍在，但心里没有「来不及」的悔恨。"
           },
           {
-            "when": { "tagsNone": ["cherished_parents"], "tagsAll": ["left_hometown"] },
+            "when": {
+              "tagsNone": [
+                "cherished_parents"
+              ],
+              "tagsAll": [
+                "left_hometown"
+              ]
+            },
             "weight": 80,
             "delta": {
               "mood": -9,
               "bonds": 2,
               "health": -3
             },
-            "addTags": ["parent_gone"],
-            "removeTags": ["parent_ill"],
+            "addTags": [
+              "parent_gone"
+            ],
+            "removeTags": [
+              "parent_ill"
+            ],
             "log": "整理遗物时翻出他们没舍得告诉你的旧药盒。常年在外奔波少有归期，这一刻「子欲养而亲不待」的刺痛结结实实落了下来。"
           },
           {
@@ -55,8 +74,12 @@
               "bonds": 4,
               "health": -1
             },
-            "addTags": ["parent_gone"],
-            "removeTags": ["parent_ill"],
+            "addTags": [
+              "parent_gone"
+            ],
+            "removeTags": [
+              "parent_ill"
+            ],
             "log": "你在老屋住了两周，把相册重新装订好。难过还在，但心里慢慢多了一份平静。"
           }
         ]
@@ -76,8 +99,12 @@
               "bonds": 3,
               "ability": 1
             },
-            "addTags": ["parent_gone"],
-            "removeTags": ["parent_ill"],
+            "addTags": [
+              "parent_gone"
+            ],
+            "removeTags": [
+              "parent_ill"
+            ],
             "log": "回到日常后，你更加珍惜每一次家庭聚餐，也更明白时间留不住任何人。"
           }
         ]
@@ -175,7 +202,7 @@
         },
         "outcomes": [
           {
-            "weight": 100,
+            "weight": 72,
             "delta": {
               "health": 6,
               "mood": 8,
@@ -184,6 +211,16 @@
             },
             "setTrack": "small_town",
             "log": "你退出了最后几个工作群，把闹钟关掉，开始按自己的节气过日子。"
+          },
+          {
+            "weight": 28,
+            "delta": {
+              "health": 1,
+              "mood": -3,
+              "wealth": -8
+            },
+            "setTrack": "small_town",
+            "log": "退下来头一年才发现日常花销和医疗账单比算的更紧，骤然闲下来的空虚也让你花了好阵子才慢慢习惯。"
           }
         ]
       },
@@ -217,6 +254,60 @@
             "log": "干了一年后精力明显跟不上了，你体面地交接完最后一批工作，决定好好歇着。"
           }
         ]
+      },
+      {
+        "id": "bigtech_angel_mentor",
+        "label": "退出一线坐班，偶尔给年轻创业团队当技术或产品顾问",
+        "visibleWhen": {
+          "tracks": [
+            "bigtech"
+          ]
+        },
+        "lean": {
+          "risk": 0,
+          "ideal": 2,
+          "others": 1
+        },
+        "outcomes": [
+          {
+            "weight": 54,
+            "weightBy": {
+              "ability": 0.25
+            },
+            "delta": {
+              "wealth": 5,
+              "mood": 7,
+              "bonds": 5,
+              "health": 2
+            },
+            "addTags": [
+              "bt_soft_landed"
+            ],
+            "log": "每周只和年轻团队喝两顿咖啡聊方案，既赚了零花、脑子没生锈，也不用再听凌晨三点的告警铃声。"
+          },
+          {
+            "weight": 16,
+            "delta": {
+              "wealth": 2,
+              "mood": 2,
+              "health": 1
+            },
+            "addTags": [
+              "bt_soft_landed"
+            ],
+            "log": "听完几家年轻人聊的新概念，你笑着决定把战场彻底交给下一代，自己安心退场喝茶。"
+          },
+          {
+            "weight": 30,
+            "delta": {
+              "wealth": -3,
+              "mood": -6,
+              "bonds": -3,
+              "health": -2
+            },
+            "log": "对方只是借你的老牌大厂履历撑门面融资，真到了关键决策根本不听劝。后来项目爆雷欠薪，连带你攒了半辈子的名声都受了波及。"
+          }
+        ]
       }
     ]
   },
@@ -224,8 +315,13 @@
     "id": "late_friends",
     "kind": "dilemma",
     "when": {
-      "age": [50, 59],
-      "stages": ["late"]
+      "age": [
+        50,
+        59
+      ],
+      "stages": [
+        "late"
+      ]
     },
     "weight": 60,
     "topicId": "empty_nest",
@@ -235,17 +331,29 @@
       {
         "id": "regular_gathering",
         "label": "主动张罗，找个大家都方便的小馆子定下来",
-        "lean": { "others": 2, "ideal": 1 },
+        "lean": {
+          "others": 2,
+          "ideal": 1
+        },
         "outcomes": [
           {
             "weight": 70,
-            "weightBy": { "bonds": 0.4 },
-            "delta": { "bonds": 6, "mood": 5, "health": 2 },
+            "weightBy": {
+              "bonds": 0.4
+            },
+            "delta": {
+              "bonds": 6,
+              "mood": 5,
+              "health": 2
+            },
             "log": "试了两回换到公园旁边的茶馆，每周三下午成了谁都不轻易爽约的固定念想。"
           },
           {
             "weight": 30,
-            "delta": { "bonds": 2, "mood": 1 },
+            "delta": {
+              "bonds": 2,
+              "mood": 1
+            },
             "log": "凑齐所有人比年轻时难得多，后来改成两三个人随缘碰面，聊得反倒更自在。"
           }
         ]
@@ -253,16 +361,26 @@
       {
         "id": "casual_keep_in_touch",
         "label": "不定死规矩，想起来就打个电话约顿便饭",
-        "lean": { "others": -1, "risk": -1 },
+        "lean": {
+          "others": -1,
+          "risk": -1
+        },
         "outcomes": [
           {
             "weight": 65,
-            "delta": { "mood": 3, "bonds": 3, "health": 1 },
+            "delta": {
+              "mood": 3,
+              "bonds": 3,
+              "health": 1
+            },
             "log": "少了打卡般的压力，隔一两个月散步聊聊天，彼此都知道对方过得还算安稳。"
           },
           {
             "weight": 35,
-            "delta": { "mood": -1, "bonds": -2 },
+            "delta": {
+              "mood": -1,
+              "bonds": -2
+            },
             "log": "一晃大半年过去，微信群渐渐只剩节假日转发的问候图片，你才想起该主动约一次了。"
           }
         ]
@@ -273,8 +391,13 @@
     "id": "late_room",
     "kind": "dilemma",
     "when": {
-      "age": [50, 59],
-      "stages": ["late"]
+      "age": [
+        50,
+        59
+      ],
+      "stages": [
+        "late"
+      ]
     },
     "weight": 60,
     "topicId": "retire_or_return",
@@ -284,16 +407,26 @@
       {
         "id": "clear_for_new",
         "label": "干脆断舍离，腾出地方拾起新爱好",
-        "lean": { "ideal": 2, "risk": 1 },
+        "lean": {
+          "ideal": 2,
+          "risk": 1
+        },
         "outcomes": [
           {
             "weight": 70,
-            "delta": { "mood": 6, "health": 2, "ability": 2 },
+            "delta": {
+              "mood": 6,
+              "health": 2,
+              "ability": 2
+            },
             "log": "你只留下几张最有分量的照片和笔记，空出来的书桌摆上了画纸和茶具，日子有了新盼头。"
           },
           {
             "weight": 30,
-            "delta": { "mood": 2, "health": 1 },
+            "delta": {
+              "mood": 2,
+              "health": 1
+            },
             "log": "收拾完屋子亮堂了不少，只是偶尔翻到一张旧车票，还是会在窗边坐着走一会儿神。"
           }
         ]
@@ -301,16 +434,24 @@
       {
         "id": "keep_memories",
         "label": "慢慢归档留念，不急着和过去告别",
-        "lean": { "ideal": -1, "others": 1 },
+        "lean": {
+          "ideal": -1,
+          "others": 1
+        },
         "outcomes": [
           {
             "weight": 70,
-            "delta": { "mood": 4, "bonds": 4 },
+            "delta": {
+              "mood": 4,
+              "bonds": 4
+            },
             "log": "你把旧笔记按年份装盒，顺手拍给几位老同事看，群里难得热闹了一整个晚上。"
           },
           {
             "weight": 30,
-            "delta": { "mood": 1 },
+            "delta": {
+              "mood": 1
+            },
             "log": "整理了一下午，大部分物件最后还是放回了原位，它们像无声的见证，陪你走到今天。"
           }
         ]

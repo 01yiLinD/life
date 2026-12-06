@@ -1,15 +1,25 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   formatTemplate,
   getCalendarYear,
   getWealthTierLabel,
 } from '@/engine/conditions';
+import { getMajorCategoryDef, getUniversityTierDef } from '@/engine/gaokao';
 import { getAvailableChoices } from '@/engine/outcomes';
 import type { ResolveChoiceResult } from '@/engine/outcomes';
+import { rankSourcesForContext } from '@/engine/sources';
 import { formatOriginSummary } from '@/engine/summary';
-import type { GameContent, LifeEvent, LifeState, SourceRef } from '@/engine/types';
+import type { GameContent, LifeEvent, LifeState, SourceRef, StatKey } from '@/engine/types';
+
+const STAT_LABELS: Record<StatKey, string> = {
+  health: '健康',
+  wealth: '财力',
+  ability: '能力',
+  mood: '心态',
+  bonds: '人脉羁绊',
+};
 import { CitedText } from './CitedText';
 import { KanshanAvatar } from './KanshanAvatar';
 import { SourceCard } from './SourceCard';
@@ -20,8 +30,11 @@ interface DilemmaModalProps {
   event: LifeEvent;
   content: GameContent;
   resolvedOutcome: ResolveChoiceResult | null;
+  minimized?: boolean;
+  onMinimize?: () => void;
   onChoose: (choiceId: string) => void;
   onConfirmOutcome: () => void;
+  onSourcesFetched?: (eventId: string, sources: SourceRef[]) => void;
 }
 
 interface AskState {
@@ -54,27 +67,66 @@ export function DilemmaModal({
   event,
   content,
   resolvedOutcome,
+  minimized = false,
+  onMinimize,
   onChoose,
   onConfirmOutcome,
+  onSourcesFetched,
 }: DilemmaModalProps) {
   const [showOffline, setShowOffline] = useState(false);
   const [ask, setAsk] = useState<AskState | null>(null);
+
+  useEffect(() => {
+    if (minimized) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (resolvedOutcome) {
+        onConfirmOutcome();
+      } else {
+        onMinimize?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [minimized, resolvedOutcome, onConfirmOutcome, onMinimize]);
+
+  if (minimized) {
+    return null;
+  }
 
   const year = getCalendarYear(state.origin, state.age);
   const title = formatTemplate(event.title, state, content);
   const body = formatTemplate(event.body, state, content);
   const choices = getAvailableChoices(state, event);
   const topic = content.topics.find((t) => t.id === event.topicId);
-  const offlineSources = topic?.sources ?? [];
+  const exclusiveTrack =
+    event.when.tracks?.length === 1
+      ? content.tracks.find((t) => t.id === event.when.tracks?.[0])
+      : undefined;
+  const trackName =
+    content.tracks.find((t) => t.id === state.track)?.name ?? state.track;
+  const hometownLabel =
+    content.origins.hometowns.find((h) => h.id === state.origin.hometown)
+      ?.label ?? state.origin.hometown;
+  const majorLabel = getMajorCategoryDef(state.origin.majorCategory)?.label;
+  const universityLabel = getUniversityTierDef(state.origin.universityTier)?.shortLabel;
+  const visibleChoiceLabels = choices.map((c) =>
+    formatTemplate(c.choice.label, state, content),
+  );
+  const offlineSources = rankSourcesForContext(topic?.sources ?? [], {
+    eventTitle: title,
+    trackName,
+    majorLabel,
+    universityLabel,
+    hometownLabel,
+    choices: visibleChoiceLabels,
+    seed: state.seed + state.age,
+  });
   const leadSource = offlineSources[0];
 
   const handleAskKanshan = async () => {
     if (ask?.loading) return;
     setAsk({ loading: true });
-
-    const hometownLabel =
-      content.origins.hometowns.find((h) => h.id === state.origin.hometown)
-        ?.label ?? state.origin.hometown;
 
     const choiceLabels = choices
       .filter((c) => !c.locked)
@@ -98,6 +150,9 @@ export function DilemmaModal({
           originSummary: formatOriginSummary(state, content),
           age: state.age,
           eventTitle: title,
+          trackName,
+          majorLabel,
+          universityLabel,
           choices: choiceLabels,
           statSummary,
         }),
@@ -109,6 +164,9 @@ export function DilemmaModal({
         tier: string;
         usedLlm?: boolean;
       };
+      if (data.sources.length > 0 && data.tier.startsWith('realtime_')) {
+        onSourcesFetched?.(event.id, data.sources);
+      }
       setAsk({
         loading: false,
         text: data.text,
@@ -128,16 +186,57 @@ export function DilemmaModal({
 
   // Phase 2: Outcome Reveal ("落子回响")
   if (resolvedOutcome) {
-    const badges = formatDeltaBadges(resolvedOutcome.delta);
+    const badges = formatDeltaBadges(
+      resolvedOutcome.delta,
+      resolvedOutcome.cashDeltaWan,
+      resolvedOutcome.debtDeltaWan,
+    );
+    const valenceMeta =
+      resolvedOutcome.outcomeValence === 'failure'
+        ? {
+            label: '决策受挫',
+            pillClass: 'bg-rose-600 text-white',
+            cardClass: 'border-rose-200 bg-[#fffafa]',
+          }
+        : resolvedOutcome.outcomeValence === 'mixed'
+          ? {
+              label: '喜忧参半',
+              pillClass: 'bg-amber-600 text-white',
+              cardClass: 'border-amber-200 bg-[#fffdf8]',
+            }
+          : {
+              label: '达成预期',
+              pillClass: 'bg-[#2882f2] text-white',
+              cardClass: 'border-[#d6e8fd] bg-[#fafdff]',
+            };
 
     return (
-      <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#4f729c]/32 p-4 backdrop-blur-sm">
-        <div className="animate-year-enter max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[26px] border border-[#d6e8fd] bg-[#fafdff] p-6 shadow-2xl sm:p-8">
-          <div className="mb-3 flex items-center justify-between text-xs text-stone-500">
-            <span className="rounded-full bg-[#2882f2] px-2.5 py-0.5 font-medium text-white tabular-nums">
-              {state.age} 岁 · 落子回响
+      <div
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onConfirmOutcome();
+        }}
+        className="fixed inset-0 z-40 flex items-center justify-center bg-[#4f729c]/32 p-4 backdrop-blur-sm"
+      >
+        <div
+          className={`animate-year-enter max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[26px] border p-6 shadow-2xl sm:p-8 ${valenceMeta.cardClass}`}
+        >
+          <div className="mb-3 flex items-center justify-between gap-2 text-xs text-stone-500">
+            <span
+              className={`rounded-full px-2.5 py-0.5 font-medium tabular-nums ${valenceMeta.pillClass}`}
+            >
+              {state.age} 岁 · {valenceMeta.label}
             </span>
-            <span>{title}</span>
+            <div className="flex items-center gap-2">
+              <span>{title}</span>
+              <button
+                type="button"
+                onClick={onConfirmOutcome}
+                aria-label="关闭结果窗口"
+                className="cursor-pointer rounded-lg border border-stone-200 bg-white px-2 py-0.5 text-xs text-stone-500 transition hover:border-stone-400 hover:text-stone-800"
+              >
+                ×
+              </button>
+            </div>
           </div>
 
           <div className="mb-2 text-xs font-medium text-stone-500">
@@ -200,25 +299,43 @@ export function DilemmaModal({
 
   // Phase 1: Dilemma / Milestone Choice
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#4f729c]/32 p-4 backdrop-blur-sm">
+    <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onMinimize?.();
+      }}
+      className="fixed inset-0 z-40 flex items-center justify-center bg-[#4f729c]/32 p-4 backdrop-blur-sm"
+    >
       <div className="animate-year-enter max-h-[92vh] w-full max-w-7xl overflow-y-auto rounded-[28px] border border-[#d6e8fd] bg-[#fafdff] p-6 shadow-2xl sm:p-8">
-        <div className="mb-3 flex items-center justify-between text-xs text-stone-500">
-          <span className="rounded-full bg-[#e6f2ff] px-2.5 py-1 font-medium text-[#1f76e6] tabular-nums">
-            {state.age} 岁 · {year} 年 · {event.kind === 'milestone' ? '人生节点' : '分岔路口'}
-          </span>
-          {topic && (
-            <span className="text-[#1f76e6]">议题：{topic.name}</span>
-          )}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-[#e6f2ff] px-2.5 py-1 font-medium text-[#1f76e6] tabular-nums">
+              {state.age} 岁 · {year} 年 · {event.kind === 'milestone' ? '人生节点' : '分岔路口'}
+            </span>
+            {exclusiveTrack && (
+              <span className="rounded-full border border-[#bdd8fa] bg-white px-2.5 py-1 font-medium text-[#1e334d]">
+                {exclusiveTrack.name} · 职业脉络
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-2.5">
+            {topic && (
+              <span className="text-[#1f76e6]">议题：{topic.name}</span>
+            )}
+            {onMinimize && (
+              <button
+                type="button"
+                onClick={onMinimize}
+                className="cursor-pointer rounded-lg border border-[#c8defa] bg-white px-2.5 py-1 text-xs font-medium text-[#3b5b82] transition hover:border-[#2882f2] hover:bg-[#edf5ff] hover:text-[#1f76e6]"
+              >
+                暂先收起 ×
+              </button>
+            )}
+          </div>
         </div>
 
         <h2 className="mb-2.5 text-3xl font-semibold tracking-tight text-[#1e334d]">
           {title}
         </h2>
-        {event.echoHint && (
-          <div className="mb-3 inline-flex items-center rounded-lg border border-amber-300/80 bg-amber-50/90 px-3 py-1 text-xs font-medium text-amber-900">
-            {event.echoHint}
-          </div>
-        )}
         <p className="mb-6 max-w-4xl leading-7 text-stone-700">{body}</p>
 
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)]">
@@ -227,7 +344,7 @@ export function DilemmaModal({
             <div className="mb-3 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#6d82a2]">
               CHOOSE YOUR NEXT MOVE
             </div>
-            {choices.map(({ choice, locked, requiresHint }) => (
+            {choices.map(({ choice, locked, requiresHint, odds }) => (
               <button
                 key={choice.id}
                 type="button"
@@ -236,19 +353,37 @@ export function DilemmaModal({
                 className={`w-full rounded-2xl border px-4 py-4 text-left transition ${
                   locked
                     ? 'cursor-not-allowed border-stone-200 bg-stone-100/80 text-stone-400'
-                    : choice.echoHint
-                      ? 'cursor-pointer border-[#a7cdfa] bg-[#e9f3ff] text-stone-900 hover:border-[#2882f2] hover:bg-[#dcebff]'
-                      : 'cursor-pointer border-[#d2e3f8] bg-white text-stone-900 hover:border-[#2882f2] hover:bg-[#f0f7ff]'
+                    : 'cursor-pointer border-[#d2e3f8] bg-white text-stone-900 hover:border-[#2882f2] hover:bg-[#f0f7ff]'
                 }`}
               >
-                {choice.echoHint && (
-                  <div className="mb-1 text-[11px] font-semibold text-amber-800">
-                    {choice.echoHint}
-                  </div>
-                )}
                 <div className="font-medium">
                   {formatTemplate(choice.label, state, content)}
                 </div>
+                {!locked && odds && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] tabular-nums">
+                    <span
+                      className={
+                        odds.successPct >= 65
+                          ? 'font-medium text-emerald-700'
+                          : odds.successPct >= 45
+                            ? 'font-medium text-amber-700'
+                            : 'font-medium text-rose-600'
+                      }
+                    >
+                      顺利把握约 {odds.successPct}%
+                    </span>
+                    {odds.keyStats.length > 0 && (
+                      <span className="text-stone-400">
+                        · 主要看{odds.keyStats.map((k) => STAT_LABELS[k]).join('/')}
+                      </span>
+                    )}
+                    {odds.dragFactors.length > 0 && (
+                      <span className="text-rose-500/90">
+                        · 受{odds.dragFactors.slice(0, 2).join('、')}拖累
+                      </span>
+                    )}
+                  </div>
+                )}
                 {locked && requiresHint && (
                   <div className="mt-1 text-xs text-stone-500">
                     暂不可选：{requiresHint}
