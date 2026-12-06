@@ -1,0 +1,157 @@
+[
+  {
+    "id": "against_the_grain",
+    "name": "寒门破壁",
+    "description": "从县村拮据底牌出发，凭一己之力将物质与能力双双推上高位",
+    "priority": 100,
+    "when": {
+      "origin": {
+        "hometown": ["county", "village"],
+        "family": ["poor"]
+      },
+      "stat": {
+        "wealth": { "min": 58 },
+        "ability": { "min": 65 }
+      }
+    }
+  },
+  {
+    "id": "campus_forever",
+    "name": "从校服到白头",
+    "description": "二十岁在校园牵起的手，穿过毕业与柴米油盐一直走到了最后",
+    "priority": 98,
+    "when": {
+      "tagsAll": ["campus_sweetheart", "married"],
+      "tagsNone": ["divorced"]
+    }
+  },
+  {
+    "id": "no_regret_filial",
+    "name": "树欲静时人在旁",
+    "description": "在父母尚健朗的岁月里主动回家陪伴与体检，未留来不及的遗憾",
+    "priority": 95,
+    "when": {
+      "tagsAll": ["cherished_parents"]
+    }
+  },
+  {
+    "id": "niche_craftsman",
+    "name": "冷板凳守艺人",
+    "description": "守住早年选定的热爱或学术长线，把十年冷板凳坐成了硬壁垒",
+    "priority": 93,
+    "when": {
+      "tagsAll": ["craft_master"]
+    }
+  },
+  {
+    "id": "comeback_wind",
+    "name": "逆风翻盘",
+    "description": "中途曾跌入身心低谷，却在后半程重新把日子过出了舒展与暖意",
+    "priority": 90,
+    "hadLowPoint": true,
+    "when": {
+      "stat": {
+        "mood": { "min": 62 },
+        "health": { "min": 42 }
+      }
+    }
+  },
+  {
+    "id": "ocean_crosser",
+    "name": "漂洋过海",
+    "description": "曾拖着行李箱跨越时区与语言，在异国他乡独自开荒闯荡",
+    "priority": 88,
+    "when": {
+      "tagsAll": ["ever_overseas"]
+    }
+  },
+  {
+    "id": "crisis_anchor",
+    "name": "有备无患",
+    "description": "日常攒下的稳健储蓄习惯，在中年风浪来临时稳稳托住了生活",
+    "priority": 86,
+    "when": {
+      "tagsAll": ["steady_saver", "survived_crisis"]
+    }
+  },
+  {
+    "id": "city_rooftop",
+    "name": "异乡扎根人",
+    "description": "离开中小城故土奔赴远方，凭自己在异乡亮起一盏不必搬家的灯",
+    "priority": 84,
+    "when": {
+      "origin": {
+        "hometown": ["prefecture", "county", "village"]
+      },
+      "tagsAll": ["left_hometown", "homeowner"]
+    }
+  },
+  {
+    "id": "distant_traveler",
+    "name": "山海漫游者",
+    "description": "没把一生困在工位与账单里，多次主动抽身去看过远方的山海",
+    "priority": 82,
+    "minActions": 3,
+    "when": {
+      "tagsAll": ["traveled_far"]
+    }
+  },
+  {
+    "id": "serene_solo",
+    "name": "自在独行客",
+    "description": "不为迎合催促而将就婚姻，把一个人的四季过得清爽而丰盈",
+    "priority": 80,
+    "when": {
+      "age": [50, 60],
+      "tagsNone": ["married"],
+      "stat": {
+        "mood": { "min": 58 }
+      }
+    }
+  },
+  {
+    "id": "bold_maverick",
+    "name": "孤勇折腾家",
+    "description": "敢从既定轨道里跳出来独立接活试错，自己替自己的人生兜底",
+    "priority": 78,
+    "when": {
+      "tracks": ["freelance"],
+      "stat": {
+        "ability": { "min": 62 }
+      }
+    }
+  },
+  {
+    "id": "lucid_living",
+    "name": "人间清醒",
+    "description": "懂得何时用力、何时放过自己，走到晚年依然身心舒展完好",
+    "priority": 76,
+    "when": {
+      "age": [55, 60],
+      "stat": {
+        "health": { "min": 60 },
+        "mood": { "min": 66 }
+      }
+    }
+  },
+  {
+    "id": "warm_harbor",
+    "name": "人间烟火气",
+    "description": "无论外面风雨多大，始终把最珍贵的耐心留给了身边在乎的人",
+    "priority": 72,
+    "when": {
+      "stat": {
+        "bonds": { "min": 78 }
+      }
+    }
+  },
+  {
+    "id": "steady_footsteps",
+    "name": "步步算数",
+    "description": "在普通人的悲欢与烟火里认真做完每一次取舍，走出了自己的轮廓",
+    "priority": 40,
+    "when": {
+      "age": [18, 60]
+    }
+  }
+]

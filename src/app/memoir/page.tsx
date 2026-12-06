@@ -6,11 +6,14 @@ import { downloadShareCard } from '@/lib/share-card';
 import { loadContent } from '@/content';
 import {
   buildMemoirPayload,
+  computeLifeBadges,
   computeTexture,
+  formatTemplate,
   getWealthTierLabel,
 } from '@/engine';
 import type { LifeState, Memoir, StageId } from '@/engine';
 import { fallbackMemoir } from '@/llm/fallback';
+import { CitedText } from '@/components/CitedText';
 import { KanshanAvatar } from '@/components/KanshanAvatar';
 import { LifeMap } from '@/components/LifeMap';
 import { SourceCard } from '@/components/SourceCard';
@@ -32,6 +35,7 @@ export default function MemoirPage() {
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState('');
   const [hideSensitive, setHideSensitive] = useState(false);
+  const [highlightedCite, setHighlightedCite] = useState<number | null>(null);
 
   useEffect(() => {
     const loaded = loadLifeState();
@@ -73,22 +77,33 @@ export default function MemoirPage() {
     router.push('/');
   };
 
+  const handleJumpToSource = (citeIndex: number) => {
+    setHighlightedCite(citeIndex);
+    const el = document.getElementById(`memoir-source-${citeIndex}`);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => {
+      setHighlightedCite((cur) => (cur === citeIndex ? null : cur));
+    }, 2600);
+  };
+
   if (!state || loading || !memoir) {
     return (
       <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-4 px-4 text-center">
-        <KanshanAvatar mood="thinking" size="lg" />
+        <KanshanAvatar mood="thinking" size="lg" thinkingPulse />
         <div className="font-serif-editorial text-xl text-stone-900">
           刘看山正在整理你的《人生手记》…
         </div>
         <p className="text-xs text-stone-500">
-          把这几十年的分岔口和知乎过来人的声音，串成一条时间尺
+          把这几十年的分岔口、你说过的话，和知乎过来人的声音串成一条时间尺
         </p>
       </main>
     );
   }
 
   const texture = computeTexture(state.lean);
+  const earnedBadges = computeLifeBadges(state, content, 4);
   const payload = buildMemoirPayload(state, content);
+  const sourceByIndex = new Map(payload.sources.map((s) => [s.index, s]));
   const isEarly = state.ended?.reason === 'health';
   const finalAge = state.ended?.age ?? state.age;
 
@@ -112,23 +127,76 @@ export default function MemoirPage() {
   const handleExport = async () => {
     setExporting(true);
     setExportError('');
+    const safeBadges = hideSensitive
+      ? earnedBadges.filter((b) => b.id !== 'against_the_grain')
+      : earnedBadges;
     try {
       await downloadShareCard({
+        seed: state.seed,
         name: state.name,
-        details: [`${state.origin.cohort} 届`, hometownLabel, genderLabel,
-          ...(!hideSensitive ? [`${familyLabel}家庭`, familyTagLabel] : [])],
+        memoirTitle: hideSensitive ? `${state.name}的人生手记` : memoir.title,
+        details: [
+          `${state.origin.cohort} 届`,
+          hometownLabel,
+          genderLabel,
+          ...(!hideSensitive ? [`${familyLabel}家庭`, familyTagLabel] : []),
+        ],
+        badges: safeBadges,
+        stats: state.stats,
+        wealthLabel: getWealthTierLabel(state.stats.wealth, content),
         texture: texture.name,
-        // Generated prose may mention private origin details, so omit it in private mode.
-        closing: hideSensitive ? '走过的每一年，都留下了自己的选择。' : memoir.epitaph,
+        textureLine: hideSensitive
+          ? `这一路走下来，你的底色更接近「${texture.name}」。`
+          : memoir.textureLine,
+        closing: hideSensitive
+          ? '走过的每一年，都留下了自己的选择。'
+          : memoir.epitaph,
         yearly: state.yearly,
+        decisionAges: state.decisions.map((d) => d.age),
         finalAge,
+        isEarly,
       });
     } catch {
       setExportError('图片保存失败，请重试或换一个浏览器。');
-    } finally { setExporting(false); }
+    } finally {
+      setExporting(false);
+    }
   };
 
   const hasAnyCuratedSource = payload.sources.length > 0;
+
+  // Assign non-repeating Zhihu sources per decision card when a topic appears multiple times
+  const decisionSourceMap = new Map<string, typeof content.topics[number]['sources']>();
+  {
+    const countsByTopic = new Map<string, number>();
+    for (const dec of state.decisions) {
+      countsByTopic.set(dec.topicId, (countsByTopic.get(dec.topicId) ?? 0) + 1);
+    }
+    const cursorByTopic = new Map<string, number>();
+
+    state.decisions.forEach((dec, idx) => {
+      const topic = content.topics.find((t) => t.id === dec.topicId);
+      const sources = topic?.sources ?? [];
+      const key = `${dec.eventId}-${dec.age}-${idx}`;
+      if (sources.length === 0) {
+        decisionSourceMap.set(key, []);
+        return;
+      }
+      const totalForTopic = countsByTopic.get(dec.topicId) ?? 1;
+      const cursor = cursorByTopic.get(dec.topicId) ?? 0;
+      if (totalForTopic === 1) {
+        decisionSourceMap.set(key, sources.slice(0, 2));
+      } else {
+        decisionSourceMap.set(key, [sources[cursor % sources.length]]);
+        cursorByTopic.set(dec.topicId, cursor + 1);
+      }
+    });
+  }
+
+  const parallelNote = memoir.parallelNote ?? fallbackMemoir(payload).parallelNote;
+  const parallelSources = (parallelNote?.cite ?? [])
+    .map((idx) => sourceByIndex.get(idx))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
@@ -190,11 +258,43 @@ export default function MemoirPage() {
           <LifeMap state={state} />
         </div>
 
-        <button type="button" onClick={handleExport} disabled={exporting}
-          className="mb-4 rounded-lg bg-stone-900 px-4 py-2 text-sm text-white disabled:opacity-50">
+        {/* Earned Life Imprints / Badges */}
+        {earnedBadges.length > 0 && (
+          <div className="mb-5 rounded-xl border border-amber-200/80 bg-amber-50/45 p-4">
+            <div className="mb-2.5 text-xs font-medium text-amber-900/80">
+              本局点亮的人生印记
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {earnedBadges.map((badge) => (
+                <div
+                  key={badge.id}
+                  className="rounded-lg border border-amber-200/90 bg-white px-3 py-2"
+                >
+                  <div className="text-xs font-semibold text-amber-950">
+                    ✦ {badge.name}
+                  </div>
+                  <div className="mt-0.5 text-[11px] leading-4 text-stone-600">
+                    {badge.description}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={handleExport}
+          disabled={exporting}
+          className="mb-4 cursor-pointer rounded-lg bg-stone-900 px-4 py-2 text-sm text-white transition hover:bg-stone-800 disabled:opacity-50"
+        >
           {exporting ? '正在生成图片…' : '保存分享卡图片'}
         </button>
-        {exportError && <p role="alert" className="mb-3 text-sm text-red-700">{exportError}</p>}
+        {exportError && (
+          <p role="alert" className="mb-3 text-sm text-red-700">
+            {exportError}
+          </p>
+        )}
 
         {/* 4-Axis Life Texture */}
         <div className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4">
@@ -214,10 +314,18 @@ export default function MemoirPage() {
                 className="rounded-lg border border-stone-200 bg-white px-2.5 py-2 text-center text-xs"
               >
                 <div className="flex justify-between text-stone-400">
-                  <span className={ax.pole === 'left' ? 'font-semibold text-stone-900' : ''}>
+                  <span
+                    className={
+                      ax.pole === 'left' ? 'font-semibold text-stone-900' : ''
+                    }
+                  >
                     {ax.leftLabel}
                   </span>
-                  <span className={ax.pole === 'right' ? 'font-semibold text-stone-900' : ''}>
+                  <span
+                    className={
+                      ax.pole === 'right' ? 'font-semibold text-stone-900' : ''
+                    }
+                  >
                     {ax.rightLabel}
                   </span>
                 </div>
@@ -235,7 +343,7 @@ export default function MemoirPage() {
               人生时间尺 · 你的选择与知乎过来人
             </h2>
             <p className="mt-1 text-xs text-stone-500">
-              按时间顺序回看你走过的每一个分岔口，以及知乎上走过同一道坎的高赞真实回答。
+              按时间顺序回看你走过的每一个分岔口、留下的对话，以及知乎上走过同一道坎的真实回答。
             </p>
           </div>
         </div>
@@ -248,8 +356,17 @@ export default function MemoirPage() {
               (d) => d.stage === stageId,
             );
             const stageReview = state.reviews.find((r) => r.stage === stageId);
+            const stageChats = (state.chats ?? []).filter(
+              (c) => c.stage === stageId,
+            );
 
-            if (!chapter && stageDecisions.length === 0) return null;
+            if (!chapter && stageDecisions.length === 0 && stageChats.length === 0) {
+              return null;
+            }
+
+            const chapterCitedItems = (chapter?.cite ?? [])
+              .map((idx) => sourceByIndex.get(idx))
+              .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
             return (
               <div key={stageId} className="relative">
@@ -270,28 +387,92 @@ export default function MemoirPage() {
                   )}
                 </div>
 
-                {/* Kanshan Stage Memoir Paragraph */}
+                {/* Kanshan Stage Memoir Paragraph + Connected Zhihu Cite Pills */}
                 {chapter && (
-                  <p className="mb-4 rounded-xl border border-stone-200/80 bg-white p-4 text-sm leading-7 text-stone-700">
-                    {chapter.text}
-                  </p>
+                  <div className="mb-4 rounded-xl border border-stone-200/80 bg-white p-4">
+                    <p className="text-sm leading-7 text-stone-700">
+                      <CitedText
+                        text={chapter.text}
+                        onSelectCite={handleJumpToSource}
+                      />
+                    </p>
+                    {chapterCitedItems.length > 0 && (
+                      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-stone-100 pt-2.5 text-[11px] text-stone-400">
+                        <span>看山参照的过来人：</span>
+                        {chapterCitedItems.map((item) => (
+                          <button
+                            key={item.index}
+                            type="button"
+                            onClick={() => handleJumpToSource(item.index)}
+                            className="cursor-pointer rounded-full border border-blue-200 bg-blue-50/60 px-2 py-0.5 font-medium text-[#1772f6] transition hover:bg-blue-100"
+                          >
+                            [{item.index}] @{item.source.authorName}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 )}
 
+                {/* Stage Review Dialogue Memory */}
                 {stageReview?.playerReply && (
-                  <div className="mb-4 rounded-lg border-l-2 border-stone-400 bg-stone-100/70 px-3.5 py-2 text-xs text-stone-600">
-                    当年你对看山说：「{stageReview.playerReply}」
+                  <div className="mb-4 space-y-1.5 rounded-xl border-l-2 border-stone-500 bg-stone-100/75 px-3.5 py-2.5 text-xs text-stone-700">
+                    <div>
+                      <span className="font-medium text-stone-900">
+                        当年你对看山说：
+                      </span>
+                      「{stageReview.playerReply}」
+                    </div>
+                    {stageReview.kanshanReply && (
+                      <div className="text-stone-500">
+                        <span className="font-medium text-stone-700">
+                          看山当场回你：
+                        </span>
+                        {stageReview.kanshanReply}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Night Chats Memory during this Stage */}
+                {stageChats.length > 0 && (
+                  <div className="mb-4 space-y-1.5 rounded-xl border border-stone-200/80 bg-[#faf8f4] px-3.5 py-2.5 text-xs text-stone-600">
+                    <div className="text-[11px] font-medium text-stone-400">
+                      这一程你停下来和看山的闲聊
+                    </div>
+                    {stageChats.map((c, idx) => (
+                      <div key={idx} className="leading-5">
+                        <span className="font-mono text-stone-400 tabular-nums">
+                          {c.age}岁
+                        </span>{' '}
+                        你说「{c.userText}」 · 看山回：「{c.kanshanReply}」
+                      </div>
+                    ))}
                   </div>
                 )}
 
                 {/* Timeline Decision Cards + Matched Zhihu High-Value Answers */}
                 <div className="space-y-4">
-                  {stageDecisions.map((dec, idx) => {
+                  {stageDecisions.map((dec) => {
+                    const globalIdx = state.decisions.indexOf(dec);
                     const topic = content.topics.find((t) => t.id === dec.topicId);
-                    const topicSources = topic?.sources ?? [];
+                    const cardSources =
+                      decisionSourceMap.get(`${dec.eventId}-${dec.age}-${globalIdx}`) ??
+                      topic?.sources.slice(0, 1) ??
+                      [];
+
+                    const ev = content.events.find((e) => e.id === dec.eventId);
+                    const unchosen =
+                      dec.unchosenLabels ??
+                      (ev
+                        ? ev.choices
+                            .filter((c) => c.id !== dec.choiceId)
+                            .map((c) => formatTemplate(c.label, state, content))
+                        : []);
 
                     return (
                       <div
-                        key={`${dec.eventId}-${idx}`}
+                        key={`${dec.eventId}-${globalIdx}`}
                         className="rounded-xl border border-stone-200 bg-white p-4 shadow-2xs"
                       >
                         <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -308,27 +489,41 @@ export default function MemoirPage() {
                         <div className="mb-1 text-base font-semibold text-stone-900">
                           {dec.eventTitle}
                         </div>
-                        <div className="mb-2 text-xs font-medium text-stone-600">
+                        <div className="mb-1 text-xs font-medium text-stone-700">
                           你的选择：{dec.choiceLabel}
                         </div>
+                        {unchosen.length > 0 && (
+                          <div className="mb-2 text-[11px] text-stone-400">
+                            当年未选的另一边：{unchosen.join(' ／ ')}
+                          </div>
+                        )}
                         <p className="text-sm leading-6 text-stone-700">
                           {dec.outcomeLog}
                         </p>
 
                         {/* Curated Zhihu High-Value Answer Card(s) */}
                         <div className="mt-3.5 border-t border-stone-100 pt-3">
-                          {topicSources.length > 0 ? (
+                          {cardSources.length > 0 ? (
                             <div className="space-y-2.5">
                               <div className="text-[11px] font-medium text-[#1772f6]">
                                 知乎上走过同一道坎的人这样说：
                               </div>
-                              {topicSources.slice(0, 2).map((src) => (
-                                <SourceCard key={src.id} source={src} />
-                              ))}
+                              {cardSources.map((src) => {
+                                const numbered = payload.sources.find(
+                                  (s) => s.source.id === src.id,
+                                );
+                                return (
+                                  <SourceCard
+                                    key={src.id}
+                                    source={src}
+                                    index={numbered?.index}
+                                  />
+                                );
+                              })}
                             </div>
                           ) : (
                             <div className="text-xs text-stone-400">
-                              议题「{topic?.name ?? dec.topicId}」的精选高赞知乎回答接入后将展示在此节点卡片下方。
+                              议题「{topic?.name ?? dec.topicId}」的精选知乎回答接入后将展示在此节点卡片下方。
                             </div>
                           )}
                         </div>
@@ -342,19 +537,61 @@ export default function MemoirPage() {
         </div>
       </section>
 
+      {/* Parallel Life Counterfactual Reflection ("平行人生的回声 · 未走之路") */}
+      {parallelNote && (
+        <section className="mb-8 rounded-2xl border border-stone-300/80 bg-[#faf8f4] p-6">
+          <div className="mb-3 flex items-center gap-3">
+            <KanshanAvatar mood="thinking" size="sm" />
+            <div>
+              <h3 className="font-serif-editorial text-lg font-semibold text-stone-900">
+                平行人生的回声 · 如果当年选了另一边
+              </h3>
+              <p className="text-xs text-stone-500">
+                刘看山替你对照了那条未走之路与知乎过来人的切片
+              </p>
+            </div>
+          </div>
+
+          <p className="mb-4 text-sm leading-7 text-stone-800">
+            <CitedText
+              text={parallelNote.text}
+              onSelectCite={handleJumpToSource}
+            />
+          </p>
+
+          {parallelSources.length > 0 && (
+            <div className="space-y-2.5">
+              {parallelSources.map((item) => (
+                <SourceCard
+                  key={item.source.id}
+                  source={item.source}
+                  index={item.index}
+                  highlighted={highlightedCite === item.index}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Curated Source Pool Footer */}
       {hasAnyCuratedSource && (
         <section className="mb-8 rounded-2xl border border-blue-100 bg-white p-5">
-          <h3 className="font-serif-editorial mb-3 text-lg font-semibold text-stone-900">
+          <h3 className="font-serif-editorial mb-1 text-lg font-semibold text-stone-900">
             你经历的这些，知乎上真的有人经历过
           </h3>
+          <p className="mb-3.5 text-xs text-stone-500">
+            手记与平行回声中引用的真实知乎回答索引（点击上方蓝色编号可直接定位至此）
+          </p>
           <div className="space-y-2.5">
             {payload.sources.map((item) => (
-              <SourceCard
-                key={item.source.id}
-                source={item.source}
-                index={item.index}
-              />
+              <div key={item.source.id} id={`memoir-source-${item.index}`}>
+                <SourceCard
+                  source={item.source}
+                  index={item.index}
+                  highlighted={highlightedCite === item.index}
+                />
+              </div>
             ))}
           </div>
         </section>

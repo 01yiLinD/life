@@ -7,16 +7,24 @@ import type {
   SourceRef,
   StageId,
 } from './types';
+import { getRichKanshanWhisper } from './whispers';
 
 export interface StageReviewPayload {
   stage: StageId;
   stageName: string;
   originSummary: string;
   trackName: string;
-  decisions: Array<{ age: number; title: string; choice: string; outcome: string }>;
+  decisions: Array<{
+    age: number;
+    title: string;
+    choice: string;
+    unchosen?: string[];
+    outcome: string;
+  }>;
   statChanges: string;
   keyLogs: string[];
   previousReply?: string;
+  stageChats?: Array<{ age: number; userText: string }>;
 }
 
 export interface MemoirPayload {
@@ -24,15 +32,23 @@ export interface MemoirPayload {
   originSummary: string;
   ended: { age: number; reason: 'retire' | 'health' };
   texture: { code: string; name: string };
-  stageReviews: Array<{ stage: StageId; title: string; playerReply?: string }>;
+  stageReviews: Array<{
+    stage: StageId;
+    title: string;
+    playerReply?: string;
+    kanshanReply?: string;
+  }>;
   decisions: Array<{
     age: number;
     stage: StageId;
     title: string;
     choice: string;
+    unchosen?: string[];
     outcome: string;
     topicId: string;
   }>;
+  actionHighlights?: string[];
+  chatHighlights?: Array<{ age: number; userText: string }>;
   sources: Array<{ index: number; topicId: string; source: SourceRef }>;
 }
 
@@ -62,12 +78,19 @@ export function buildStageReviewPayload(
 
   const stageDecisions = state.decisions
     .filter((d) => d.stage === stageId)
-    .map((d) => ({
-      age: d.age,
-      title: d.eventTitle,
-      choice: d.choiceLabel,
-      outcome: d.outcomeLog,
-    }));
+    .map((d) => {
+      const ev = content.events.find((e) => e.id === d.eventId);
+      const fallbackUnchosen = ev
+        ? ev.choices.filter((c) => c.id !== d.choiceId).map((c) => c.label)
+        : [];
+      return {
+        age: d.age,
+        title: d.eventTitle,
+        choice: d.choiceLabel,
+        unchosen: (d.unchosenLabels ?? fallbackUnchosen).slice(0, 3),
+        outcome: d.outcomeLog,
+      };
+    });
 
   const startSnap =
     state.yearly.find((y) => y.age >= startAge) ?? state.yearly[0];
@@ -89,15 +112,21 @@ export function buildStageReviewPayload(
   const stageLogs = state.log.filter(
     (l) => l.age >= startAge && l.age <= endAge,
   );
-  const starred = stageLogs.filter((l) => l.starred).map((l) => `${l.age}岁：${l.text}`);
+  const notable = stageLogs
+    .filter((l) => l.starred || l.actionId)
+    .map((l) => `${l.age}岁：${l.text}`);
   const keyLogs =
-    starred.length > 0
-      ? starred.slice(-4)
+    notable.length > 0
+      ? notable.slice(-5)
       : stageLogs.slice(-3).map((l) => `${l.age}岁：${l.text}`);
 
-  const lastReview = state.reviews[state.reviews.length - 1];
+  const lastReview = [...state.reviews].reverse().find((r) => r.playerReply);
   const trackName =
     content.tracks.find((t) => t.id === state.track)?.name ?? state.track;
+  const stageChats = (state.chats ?? [])
+    .filter((c) => c.stage === stageId)
+    .slice(-3)
+    .map((c) => ({ age: c.age, userText: c.userText }));
 
   return {
     stage: stageId,
@@ -108,6 +137,7 @@ export function buildStageReviewPayload(
     statChanges,
     keyLogs,
     previousReply: lastReview?.playerReply,
+    stageChats: stageChats.length > 0 ? stageChats : undefined,
   };
 }
 
@@ -120,11 +150,11 @@ export function buildMemoirPayload(
   const sources: MemoirPayload['sources'] = [];
 
   for (const dec of state.decisions) {
-    if (sources.length >= 8) break;
+    if (sources.length >= 10) break;
     const topic = content.topics.find((t) => t.id === dec.topicId);
     if (!topic) continue;
     for (const src of topic.sources) {
-      if (sources.length >= 8) break;
+      if (sources.length >= 10) break;
       if (seenSourceIds.has(src.id)) continue;
       seenSourceIds.add(src.id);
       sources.push({
@@ -135,6 +165,14 @@ export function buildMemoirPayload(
     }
   }
 
+  const actionHighlights = (state.actionHistory ?? [])
+    .slice(-6)
+    .map((a) => `${a.age}岁（${a.label}）：${a.log}`);
+
+  const chatHighlights = (state.chats ?? [])
+    .slice(-5)
+    .map((c) => ({ age: c.age, userText: c.userText }));
+
   return {
     name: state.name,
     originSummary: formatOriginSummary(state, content),
@@ -144,15 +182,25 @@ export function buildMemoirPayload(
       stage: r.stage,
       title: r.review.title,
       playerReply: r.playerReply,
+      kanshanReply: r.kanshanReply,
     })),
-    decisions: state.decisions.map((d) => ({
-      age: d.age,
-      stage: d.stage,
-      title: d.eventTitle,
-      choice: d.choiceLabel,
-      outcome: d.outcomeLog,
-      topicId: d.topicId,
-    })),
+    decisions: state.decisions.map((d) => {
+      const ev = content.events.find((e) => e.id === d.eventId);
+      const fallbackUnchosen = ev
+        ? ev.choices.filter((c) => c.id !== d.choiceId).map((c) => c.label)
+        : [];
+      return {
+        age: d.age,
+        stage: d.stage,
+        title: d.eventTitle,
+        choice: d.choiceLabel,
+        unchosen: (d.unchosenLabels ?? fallbackUnchosen).slice(0, 3),
+        outcome: d.outcomeLog,
+        topicId: d.topicId,
+      };
+    }),
+    actionHighlights: actionHighlights.length > 0 ? actionHighlights : undefined,
+    chatHighlights: chatHighlights.length > 0 ? chatHighlights : undefined,
     sources,
   };
 }
@@ -163,4 +211,8 @@ export function getKanshanMoodForState(state: LifeState): KanshanMood {
   if (state.stats.mood >= 75 && state.stats.bonds >= 65) return 'wry';
   if (state.age >= 35 && state.stats.ability >= 65) return 'thinking';
   return 'calm';
+}
+
+export function getKanshanWhisper(state: LifeState, content: GameContent): string {
+  return getRichKanshanWhisper(state, content);
 }

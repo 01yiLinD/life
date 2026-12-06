@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { searchTopicWithFallback } from '@/zhihu/search';
 import { POST as askPost } from '@/app/api/ask/route';
+import { POST as chatPost } from '@/app/api/chat/route';
 import { POST as memoirPost } from '@/app/api/memoir/route';
 import { POST as reviewPost } from '@/app/api/review/route';
 import { loadContent } from '@/content';
@@ -8,6 +9,8 @@ import {
   buildMemoirPayload,
   buildStageReviewPayload,
   createInitialLifeState,
+  createRng,
+  resolveChoice,
 } from '@/engine';
 import { sanitizeInlineCitations } from './client';
 
@@ -64,8 +67,30 @@ describe('API routes & graceful degradation (zero env vars)', () => {
     expect(data.review.question.length).toBeGreaterThan(0);
   });
 
-  it('POST /api/memoir returns valid fallback Memoir without LLM key', async () => {
-    const payload = buildMemoirPayload(sampleState, content);
+  it('POST /api/memoir returns valid fallback Memoir with parallelNote & memory echo', async () => {
+    const majorEvent = content.events.find((e) => e.id === 'study_major')!;
+    const afterChoice = resolveChoice(
+      sampleState,
+      majorEvent,
+      majorEvent.choices[0].id,
+      content,
+      createRng(42),
+    ).state;
+    const stateWithMemory = {
+      ...afterChoice,
+      chats: [
+        {
+          age: 20,
+          stage: 'study' as const,
+          userText: '其实还是有点怕选错专业',
+          kanshanReply: '二十岁怕选错很正常。',
+        },
+      ],
+    };
+
+    const payload = buildMemoirPayload(stateWithMemory, content);
+    expect(payload.decisions[0].unchosen?.length).toBeGreaterThan(0);
+
     const req = new Request('http://localhost/api/memoir', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -74,11 +99,17 @@ describe('API routes & graceful degradation (zero env vars)', () => {
     const res = await memoirPost(req);
     expect(res.status).toBe(200);
     const data = (await res.json()) as {
-      memoir: { title: string; chapters: unknown[]; farewell: string };
+      memoir: {
+        title: string;
+        chapters: Array<{ cite?: number[] }>;
+        parallelNote?: { text: string; cite?: number[] };
+        farewell: string;
+      };
     };
     expect(data.memoir.title).toContain('阿林');
     expect(data.memoir.chapters.length).toBeGreaterThan(0);
-    expect(data.memoir.farewell.length).toBeGreaterThan(0);
+    expect(data.memoir.parallelNote?.text.length).toBeGreaterThan(15);
+    expect(data.memoir.farewell).toContain('其实还是有点怕选错专业');
   });
 
   it('POST /api/ask returns exact curated sources without credentials', async () => {
@@ -102,5 +133,53 @@ describe('API routes & graceful degradation (zero env vars)', () => {
     };
     expect(data.sources).toEqual(content.topics.find((topic) => topic.id === 'kaoyan_or_job')!.sources);
     expect(data.tier).toBe('offline');
+  });
+
+  it('POST /api/chat returns a grounded fallback reply without credentials', async () => {
+    const req = new Request('http://localhost/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        age: 26,
+        stageName: '初入职场',
+        trackName: '互联网大厂',
+        originSummary: '2026 届、县城、普通家庭（独生子女）、男',
+        statSummary: '健康 62，物质 小有积蓄，能力 58，心态 48，羁绊 52',
+        recentLogs: ['26岁：项目如期上线，但体检多了轻度异常。'],
+        userMessage: '最近有点累，是不是该歇一歇？',
+      }),
+    });
+    const res = await chatPost(req);
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as {
+      reply: string;
+      mood: string;
+      source: string;
+    };
+    expect(data.source).toBe('fallback');
+    expect(data.reply.length).toBeGreaterThan(10);
+    expect(data.mood).toBe('concerned');
+  });
+
+  it('POST /api/chat supports review_reply mode and multi-turn history', async () => {
+    const req = new Request('http://localhost/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        age: 22,
+        stageName: '求学',
+        trackName: '大学在读',
+        originSummary: '2026 届、县城、普通家庭（独生子女）、男',
+        statSummary: '健康 72，物质 勉强维持，能力 50，心态 60，羁绊 54',
+        recentLogs: ['22岁：毕业季到来。'],
+        userMessage: '最想留住宿舍熄灯后的夜谈',
+        mode: 'review_reply',
+        reviewQuestion: '如果把这几年重新过一遍，你最想留住的是哪一段？',
+      }),
+    });
+    const res = await chatPost(req);
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as { reply: string; mood: string };
+    expect(data.reply).toContain('最想留住宿舍熄灯后的夜谈');
   });
 });

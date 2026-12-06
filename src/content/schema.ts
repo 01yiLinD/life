@@ -49,6 +49,9 @@ export const stageSchema = z.object({
   name: z.string().min(1),
   ageRange: z.tuple([z.number(), z.number()]),
   subtitle: z.string().min(1),
+  paceMultiplier: z.number().positive().optional(),
+  minEventGap: z.number().int().min(1).optional(),
+  maxDilemmas: z.number().int().min(1).optional(),
 });
 
 const weightedOptionBase = {
@@ -164,6 +167,7 @@ export const outcomeSchema = z.object({
 export const choiceSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
+  echoHint: z.string().min(1).optional(),
   visibleWhen: conditionSchema.optional(),
   requires: conditionSchema.optional(),
   requiresHint: z.string().optional(),
@@ -174,6 +178,7 @@ export const choiceSchema = z.object({
 export const lifeEventSchema = z.object({
   id: z.string().min(1),
   kind: z.enum(['milestone', 'dilemma']),
+  echoHint: z.string().min(1).optional(),
   when: conditionSchema,
   weight: z.number().positive(),
   topicId: z.string().min(1),
@@ -188,3 +193,39 @@ export const flavorSchema = z.object({
   when: conditionSchema.optional(),
   text: z.string().min(1),
 });
+
+export const actionOutcomeSchema = z.object({
+  when: conditionSchema.optional(),
+  weight: z.number().positive(),
+  weightBy: z.record(statKeySchema, z.number()).optional(),
+  delta: z.record(statKeySchema, z.number()),
+  addTags: z.array(z.string()).optional(),
+  removeTags: z.array(z.string()).optional(),
+  log: z.string().min(1),
+  kanshanComment: z.string().min(1),
+});
+
+export const lifeActionSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  subtitle: z.string().min(1),
+  category: z.enum(['family', 'explore', 'wealth', 'self']),
+  visibleWhen: conditionSchema.optional(),
+  requires: conditionSchema.optional(),
+  requiresHint: z.string().optional(),
+  cooldownYears: z.number().int().min(1).optional(),
+  lean: z.record(leanAxisSchema, z.number()).optional(),
+  outcomes: z.array(actionOutcomeSchema).min(1),
+});
+
+export const lifeBadgeSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  description: z.string().min(1),
+  priority: z.number().int(),
+  hadLowPoint: z.boolean().optional(),
+  minActions: z.number().int().nonnegative().optional(),
+  when: conditionSchema,
+});
+
+

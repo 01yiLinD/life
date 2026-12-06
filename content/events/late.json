@@ -25,16 +25,39 @@
         },
         "outcomes": [
           {
-            "weight": 100,
+            "when": { "tagsAll": ["cherished_parents"] },
+            "weight": 80,
             "delta": {
-              "mood": -3,
+              "mood": 1,
+              "bonds": 6,
+              "health": -1
+            },
+            "addTags": ["parent_gone"],
+            "removeTags": ["parent_ill"],
+            "log": "你在老屋住了两周，翻看这些年陪他们吃饭、体检和出游的照片。悲伤仍在，但心里没有「来不及」的悔恨。"
+          },
+          {
+            "when": { "tagsNone": ["cherished_parents"], "tagsAll": ["left_hometown"] },
+            "weight": 80,
+            "delta": {
+              "mood": -9,
+              "bonds": 2,
+              "health": -3
+            },
+            "addTags": ["parent_gone"],
+            "removeTags": ["parent_ill"],
+            "log": "整理遗物时翻出他们没舍得告诉你的旧药盒。常年在外奔波少有归期，这一刻「子欲养而亲不待」的刺痛结结实实落了下来。"
+          },
+          {
+            "weight": 50,
+            "delta": {
+              "mood": -4,
               "bonds": 4,
               "health": -1
             },
-            "removeTags": [
-              "parent_ill"
-            ],
-            "log": "你在老屋住了两周，把相册重新装订好。难过还在，但心里多了份平静。"
+            "addTags": ["parent_gone"],
+            "removeTags": ["parent_ill"],
+            "log": "你在老屋住了两周，把相册重新装订好。难过还在，但心里慢慢多了一份平静。"
           }
         ]
       },
@@ -53,9 +76,8 @@
               "bonds": 3,
               "ability": 1
             },
-            "removeTags": [
-              "parent_ill"
-            ],
+            "addTags": ["parent_gone"],
+            "removeTags": ["parent_ill"],
             "log": "回到日常后，你更加珍惜每一次家庭聚餐，也更明白时间留不住任何人。"
           }
         ]

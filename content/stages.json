@@ -3,30 +3,45 @@
     "id": "study",
     "name": "求学",
     "ageRange": [18, 22],
-    "subtitle": "第一次自己选方向"
+    "subtitle": "第一次自己握住方向盘",
+    "paceMultiplier": 1.15,
+    "minEventGap": 2,
+    "maxDilemmas": 2
   },
   {
     "id": "early_career",
     "name": "初入职场",
     "ageRange": [23, 29],
-    "subtitle": "在城市与生计之间落脚"
+    "subtitle": "在陌生的工位与出租屋之间落脚",
+    "paceMultiplier": 1.1,
+    "minEventGap": 2,
+    "maxDilemmas": 3
   },
   {
     "id": "thirties",
     "name": "而立分岔",
     "ageRange": [30, 37],
-    "subtitle": "家庭、房子与长期位置"
+    "subtitle": "家庭、房子与不再能随便撤回的决定",
+    "paceMultiplier": 1.0,
+    "minEventGap": 2,
+    "maxDilemmas": 3
   },
   {
     "id": "midlife",
     "name": "中年转折",
     "ageRange": [38, 49],
-    "subtitle": "上有老、下有小，也面对自己的身体"
+    "subtitle": "上有老、下有小，也直面自己的边界",
+    "paceMultiplier": 0.9,
+    "minEventGap": 3,
+    "maxDilemmas": 3
   },
   {
     "id": "late",
     "name": "渐入暮年",
     "ageRange": [50, 60],
-    "subtitle": "放慢脚步，整理前半生"
+    "subtitle": "风慢下来了，整理走过的这一程",
+    "paceMultiplier": 0.85,
+    "minEventGap": 3,
+    "maxDilemmas": 2
   }
 ]

@@ -203,6 +203,41 @@
             "log": "顶住了家里的催促，只是在生病独自去医院的那天，还是感到了几分孤单。"
           }
         ]
+      },
+      {
+        "id": "marry_campus_love",
+        "label": "和从大学一路走来的那个人领证成家",
+        "echoHint": "✦ 往日伏笔解锁：你们从校园走过了异地与毕业季",
+        "visibleWhen": {
+          "tagsAll": ["in_relationship"]
+        },
+        "lean": {
+          "others": 3,
+          "ideal": 1
+        },
+        "outcomes": [
+          {
+            "weight": 85,
+            "delta": {
+              "bonds": 12,
+              "mood": 9,
+              "wealth": -2,
+              "health": 2
+            },
+            "addTags": ["married", "has_kid", "campus_sweetheart"],
+            "log": "见过彼此二十岁最青涩的模样，如今终于把名字写进同一本户口本。婚礼上老同学们起哄鼓掌，你知道这份默契千金难换。"
+          },
+          {
+            "weight": 15,
+            "delta": {
+              "bonds": 8,
+              "mood": 4,
+              "wealth": -3
+            },
+            "addTags": ["married", "campus_sweetheart"],
+            "log": "长跑多年终于成家，虽然柴米油盐比校园散步琐碎得多，但回头看身边还是当年那个人。"
+          }
+        ]
       }
     ]
   },
@@ -371,6 +406,24 @@
             "weight": 35,
             "delta": { "ability": 2, "mood": -2, "wealth": -1 },
             "log": "技术依然过硬，但每次组织架构调整，你都更明显地感受到个人贡献者的上限。"
+          }
+        ]
+      },
+      {
+        "id": "hybrid_tech_lead",
+        "label": "先带三四人的虚拟专项组试水，不急着彻底脱离一线",
+        "lean": { "risk": 0, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "ability": 4, "wealth": 4, "bonds": 3, "health": -2 },
+            "log": "小专项组跑得很顺，你既没丢掉手感，也摸清了带人协调到底适不适合自己。"
+          },
+          {
+            "weight": 35,
+            "delta": { "ability": 2, "health": -4, "mood": -2 },
+            "log": "一边写核心代码一边盯进度，活干了两份、头衔还没落袋，累得够呛。"
           }
         ]
       }
@@ -675,6 +728,326 @@
             "weight": 35,
             "delta": { "wealth": 1, "mood": -3, "health": -2 },
             "log": "小样交上去后对方迟迟没推进正单，你只收回一点辛苦费，学乖了以后不再轻易垫工。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_scale_or_steady",
+    "kind": "dilemma",
+    "when": {
+      "age": [32, 37],
+      "stages": ["thirties"],
+      "tracks": ["freelance"]
+    },
+    "weight": 65,
+    "topicId": "side_hustle",
+    "title": "小生意迎来放大窗口",
+    "body": "手里的业务口碑不错，订单开始接不过来。你可以借一笔钱租办公室招人扩大规模，或者守住小而美，甚至趁行情好谈一次并购退出。",
+    "choices": [
+      {
+        "id": "expand_team",
+        "label": "加杠杆招人扩团队，冲一把更大的盘子",
+        "requires": { "stat": { "wealth": { "min": 35 } } },
+        "requiresHint": "需要一定资金底气（物质 ≥ 35）才能承担固定人力成本",
+        "lean": { "risk": 3, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 50,
+            "weightBy": { "ability": 0.6, "bonds": 0.3 },
+            "delta": { "wealth": 14, "ability": 5, "mood": 4, "health": -4 },
+            "log": "熬过头半年的管理磨合后，团队跑出稳定复购，你的收入迈上了一个全新台阶。"
+          },
+          {
+            "weight": 50,
+            "delta": { "wealth": -12, "mood": -6, "health": -4, "ability": 3 },
+            "log": "固定工资和房租像沙漏一样往下漏，撑了一年不得不裁员收缩，切身体会了现金流的残酷。"
+          }
+        ]
+      },
+      {
+        "id": "stay_boutique",
+        "label": "不盲目扩张，提单价守住“小而美”的高利润",
+        "lean": { "risk": -2, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 75,
+            "delta": { "wealth": 6, "mood": 5, "health": 3 },
+            "log": "你只服务少数懂行的老客户，没有房租和发薪焦虑，赚得不多不少，日子却很自由。"
+          },
+          {
+            "weight": 25,
+            "delta": { "wealth": 2, "mood": -1 },
+            "log": "安稳是安稳，只是看着当年一起起步的同行做大了规模，心里难免泛起一点波澜。"
+          }
+        ]
+      },
+      {
+        "id": "merge_and_cashout",
+        "label": "和行业大团队谈合作并入，趁高点落袋为安",
+        "lean": { "risk": -1, "ideal": -2 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": { "wealth": 10, "health": 2, "mood": 2 },
+            "setTrack": "regular_corp",
+            "log": "拿到一笔实在的并购款后你转任业务顾问，卸下了每天睁眼算账的紧绷感。"
+          },
+          {
+            "weight": 35,
+            "delta": { "wealth": 5, "mood": -3 },
+            "setTrack": "regular_corp",
+            "log": "并入大公司后流程处处受限，你拿到尾款后开始怀念当年自己说了算的痛快。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_career_pivot",
+    "kind": "dilemma",
+    "when": {
+      "age": [31, 36],
+      "stages": ["thirties"],
+      "tracks": ["bigtech", "regular_corp", "small_town"]
+    },
+    "weight": 60,
+    "topicId": "midlife_layoff",
+    "title": "三十出头的跨行诱惑",
+    "body": "原行业增速明显放缓，一个新兴赛道正在高薪抢人，但切过去意味着要从头学起、前两年可能还要接受降薪。",
+    "choices": [
+      {
+        "id": "bold_pivot",
+        "label": "趁还有精力果断跨行，重新押注新赛道",
+        "lean": { "risk": 3, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 55,
+            "weightBy": { "ability": 0.6 },
+            "delta": { "ability": 7, "wealth": 5, "mood": 4, "health": -3 },
+            "log": "前半年像重新读了一次大学，但跨界背景反而成了你的优势，很快在新领域站稳了。"
+          },
+          {
+            "weight": 45,
+            "delta": { "wealth": -5, "mood": -4, "ability": 2 },
+            "log": "新赛道风口退得比想象中快，你兜了一圈又回到熟悉的圈子，交了一笔时间学费。"
+          }
+        ]
+      },
+      {
+        "id": "deepen_moat",
+        "label": "不追风口，把原行业的细分经验做成不可替代的壁垒",
+        "lean": { "risk": -2, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "ability": 5, "wealth": 4, "mood": 2 },
+            "log": "当别人都去追热点时，你成了老行业里少数真正懂底层细节的人，饭碗反而更稳了。"
+          },
+          {
+            "weight": 30,
+            "delta": { "wealth": 1, "mood": -2 },
+            "log": "业务确实轻车熟路，但行业整体利润变薄，你不得不开始琢磨第二手准备。"
+          }
+        ]
+      },
+      {
+        "id": "side_consult",
+        "label": "保留主业，把原行业经验做成咨询或分享副业",
+        "lean": { "risk": 0, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": { "bonds": 0.3, "ability": 0.3 },
+            "delta": { "wealth": 5, "bonds": 4, "ability": 3, "health": -2 },
+            "log": "周末写实战复盘和做付费咨询，不仅多了一份进账，还结识了不少跨界朋友。"
+          },
+          {
+            "weight": 35,
+            "delta": { "ability": 2, "health": -2, "mood": -1 },
+            "log": "试了几个月反响平平，不过整理出来的案例库让你的主业汇报扎实了不少。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_family_loan",
+    "kind": "dilemma",
+    "when": {
+      "age": [31, 37],
+      "stages": ["thirties"]
+    },
+    "weight": 55,
+    "topicId": "buy_house",
+    "title": "亲友开口借一笔周转钱",
+    "body": "关系不错的一位亲友做生意资金链紧张，开口想向你借一笔不小的存款周转半年。你手里正好留着备用的积蓄。",
+    "choices": [
+      {
+        "id": "lend_partial",
+        "label": "量力借出能承受损失的那一小部分，并写清借条",
+        "requires": { "stat": { "wealth": { "min": 25 } } },
+        "requiresHint": "手头需要有一定积蓄（物质 ≥ 25）才借得出去",
+        "lean": { "others": 2, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "bonds": 0.4 },
+            "delta": { "bonds": 7, "mood": 3, "wealth": 1 },
+            "log": "半年后对方按期连本带利还了回来，还拎来一箱老家特产，这份雪中送炭的交情留了下来。"
+          },
+          {
+            "weight": 40,
+            "delta": { "wealth": -6, "bonds": -2, "mood": -4 },
+            "log": "到期后对方一拖再拖，好在当初没把家底全借出去，生活没受大影响，只是心里凉了半截。"
+          }
+        ]
+      },
+      {
+        "id": "refuse_firmly",
+        "label": "坦诚家里也有刚性开销，婉拒保住安全垫",
+        "lean": { "others": -2, "risk": -2 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": { "wealth": 2, "mood": 1, "bonds": -3 },
+            "log": "电话那头沉默了几秒说理解，之后来往淡了一些，但你的家庭财务防线没有失守。"
+          },
+          {
+            "weight": 35,
+            "delta": { "mood": -2, "bonds": -4 },
+            "log": "亲戚群里隐约传出你“发财了不帮衬”的闲话，你深吸一口气，决定不被道德绑架。"
+          }
+        ]
+      },
+      {
+        "id": "help_without_cash",
+        "label": "不出钱，但帮忙梳理账目、牵线正规渠道或介绍客户",
+        "lean": { "others": 1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "bonds": 4, "mood": 3, "ability": 2 },
+            "log": "你帮他盘清了应收账款并牵线了银行小微贷，既守住了自己的底线，也真帮上了忙。"
+          },
+          {
+            "weight": 30,
+            "delta": { "bonds": -1, "mood": -1 },
+            "log": "对方急需的是现钱，对你的建议兴致不高，不过至少没伤了和气。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_interest_bloom",
+    "kind": "dilemma",
+    "echoHint": "✦ 往日伏笔回响：19 岁坚持留在真正热爱的领域深耕",
+    "when": {
+      "age": [31, 37],
+      "stages": ["thirties"],
+      "tagsAll": ["interest_major"],
+      "stat": { "ability": { "min": 52 } }
+    },
+    "weight": 95,
+    "topicId": "side_hustle",
+    "title": "冷门热爱的十年复利",
+    "body": "当年被不少人劝退的兴趣方向，在你默默啃了十来年后成了稀缺手艺。有行业机构高价邀你主持新板块，你也可以干脆挂自己的牌子独立接活。",
+    "choices": [
+      {
+        "id": "lead_niche_sector",
+        "label": "接下机构邀约，把十年积累变成行业话语权",
+        "lean": { "ideal": 2, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 75,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "wealth": 13, "ability": 6, "mood": 8, "health": -2 },
+            "addTags": ["craft_master"],
+            "log": "别人速成不来的硬功底让你稳稳挑起了大梁，不仅补齐了早年落下的收入，心里更有一股没辜负热爱的痛快。"
+          },
+          {
+            "weight": 25,
+            "delta": { "wealth": 6, "ability": 3, "mood": 2 },
+            "log": "商业化和纯粹热爱之间需要不少妥协，但你的专业判断依然赢得了足够的尊重与回报。"
+          }
+        ]
+      },
+      {
+        "id": "open_niche_studio",
+        "label": "成立独立个人工作室，只接认可自己审美的活",
+        "lean": { "ideal": 3, "risk": 2, "others": -1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": { "ability": 0.6 },
+            "delta": { "wealth": 10, "mood": 10, "ability": 4 },
+            "addTags": ["craft_master"],
+            "setTrack": "freelance",
+            "log": "靠口碑慕名而来的客户排到了半年后，你终于活成了既能养活自己、又不必看人脸色手艺人。"
+          },
+          {
+            "weight": 35,
+            "delta": { "wealth": 3, "mood": 4, "health": -2 },
+            "setTrack": "freelance",
+            "log": "小众盘子不算大，进账偶有起伏，但每天推开工作室的门都是自己真心想做的事。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_overseas_roots",
+    "kind": "dilemma",
+    "when": {
+      "age": [30, 37],
+      "stages": ["thirties"],
+      "tracks": ["overseas"]
+    },
+    "weight": 92,
+    "topicId": "stay_or_return",
+    "title": "异国长居，还是归国回乡",
+    "body": "在海外熬过了最难的适应期，长期居留的窗口就在眼前；可每次视频电话里，国内父母的头发都比上次更白了一点，一万公里的时差横在中间。",
+    "choices": [
+      {
+        "id": "settle_abroad",
+        "label": "办下长期身份留在海外，守住这边的生活边界",
+        "lean": { "away": 3, "others": -2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": { "wealth": 9, "mood": 5, "health": 3, "bonds": -6 },
+            "log": "你在异国安了家，工作与生活的边界清爽分明，只是每年春节成了日历上最安静的一天。"
+          },
+          {
+            "weight": 35,
+            "delta": { "wealth": 6, "mood": -2, "bonds": -7 },
+            "log": "收入与福利都很稳，但职场隐形天花板与故乡渐行渐远的距离感，偶尔会在深夜泛上来。"
+          }
+        ]
+      },
+      {
+        "id": "return_china",
+        "label": "趁三十出头带着海外履历回国，离父母更近一些",
+        "lean": { "away": -3, "others": 3, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "bonds": 10, "wealth": 4, "ability": 3, "health": -3 },
+            "removeTags": ["went_overseas"],
+            "setTrack": "bigtech",
+            "log": "你退掉了异国公寓飞回国内，虽然重新卷进了快节奏职场，但周末坐高铁就能吃到家里的热饭。"
+          },
+          {
+            "weight": 40,
+            "delta": { "bonds": 8, "mood": -3, "wealth": -2 },
+            "removeTags": ["went_overseas"],
+            "setTrack": "regular_corp",
+            "log": "回国后花了大半年重新适应国内的汇报节奏与人情往来，落差不小，但父母脸上的笑容多了很多。"
           }
         ]
       }

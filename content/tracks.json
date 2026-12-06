@@ -52,5 +52,23 @@
     "name": "休整待业",
     "yearly": { "wealth": -3, "health": 1 },
     "flavorPool": "gap"
+  },
+  {
+    "id": "overseas",
+    "name": "远赴海外",
+    "yearly": { "wealth": 3, "ability": 2, "bonds": -2, "mood": -1 },
+    "ageMods": [
+      { "from": 36, "yearly": { "bonds": -1 }, "addTags": ["layoff_risk"] }
+    ],
+    "flavorPool": "overseas"
+  },
+  {
+    "id": "academia",
+    "name": "高校与科研",
+    "yearly": { "ability": 2, "mood": -1 },
+    "ageMods": [
+      { "from": 38, "yearly": { "wealth": 2, "mood": 2, "ability": -1 } }
+    ],
+    "flavorPool": "academia"
   }
 ]

@@ -54,12 +54,13 @@
             },
             "weight": 45,
             "delta": {
-              "wealth": -10,
-              "mood": -6,
-              "health": -3
+              "wealth": -14,
+              "mood": -9,
+              "health": -4
             },
+            "addTags": ["survived_crisis"],
             "setTrack": "gap",
-            "log": "每个月的房贷还在扣款，简历石沉大海的那两个月，你把开销缩到了最低。"
+            "log": "房贷扣款日不会因为失业暂停，简历石沉大海的那几个月，你真切尝到了现金流紧绷到嗓子眼的滋味。"
           },
           {
             "when": {
@@ -112,6 +113,33 @@
             },
             "setTrack": "small_town",
             "log": "单干比想象中难，你干脆调低生活成本，搬回节奏更慢的城市重新规划。"
+          }
+        ]
+      },
+      {
+        "id": "use_safety_cushion",
+        "label": "动用早年坚持攒下的稳健储蓄安全垫，从容挑对口的下一站",
+        "echoHint": "✦ 往日伏笔解锁：多年「稳健储蓄与定投」攒下的底气兜住了你",
+        "visibleWhen": {
+          "tagsAll": ["steady_saver"]
+        },
+        "lean": { "risk": -2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 85,
+            "delta": { "mood": 5, "health": 3, "wealth": -2, "ability": 3 },
+            "removeTags": ["layoff_risk"],
+            "addTags": ["survived_crisis"],
+            "setTrack": "regular_corp",
+            "log": "手里厚实的安全垫让你没在慌乱中贱卖履历。休整两个月后，你平薪去了一家看重长期经验的企业。"
+          },
+          {
+            "weight": 15,
+            "delta": { "mood": 2, "wealth": -4, "health": 2 },
+            "removeTags": ["layoff_risk"],
+            "addTags": ["survived_crisis"],
+            "setTrack": "freelance",
+            "log": "不慌不忙度过过渡期后，你顺势把老资源盘活，转向了节奏自控的独立顾问。"
           }
         ]
       }
@@ -220,6 +248,28 @@
               "parent_ill"
             ],
             "log": "花了不少钱，老人嘴上说没关系，但每次你临走时，眼神里还是藏不住失落。"
+          }
+        ]
+      },
+      {
+        "id": "early_detected_recovery",
+        "label": "调出前些年盯父母体检的连续档案，趁早微创干预",
+        "echoHint": "✦ 往日伏笔解锁：幸亏前些年常回家陪伴并带父母体检",
+        "visibleWhen": {
+          "tagsAll": ["cherished_parents"]
+        },
+        "lean": { "others": 2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 90,
+            "delta": { "bonds": 9, "mood": 6, "wealth": -3, "health": -1 },
+            "log": "主治医生翻完前两年的体检底片直说送来得及时。只做了很小的微创处理老人就顺利出院，全家逃过一场大劫。"
+          },
+          {
+            "weight": 10,
+            "delta": { "bonds": 7, "mood": 2, "wealth": -4, "health": -2 },
+            "addTags": ["parent_ill"],
+            "log": "因为发现得早没受大罪，术后恢复比同病房病友快得多，你悬着的心总算落回肚子里。"
           }
         ]
       }
@@ -504,6 +554,116 @@
             "weight": 35,
             "delta": { "bonds": 3, "wealth": -4, "mood": -2 },
             "log": "推掉几次外派后职场上升明显放缓，但每次接到家里平安电话，你都觉得不算亏。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_burnout_debt",
+    "kind": "dilemma",
+    "echoHint": "⚠ 往日代价：二十多岁长期高压透支的身体旧账找上了门",
+    "when": {
+      "age": [38, 46],
+      "stages": ["midlife"],
+      "tagsAll": ["overworked"]
+    },
+    "weight": 92,
+    "topicId": "health_alarm",
+    "title": "年轻时欠下的睡眠账",
+    "body": "早年拼绩效熬过的通宵并没有真正翻篇。连续两周心悸眩晕后，你在加班途中被同事送进急诊观察室，大夫明确警告必须停下来大修。",
+    "choices": [
+      {
+        "id": "full_stop_recuperate",
+        "label": "彻底停工休养半年，拿积蓄把身体底子救回来",
+        "lean": { "risk": -2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 75,
+            "delta": { "health": 6, "wealth": -11, "mood": 2, "ability": -2 },
+            "removeTags": ["overworked"],
+            "addTags": ["survived_crisis"],
+            "setTrack": "gap",
+            "log": "你交接掉所有项目在家静养了大半年，积蓄薄了一大层，但总算在悬崖边把身体拽了回来。"
+          },
+          {
+            "weight": 25,
+            "delta": { "health": -4, "wealth": -12, "mood": -4 },
+            "removeTags": ["overworked"],
+            "setTrack": "gap",
+            "log": "病去如抽丝，大半年汤药与复健花销不菲，你也彻底断了再拿命换钱的念头。"
+          }
+        ]
+      },
+      {
+        "id": "half_work_carry_on",
+        "label": "不敢彻底断收入，边吃药边硬撑在岗",
+        "lean": { "risk": 2, "ideal": -2 },
+        "outcomes": [
+          {
+            "weight": 45,
+            "delta": { "wealth": 2, "health": -16, "mood": -6 },
+            "log": "抽屉里塞满了药盒，岗位勉强保住了，但每次阴雨天和熬夜后身体都在发出沉重的抗议。"
+          },
+          {
+            "weight": 55,
+            "delta": { "wealth": -8, "health": -26, "mood": -9 },
+            "removeTags": ["overworked"],
+            "setTrack": "gap",
+            "log": "硬撑三个月后还是倒在了病床上，不仅医药费倒贴进去，连原本想保住的岗位也被迫中断。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_academic_tenure",
+    "kind": "dilemma",
+    "echoHint": "✦ 往日伏笔回响：早年甘坐学术冷板凳的长期积累迎来收获",
+    "when": {
+      "age": [39, 48],
+      "stages": ["midlife"],
+      "tracks": ["academia"]
+    },
+    "weight": 88,
+    "topicId": "side_hustle",
+    "title": "冷板凳坐热之后",
+    "body": "当当年进大厂的同龄人开始为裁员失眠时，你深耕十余年的专业方向评上了高级职称，企业界也频频邀你担任外部技术顾问。",
+    "choices": [
+      {
+        "id": "focus_pure_research",
+        "label": "守住书斋讲台，专心带学生做真正留得下的研究",
+        "lean": { "ideal": 3, "others": 2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 80,
+            "delta": { "mood": 9, "ability": 5, "bonds": 5, "wealth": 5 },
+            "addTags": ["craft_master"],
+            "log": "脱离了早年的考核焦虑，你在讲台和书桌之间找到了最舒展的节奏，带出的几届学生常回来看你。"
+          },
+          {
+            "weight": 20,
+            "delta": { "mood": 4, "ability": 3, "wealth": 3 },
+            "log": "行政杂务偶尔还是会打断研究，但这份越老越醇厚的笃定感让你格外知足。"
+          }
+        ]
+      },
+      {
+        "id": "combine_industry",
+        "label": "兼顾产学研转化，把十几年积累落地变现",
+        "lean": { "ideal": -1, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "wealth": 14, "ability": 4, "mood": 5, "health": -3 },
+            "addTags": ["craft_master"],
+            "log": "两项成果顺利转化落地，把你前半生清贫攒下的专业壁垒一次性兑现成了丰厚的家庭底气。"
+          },
+          {
+            "weight": 30,
+            "delta": { "wealth": 6, "health": -4, "mood": -1 },
+            "log": "两边兼顾让你忙得连寒暑假都没了，进账宽裕不少，只是看书的清净时间少了大半。"
           }
         ]
       }

@@ -31,17 +31,23 @@ export const memoirSchema = z.object({
     .array(
       z.object({
         stage: stageIdSchema,
-        text: z.string().min(10).max(400),
+        text: z.string().min(10).max(420),
         cite: z.array(z.number().int().positive()).optional(),
       }),
     )
     .min(1),
+  parallelNote: z
+    .object({
+      text: z.string().min(8).max(340),
+      cite: z.array(z.number().int().positive()).optional(),
+    })
+    .optional(),
   textureLine: z.string().min(4).max(120),
-  farewell: z.string().min(4).max(160),
+  farewell: z.string().min(4).max(180),
 });
 
 export const askLlmOutputSchema = z.object({
-  text: z.string().min(6).max(320),
+  text: z.string().min(6).max(360),
 });
 
 export const reviewRequestSchema = z.object({
@@ -55,13 +61,23 @@ export const reviewRequestSchema = z.object({
         age: z.number().int(),
         title: z.string().max(80),
         choice: z.string().max(120),
+        unchosen: z.array(z.string().max(120)).max(4).optional(),
         outcome: z.string().max(240),
       }),
     )
     .max(10),
   statChanges: z.string().max(240),
-  keyLogs: z.array(z.string().max(200)).max(6),
+  keyLogs: z.array(z.string().max(220)).max(6),
   previousReply: z.string().max(60).optional(),
+  stageChats: z
+    .array(
+      z.object({
+        age: z.number().int(),
+        userText: z.string().max(60),
+      }),
+    )
+    .max(5)
+    .optional(),
 });
 
 export const sourceRefInputSchema = z.object({
@@ -91,6 +107,7 @@ export const memoirRequestSchema = z.object({
         stage: stageIdSchema,
         title: z.string().max(60),
         playerReply: z.string().max(60).optional(),
+        kanshanReply: z.string().max(240).optional(),
       }),
     )
     .max(6),
@@ -101,11 +118,22 @@ export const memoirRequestSchema = z.object({
         stage: stageIdSchema,
         title: z.string().max(80),
         choice: z.string().max(120),
+        unchosen: z.array(z.string().max(120)).max(4).optional(),
         outcome: z.string().max(240),
         topicId: z.string().max(60),
       }),
     )
     .max(30),
+  actionHighlights: z.array(z.string().max(260)).max(8).optional(),
+  chatHighlights: z
+    .array(
+      z.object({
+        age: z.number().int(),
+        userText: z.string().max(60),
+      }),
+    )
+    .max(8)
+    .optional(),
   sources: z
     .array(
       z.object({
@@ -114,7 +142,7 @@ export const memoirRequestSchema = z.object({
         source: sourceRefInputSchema,
       }),
     )
-    .max(8),
+    .max(10),
 });
 
 export const askRequestSchema = z.object({
@@ -123,4 +151,32 @@ export const askRequestSchema = z.object({
   originSummary: z.string().min(1).max(160),
   age: z.number().int().min(18).max(60),
   eventTitle: z.string().min(1).max(80),
+  choices: z.array(z.string().max(120)).max(5).optional(),
+  statSummary: z.string().max(220).optional(),
+});
+
+export const chatRequestSchema = z.object({
+  age: z.number().int().min(18).max(60),
+  stageName: z.string().min(1).max(32),
+  trackName: z.string().min(1).max(40),
+  originSummary: z.string().min(1).max(160),
+  statSummary: z.string().min(1).max(220),
+  recentLogs: z.array(z.string().max(200)).max(5),
+  userMessage: z.string().trim().min(1).max(60),
+  mode: z.enum(['free_chat', 'review_reply']).optional(),
+  reviewQuestion: z.string().max(140).optional(),
+  history: z
+    .array(
+      z.object({
+        role: z.enum(['user', 'kanshan']),
+        text: z.string().max(240),
+      }),
+    )
+    .max(6)
+    .optional(),
+});
+
+export const chatLlmOutputSchema = z.object({
+  reply: z.string().min(6).max(240),
+  mood: kanshanMoodSchema,
 });

@@ -22,7 +22,15 @@ export async function POST(request: Request) {
     );
   }
 
-  const { topicId, hometownLabel, originSummary, age, eventTitle } = parsed.data;
+  const {
+    topicId,
+    hometownLabel,
+    originSummary,
+    age,
+    eventTitle,
+    choices,
+    statSummary,
+  } = parsed.data;
   const content = loadContent();
   const topic = content.topics.find((t) => t.id === topicId);
   if (!topic) {
@@ -40,15 +48,23 @@ export async function POST(request: Request) {
       age,
       eventTitle,
       topicName: topic.name,
+      choices,
+      statSummary,
       sources,
     }),
     schema: askLlmOutputSchema,
-    timeoutMs: 8000,
+    timeoutMs: 15000,
+    allowPlainTextWrap: (raw) => ({ text: raw.slice(0, 340) }),
   });
 
   const text = llmResult
     ? sanitizeInlineCitations(llmResult.text, sources.length)
-    : fallbackAskText({ topicName: topic.name, sources, hometownLabel });
+    : fallbackAskText({
+        topicName: topic.name,
+        sources,
+        hometownLabel,
+        choices,
+      });
 
   return NextResponse.json({
     text,

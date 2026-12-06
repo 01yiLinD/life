@@ -117,6 +117,10 @@ export function createInitialLifeState(params: {
     lean: { risk: 0, others: 0, away: 0, ideal: 0 },
     cooldown: { lastEventAge: startAge - 3, stageEventCount: 0 },
     seenEventIds: [],
+    seenFlavorIds: [],
+    actionCooldowns: {},
+    actionHistory: [],
+    chats: [],
     log: [
       {
         age: startAge,

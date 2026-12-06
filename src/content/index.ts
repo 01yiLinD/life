@@ -3,6 +3,8 @@ import originsRaw from '@content/origins.json';
 import tracksRaw from '@content/tracks.json';
 import topicsRaw from '@content/topics.json';
 import flavorRaw from '@content/flavor.json';
+import actionsRaw from '@content/actions.json';
+import badgesRaw from '@content/badges.json';
 import studyEventsRaw from '@content/events/study.json';
 import earlyEventsRaw from '@content/events/early_career.json';
 import thirtiesEventsRaw from '@content/events/thirties.json';
@@ -12,6 +14,8 @@ import { z } from 'zod';
 import type { GameContent } from '@/engine/types';
 import {
   flavorSchema,
+  lifeActionSchema,
+  lifeBadgeSchema,
   lifeEventSchema,
   originConfigSchema,
   stageSchema,
@@ -29,6 +33,8 @@ export function loadContent(): GameContent {
   const tracks = z.array(trackSchema).parse(tracksRaw);
   const topics = z.array(topicSchema).parse(topicsRaw);
   const flavors = z.array(flavorSchema).parse(flavorRaw);
+  const actions = z.array(lifeActionSchema).parse(actionsRaw);
+  const badges = z.array(lifeBadgeSchema).parse(badgesRaw);
   const events = z
     .array(lifeEventSchema)
     .parse([
@@ -43,9 +49,17 @@ export function loadContent(): GameContent {
   const trackIds = new Set(tracks.map((t) => t.id));
   const topicIds = new Set(topics.map((t) => t.id));
   const seenSourceIds = new Set<string>();
+  const seenActionIds = new Set<string>();
 
   if (!trackIds.has(origins.initialTrack)) {
     throw new Error(`Invalid initialTrack: ${origins.initialTrack}`);
+  }
+
+  for (const action of actions) {
+    if (seenActionIds.has(action.id)) {
+      throw new Error(`Duplicate LifeAction id: ${action.id}`);
+    }
+    seenActionIds.add(action.id);
   }
 
   for (const topic of topics) {
@@ -79,6 +93,8 @@ export function loadContent(): GameContent {
     topics,
     events,
     flavors,
+    actions,
+    badges,
   } as GameContent;
 
   return cachedContent;

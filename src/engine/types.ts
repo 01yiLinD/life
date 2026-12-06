@@ -38,6 +38,9 @@ export interface StageDef {
   name: string;
   ageRange: [number, number];
   subtitle: string;
+  paceMultiplier?: number;
+  minEventGap?: number;
+  maxDilemmas?: number;
 }
 
 export interface WeightedOption<T extends string | number = string> {
@@ -86,6 +89,7 @@ export interface Outcome {
 export interface Choice {
   id: string;
   label: string;
+  echoHint?: string;
   visibleWhen?: Condition;
   requires?: Condition;
   requiresHint?: string;
@@ -96,6 +100,7 @@ export interface Choice {
 export interface LifeEvent {
   id: string;
   kind: 'milestone' | 'dilemma';
+  echoHint?: string;
   when: Condition;
   weight: number;
   topicId: string;
@@ -128,6 +133,42 @@ export interface FlavorEntry {
   text: string;
 }
 
+export type ActionCategory = 'family' | 'explore' | 'wealth' | 'self';
+
+export interface ActionOutcome {
+  when?: Condition;
+  weight: number;
+  weightBy?: Partial<Record<StatKey, number>>;
+  delta: Delta;
+  addTags?: string[];
+  removeTags?: string[];
+  log: string;
+  kanshanComment: string;
+}
+
+export interface LifeAction {
+  id: string;
+  label: string;
+  subtitle: string;
+  category: ActionCategory;
+  visibleWhen?: Condition;
+  requires?: Condition;
+  requiresHint?: string;
+  cooldownYears?: number;
+  lean?: Partial<Record<LeanAxis, number>>;
+  outcomes: ActionOutcome[];
+}
+
+export interface LifeBadgeDef {
+  id: string;
+  name: string;
+  description: string;
+  priority: number;
+  hadLowPoint?: boolean;
+  minActions?: number;
+  when: Condition;
+}
+
 export interface GameContent {
   stages: StageDef[];
   origins: OriginConfig;
@@ -135,6 +176,8 @@ export interface GameContent {
   topics: Topic[];
   events: LifeEvent[];
   flavors: FlavorEntry[];
+  actions: LifeAction[];
+  badges: LifeBadgeDef[];
 }
 
 export interface StageReview {
@@ -149,6 +192,10 @@ export interface Memoir {
   title: string;
   epitaph: string;
   chapters: Array<{ stage: StageId; text: string; cite?: number[] }>;
+  parallelNote?: {
+    text: string;
+    cite?: number[];
+  };
   textureLine: string;
   farewell: string;
 }
@@ -158,6 +205,10 @@ export interface LogEntry {
   year: number;
   text: string;
   eventId?: string;
+  actionId?: string;
+  actionLabel?: string;
+  delta?: Delta;
+  kanshanComment?: string;
   starred?: boolean;
 }
 
@@ -169,9 +220,28 @@ export interface DecisionRecord {
   eventTitle: string;
   choiceId: string;
   choiceLabel: string;
+  unchosenLabels?: string[];
   outcomeIndex: number;
   outcomeLog: string;
+  delta?: Delta;
+  kanshanComment?: string;
   topicId: string;
+}
+
+export interface ChatMemoryEntry {
+  age: number;
+  stage: StageId;
+  userText: string;
+  kanshanReply: string;
+  mood?: KanshanMood;
+}
+
+export interface ActionRecord {
+  age: number;
+  year: number;
+  actionId: string;
+  label: string;
+  log: string;
 }
 
 export interface LifeState {
@@ -188,10 +258,20 @@ export interface LifeState {
   lean: Record<LeanAxis, number>;
   cooldown: { lastEventAge: number; stageEventCount: number };
   seenEventIds: string[];
+  seenFlavorIds?: string[];
+  lastActionAge?: number;
+  actionCooldowns?: Record<string, number>;
+  actionHistory?: ActionRecord[];
   log: LogEntry[];
   decisions: DecisionRecord[];
   yearly: Array<{ age: number; stats: Stats }>;
-  reviews: Array<{ stage: StageId; review: StageReview; playerReply?: string }>;
+  reviews: Array<{
+    stage: StageId;
+    review: StageReview;
+    playerReply?: string;
+    kanshanReply?: string;
+  }>;
+  chats?: ChatMemoryEntry[];
   ended?: { age: number; reason: 'retire' | 'health' };
 }
 
@@ -199,6 +279,7 @@ export interface AdvanceHappenings {
   stageEnded?: StageId;
   event?: LifeEvent;
   flavorText?: string;
+  yearDelta?: Delta;
   ended?: { age: number; reason: 'retire' | 'health' };
 }
 

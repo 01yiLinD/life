@@ -8,4 +8,9 @@ out/
 .DS_Store
 coverage/
 *.tsbuildinfo
+/docs/
+/scripts/
+/AGENT.md
+/ARCHITECTURE.md
+
 

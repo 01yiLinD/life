@@ -38,9 +38,12 @@ function pickEventForYear(
     return rng.weightedPick(milestones, (e) => e.weight);
   }
 
-  // 2. Dilemmas respect cooldown >= 2 years and max 3 events per stage
+  // 2. Dilemmas respect per-stage cooldown and cap
+  const stageDef = findStageForAge(content.stages, state.age);
+  const minGap = stageDef.minEventGap ?? 2;
+  const maxDilemmas = stageDef.maxDilemmas ?? 3;
   const sinceLast = state.age - state.cooldown.lastEventAge;
-  if (sinceLast < 2 || state.cooldown.stageEventCount >= 3) {
+  if (sinceLast < minGap || state.cooldown.stageEventCount >= maxDilemmas) {
     return undefined;
   }
 
@@ -49,18 +52,19 @@ function pickEventForYear(
   );
   if (dilemmas.length === 0) return undefined;
 
-  // Probability ramp so stages reliably get 2-3 events without clumping
-  const triggerChance = sinceLast >= 4 ? 0.85 : sinceLast === 3 ? 0.65 : 0.45;
+  // Probability ramp so early/struggle stages feel dense without clumping
+  const triggerChance =
+    sinceLast >= minGap + 2 ? 0.9 : sinceLast >= minGap + 1 ? 0.72 : 0.58;
   if (rng.next() > triggerChance) return undefined;
 
   return rng.weightedPick(dilemmas, (e) => e.weight);
 }
 
-function pickFlavorText(
+function pickFlavorEntry(
   state: LifeState,
   content: GameContent,
   rng: Rng,
-): string | undefined {
+): { id: string; text: string } | undefined {
   const track = content.tracks.find((t) => t.id === state.track);
   const poolName = track?.flavorPool;
 
@@ -71,9 +75,16 @@ function pickFlavorText(
 
   if (matched.length === 0) return undefined;
 
+  const seenSet = new Set(state.seenFlavorIds ?? []);
+  const unseen = matched.filter((f) => !seenSet.has(f.id));
+  const candidates = unseen.length > 0 ? unseen : matched;
+
   // Prefer pool-specific flavors slightly over generic ones
-  const chosen = rng.weightedPick(matched, (f) => (f.pool ? 3 : 1));
-  return formatTemplate(chosen.text, state, content);
+  const chosen = rng.weightedPick(candidates, (f) => (f.pool ? 2.5 : 1));
+  return {
+    id: chosen.id,
+    text: formatTemplate(chosen.text, state, content),
+  };
 }
 
 export function advanceYear(
@@ -129,6 +140,14 @@ export function advanceYear(
 
   const year = getCalendarYear(state.origin, nextAge);
 
+  const yearDelta: Delta = {
+    health: stats.health - state.stats.health,
+    wealth: stats.wealth - state.stats.wealth,
+    ability: stats.ability - state.stats.ability,
+    mood: stats.mood - state.stats.mood,
+    bonds: stats.bonds - state.stats.bonds,
+  };
+
   let nextState: LifeState = {
     ...state,
     age: nextAge,
@@ -141,12 +160,17 @@ export function advanceYear(
     yearly: [...state.yearly, { age: nextAge, stats: { ...stats } }],
   };
 
-  // 2. Flavor log for this year
-  const flavorText = pickFlavorText(nextState, content, rng);
-  if (flavorText) {
+  // 2. Flavor log for this year (deduplicated across the run)
+  const flavorEntry = pickFlavorEntry(nextState, content, rng);
+  const flavorText = flavorEntry?.text;
+  if (flavorEntry) {
+    const prevSeen = nextState.seenFlavorIds ?? [];
     nextState = {
       ...nextState,
-      log: [...nextState.log, { age: nextAge, year, text: flavorText }],
+      seenFlavorIds: prevSeen.includes(flavorEntry.id)
+        ? prevSeen
+        : [...prevSeen, flavorEntry.id],
+      log: [...nextState.log, { age: nextAge, year, text: flavorEntry.text }],
     };
   }
 
@@ -167,7 +191,7 @@ export function advanceYear(
     };
     return {
       state: nextState,
-      happenings: { flavorText, ended },
+      happenings: { flavorText, yearDelta, ended },
     };
   }
 
@@ -187,7 +211,7 @@ export function advanceYear(
     };
     return {
       state: nextState,
-      happenings: { flavorText, ended },
+      happenings: { flavorText, yearDelta, ended },
     };
   }
 
@@ -200,6 +224,7 @@ export function advanceYear(
       stageEnded: stageChanged ? prevStage : undefined,
       event,
       flavorText,
+      yearDelta,
     },
   };
 }

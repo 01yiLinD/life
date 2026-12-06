@@ -1,6 +1,6 @@
 {
   "baseStats": {
-    "health": 72,
+    "health": 76,
     "wealth": 32,
     "ability": 42,
     "mood": 56,
@@ -45,7 +45,8 @@
     }
   },
   "ageDecay": [
-    { "from": 38, "yearly": { "health": -1 } },
+    { "from": 32, "yearly": { "bonds": -1 } },
+    { "from": 38, "yearly": { "health": -1, "ability": -1 } },
     { "from": 50, "yearly": { "health": -1 } }
   ],
   "hometowns": [

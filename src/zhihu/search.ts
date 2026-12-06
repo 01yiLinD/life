@@ -33,6 +33,26 @@ function stripEmTags(text: string): string {
   return text.replace(/<\/?em>/gi, '').trim();
 }
 
+function cleanZhihuTitle(raw: string): string {
+  return stripEmTags(raw).replace(/\s*-\s*知乎\s*$/, '').trim();
+}
+
+function cleanExcerptBoundary(raw: string, maxLen = 240): string {
+  const cleaned = stripEmTags(raw);
+  if (cleaned.length <= maxLen) return cleaned;
+  const sub = cleaned.slice(0, maxLen);
+  const lastSentenceEnd = Math.max(
+    sub.lastIndexOf('。'),
+    sub.lastIndexOf('！'),
+    sub.lastIndexOf('？'),
+    sub.lastIndexOf('\n'),
+  );
+  if (lastSentenceEnd >= 90) {
+    return sub.slice(0, lastSentenceEnd + 1).trim();
+  }
+  return `${sub.trim()}…`;
+}
+
 interface ZhihuSearchResult {
   sources: SourceRef[];
   rateLimited: boolean;
@@ -107,8 +127,8 @@ async function queryZhihuApi(
     for (const item of items) {
       const urlVal = String(item.Url ?? item.url ?? '').trim();
       const rawExcerpt = String(item.ContentText ?? item.content_text ?? '');
-      const excerptVal = stripEmTags(rawExcerpt);
-      const titleVal = stripEmTags(String(item.Title ?? item.title ?? ''));
+      const excerptVal = cleanExcerptBoundary(rawExcerpt, 240);
+      const titleVal = cleanZhihuTitle(String(item.Title ?? item.title ?? ''));
       if (!urlVal || !excerptVal || !titleVal) continue;
 
       const rawAuthor = String(item.AuthorName ?? item.author_name ?? '').trim();
@@ -126,7 +146,7 @@ async function queryZhihuApi(
         authorName,
         voteUpCount,
         url: urlVal,
-        excerpt: excerptVal.slice(0, 260),
+        excerpt: excerptVal,
         fetchedAt: nowIso,
       });
     }

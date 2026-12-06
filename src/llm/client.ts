@@ -45,11 +45,12 @@ export async function callLlmJson<T>(params: {
   messages: ChatMessage[];
   schema: ZodSchema<T>;
   timeoutMs?: number;
+  allowPlainTextWrap?: (raw: string) => T;
 }): Promise<T | null> {
   const cfg = resolveLlmConfig();
   if (!cfg) return null;
 
-  const timeoutMs = params.timeoutMs ?? 9000;
+  const timeoutMs = params.timeoutMs ?? (cfg.isZhihuZhida ? 15000 : 10000);
 
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const controller = new AbortController();
@@ -94,10 +95,27 @@ export async function callLlmJson<T>(params: {
       const rawContent = data.choices?.[0]?.message?.content;
       if (!rawContent) continue;
 
-      const parsed = JSON.parse(extractJsonText(rawContent));
-      const validated = params.schema.safeParse(parsed);
-      if (validated.success) {
-        return validated.data;
+      try {
+        const parsed = JSON.parse(extractJsonText(rawContent));
+        const validated = params.schema.safeParse(parsed);
+        if (validated.success) {
+          return validated.data;
+        }
+      } catch {
+        // Zhida or some gateways may ignore JSON instructions and return plain prose.
+        if (params.allowPlainTextWrap) {
+          const cleaned = rawContent
+            .replace(/```[\s\S]*?```/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (cleaned.length >= 6) {
+            const wrapped = params.allowPlainTextWrap(cleaned);
+            const validated = params.schema.safeParse(wrapped);
+            if (validated.success) {
+              return validated.data;
+            }
+          }
+        }
       }
     } catch {
       // Never log secrets or raw errors containing headers; retry once then fallback.

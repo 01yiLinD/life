@@ -8,12 +8,15 @@ import {
 import type { Rng } from './rng';
 import type {
   Choice,
+  Delta,
   GameContent,
+  KanshanMood,
   LeanAxis,
   LifeEvent,
   LifeState,
   Outcome,
 } from './types';
+import { pickChoiceEcho } from './whispers';
 
 export interface ResolvedChoiceView {
   choice: Choice;
@@ -50,13 +53,24 @@ export function computeOutcomeWeight(outcome: Outcome, state: LifeState): number
   return Math.max(0.1, weight);
 }
 
+export interface ResolveChoiceResult {
+  state: LifeState;
+  choiceLabel: string;
+  outcomeIndex: number;
+  outcomeLog: string;
+  delta: Delta;
+  newTrackName?: string;
+  kanshanComment: string;
+  kanshanMood: KanshanMood;
+}
+
 export function resolveChoice(
   state: LifeState,
   event: LifeEvent,
   choiceId: string,
   content: GameContent,
   rng: Rng,
-): { state: LifeState; outcomeIndex: number; outcomeLog: string } {
+): ResolveChoiceResult {
   const choice = event.choices.find((c) => c.id === choiceId);
   if (!choice) {
     throw new Error(`Choice ${choiceId} not found in event ${event.id}`);
@@ -98,6 +112,20 @@ export function resolveChoice(
 
   const year = getCalendarYear(state.origin, state.age);
   const outcomeLog = formatTemplate(outcome.log, state, content);
+  const formattedChoiceLabel = formatTemplate(choice.label, state, content);
+  const unchosenLabels = event.choices
+    .filter((c) => c.id !== choice.id && evaluateCondition(c.visibleWhen, state))
+    .map((c) => formatTemplate(c.label, state, content));
+  const changedTrack = Boolean(outcome.setTrack && outcome.setTrack !== state.track);
+  const newTrackName = changedTrack
+    ? content.tracks.find((t) => t.id === outcome.setTrack)?.name
+    : undefined;
+  const echo = pickChoiceEcho({
+    age: state.age,
+    choice,
+    delta: outcome.delta,
+    changedTrack,
+  });
 
   const nextEnded =
     nextStats.health <= 0
@@ -128,6 +156,8 @@ export function resolveChoice(
         year,
         text: outcomeLog,
         eventId: event.id,
+        delta: outcome.delta,
+        kanshanComment: echo.comment,
       },
     ],
     decisions: [
@@ -139,9 +169,12 @@ export function resolveChoice(
         eventId: event.id,
         eventTitle: formatTemplate(event.title, state, content),
         choiceId: choice.id,
-        choiceLabel: choice.label,
+        choiceLabel: formattedChoiceLabel,
+        unchosenLabels,
         outcomeIndex,
         outcomeLog,
+        delta: outcome.delta,
+        kanshanComment: echo.comment,
         topicId: event.topicId,
       },
     ],
@@ -149,5 +182,14 @@ export function resolveChoice(
     ended: nextEnded,
   };
 
-  return { state: nextState, outcomeIndex, outcomeLog };
+  return {
+    state: nextState,
+    choiceLabel: formattedChoiceLabel,
+    outcomeIndex,
+    outcomeLog,
+    delta: outcome.delta,
+    newTrackName,
+    kanshanComment: echo.comment,
+    kanshanMood: echo.mood,
+  };
 }

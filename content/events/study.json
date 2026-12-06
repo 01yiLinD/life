@@ -192,6 +192,24 @@
             "log": "你把精力收回了成绩单和实习简历上，偶尔路过旧教学楼会停顿两秒。"
           }
         ]
+      },
+      {
+        "id": "take_it_slow",
+        "label": "顺其自然，先享受当下，不急着替三年后做承诺",
+        "lean": { "others": 1, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "delta": { "mood": 5, "bonds": 4, "ability": 1 },
+            "addTags": ["in_relationship"],
+            "log": "少了沉重的未来拷问，你们反而相处得很松弛，一起把大学最后两年过得热气腾腾。"
+          },
+          {
+            "weight": 40,
+            "delta": { "mood": 1, "bonds": -1, "ability": 2 },
+            "log": "彼此都默契地留了退路，毕业照拍完后，这段关系也安静地停在了校园里。"
+          }
+        ]
       }
     ]
   },
@@ -341,6 +359,39 @@
             },
             "setTrack": "small_town",
             "log": "公考差了两名，你先回到{hometown}周边落脚工作，日子比想象中慢半拍。"
+          }
+        ]
+      },
+      {
+        "id": "go_overseas",
+        "label": "申请海外留学与异国就业，去更远的地方闯一闯",
+        "requires": {
+          "stat": {
+            "wealth": { "min": 40 },
+            "ability": { "min": 48 }
+          }
+        },
+        "requiresHint": "需要家庭具备一定积蓄底盘（≥40）且个人能力达标（≥48）",
+        "lean": {
+          "away": 3,
+          "risk": 2,
+          "ideal": 2
+        },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "ability": 0.6 },
+            "delta": { "ability": 7, "wealth": -6, "bonds": -4, "mood": 4 },
+            "addTags": ["left_hometown", "went_overseas", "ever_overseas"],
+            "setTrack": "overseas",
+            "log": "办妥签证拖着两只大箱子走出异国机场那天，你知道身后没有现成的熟人网络，一切都要靠自己开荒。"
+          },
+          {
+            "weight": 40,
+            "delta": { "ability": 5, "wealth": -8, "bonds": -5, "mood": -2 },
+            "addTags": ["left_hometown", "went_overseas", "ever_overseas"],
+            "setTrack": "overseas",
+            "log": "语言、租房与文化隔阂在头半年集中涌来，好在你咬牙适应了节奏，拿到了留下来工作的机会。"
           }
         ]
       }
@@ -497,6 +548,227 @@
             "weight": 35,
             "delta": { "health": 2, "mood": -2 },
             "log": "暑假过得很舒服，只是开学看到同学晒出大城市实习证明时，心里还是微微发紧。"
+          }
+        ]
+      },
+      {
+        "id": "remote_or_lab",
+        "label": "争取校内实验室或远程项目，省下房租也能攒作品",
+        "lean": { "risk": -1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "ability": 5, "wealth": 1, "mood": 2 },
+            "log": "你跟着学长把一个真实项目从头跑通，没花冤枉钱，简历上也多了扎实内容。"
+          },
+          {
+            "weight": 35,
+            "delta": { "ability": 2, "mood": -1 },
+            "log": "远程沟通效率比想象中低，好在至少没亏钱，还多出时间考了一张基础证书。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "study_club_contest",
+    "kind": "dilemma",
+    "when": {
+      "age": [19, 21],
+      "stages": ["study"]
+    },
+    "weight": 65,
+    "topicId": "major_choice",
+    "title": "大二的精力分配",
+    "body": "新学期同时有三个机会摆在面前：竞选社团负责人、组队打高含金量学科竞赛，或者一门心思冲高绩点保研。",
+    "choices": [
+      {
+        "id": "join_contest",
+        "label": "组队冲学科竞赛，拿一个硬核奖项",
+        "lean": { "risk": 1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "ability": 7, "mood": 4, "health": -2, "bonds": 2 },
+            "log": "熬了三个通宵交出的方案拿了省级奖，队友成了你毕业后依然常联系的朋友。"
+          },
+          {
+            "weight": 40,
+            "delta": { "ability": 3, "mood": -3, "health": -2 },
+            "log": "复赛止步没拿到奖牌，但那段高强度拆解问题的经历，让你比同龄人早熟了一截。"
+          }
+        ]
+      },
+      {
+        "id": "lead_club",
+        "label": "竞选社团负责人，多练组织与打交道",
+        "lean": { "others": 2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": { "bonds": 0.4 },
+            "delta": { "bonds": 7, "mood": 4, "ability": 2 },
+            "log": "拉赞助、排场地的琐碎事把你练得很利索，认识了一群不同院系的靠谱伙伴。"
+          },
+          {
+            "weight": 35,
+            "delta": { "bonds": 2, "mood": -2, "ability": -1 },
+            "log": "活动办得很热闹，期末周打开专业课本时，你才发现落下的课得靠通宵补。"
+          }
+        ]
+      },
+      {
+        "id": "grind_gpa",
+        "label": "推掉杂事，稳稳把绩点拉到专业前列",
+        "lean": { "risk": -2, "others": -1 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "ability": 6, "wealth": 2, "mood": 1, "bonds": -2 },
+            "log": "你成了图书馆闭馆前最后一批离开的人，年底顺手拿到了国家励志或学业奖学金。"
+          },
+          {
+            "weight": 30,
+            "delta": { "ability": 3, "mood": -3, "health": -2 },
+            "log": "绩点只差零点零几没够到保研线，看着成绩单你才意识到竞争远比想象中激烈。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "study_dorm_boundary",
+    "kind": "dilemma",
+    "when": {
+      "age": [19, 21],
+      "stages": ["study"]
+    },
+    "weight": 55,
+    "topicId": "campus_love",
+    "title": "凌晨一点的宿舍灯",
+    "body": "室友连续两周凌晨打游戏开麦，你戴着耳塞还是睡不着。好好聊过一次，过了两天又恢复原样。",
+    "choices": [
+      {
+        "id": "direct_talk",
+        "label": "召开宿舍会议，把熄灯和静音规矩摊开定死",
+        "lean": { "risk": 1, "others": -1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "bonds": 0.3 },
+            "delta": { "health": 4, "mood": 3, "bonds": 1 },
+            "log": "气氛尴尬了一晚，但第二天大家默契地买来了静音鼠标和遮光帘，日子清净了。"
+          },
+          {
+            "weight": 40,
+            "delta": { "health": 2, "bonds": -4, "mood": -2 },
+            "log": "对方嘴上答应了，从此在宿舍里基本不再和你搭话，但你至少能睡个整觉了。"
+          }
+        ]
+      },
+      {
+        "id": "apply_move",
+        "label": "找辅导员申请调换宿舍，不陷入无谓内耗",
+        "lean": { "away": 1, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "delta": { "health": 5, "mood": 4, "ability": 2 },
+            "log": "搬进考研作息一致的新寝室后，你第一次明白换环境比硬改变别人省力得多。"
+          },
+          {
+            "weight": 35,
+            "delta": { "health": 2, "mood": -1, "bonds": -1 },
+            "log": "等了半个学期才排到空床位，搬行李那天手脚发酸，但关上门那一刻彻底松了口气。"
+          }
+        ]
+      },
+      {
+        "id": "rent_outside",
+        "label": "咬牙在学校旁合租一间小单间",
+        "requires": { "stat": { "wealth": { "min": 32 } } },
+        "requiresHint": "需要一定生活费余量（物质 ≥ 32）才能校外租房",
+        "lean": { "away": 1, "others": -2 },
+        "outcomes": [
+          {
+            "weight": 75,
+            "delta": { "health": 6, "mood": 5, "ability": 3, "wealth": -5 },
+            "log": "每个月多出一笔房租，但换来完全属于自己的安静夜晚，效率和睡眠都回来了。"
+          },
+          {
+            "weight": 25,
+            "delta": { "health": 3, "wealth": -6, "mood": -1 },
+            "log": "老小区隔音一般，冬天暖气也不足，不过至少不用再迁就别人的作息表。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "study_slump",
+    "kind": "dilemma",
+    "when": {
+      "age": [20, 21],
+      "stages": ["study"]
+    },
+    "weight": 55,
+    "topicId": "kaoyan_or_job",
+    "title": "大三的突然失速",
+    "body": "几门核心专业课难度骤增，期中成绩跌出预期。看着朋友圈里有人保研、有人发论文，你突然对未来发了慌。",
+    "choices": [
+      {
+        "id": "rebuild_basics",
+        "label": "关掉朋友圈，老老实实从头补课和刷题",
+        "lean": { "risk": -1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 65,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "ability": 6, "mood": 3, "health": -2 },
+            "log": "把手机调成黑白屏熬过两个月，期末成绩稳稳拉回中上游，慌乱感也退了下去。"
+          },
+          {
+            "weight": 35,
+            "delta": { "ability": 3, "mood": -2, "health": -2 },
+            "log": "成绩勉强及格，但你开始接受自己不是学霸，转而寻找更适合发挥的长板。"
+          }
+        ]
+      },
+      {
+        "id": "pivot_portfolio",
+        "label": "不再死磕分数，把精力转向实战作品集",
+        "lean": { "risk": 2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "ability": 6, "mood": 4, "wealth": 2 },
+            "log": "你做出两个能实际运行的小作品挂在网上，意外收到了学长内推面试的私信。"
+          },
+          {
+            "weight": 40,
+            "delta": { "ability": 2, "mood": -3 },
+            "log": "作品集只做了半成品，专业课也擦边过线，你意识到光有想法还缺执行节奏。"
+          }
+        ]
+      },
+      {
+        "id": "talk_to_mentor",
+        "label": "找信任的老师或学长深聊一次，重新排计划",
+        "lean": { "others": 2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 75,
+            "delta": { "mood": 6, "bonds": 4, "ability": 3 },
+            "log": "聊完才发现原来大家都在各自焦虑，你划掉了不切实际的目标，脚步重新稳了下来。"
+          },
+          {
+            "weight": 25,
+            "delta": { "mood": 2, "bonds": 2 },
+            "log": "前辈也没给你标准答案，但听完他当年走过的弯路，你心里没那么紧绷了。"
           }
         ]
       }

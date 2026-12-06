@@ -3,21 +3,36 @@ import type { SourceRef } from '@/engine/types';
 interface SourceCardProps {
   source: SourceRef;
   index?: number;
+  highlighted?: boolean;
 }
 
-export function SourceCard({ source, index }: SourceCardProps) {
+function cleanQuestionTitle(title: string): string {
+  return title.replace(/\s*-\s*知乎\s*$/, '').trim();
+}
+
+export function SourceCard({
+  source,
+  index,
+  highlighted = false,
+}: SourceCardProps) {
   return (
-    <div className="rounded-lg border border-blue-100 bg-blue-50/40 p-3.5 text-sm">
+    <div
+      className={`rounded-xl border p-3.5 text-sm transition-all duration-500 ${
+        highlighted
+          ? 'border-[#1772f6] bg-blue-50/80 ring-2 ring-[#1772f6]/25'
+          : 'border-blue-100 bg-blue-50/40'
+      }`}
+    >
       <div className="mb-1.5 flex items-start justify-between gap-2">
         <div className="font-medium text-stone-900">
           {index !== undefined && (
-            <span className="mr-1.5 inline-flex h-4 w-4 items-center justify-center rounded bg-[#1772f6] text-[10px] font-semibold text-white">
+            <span className="mr-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded bg-[#1772f6] px-1 text-[10px] font-semibold text-white">
               {index}
             </span>
           )}
-          {source.questionTitle}
+          {cleanQuestionTitle(source.questionTitle)}
         </div>
-        <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] text-[#1772f6] border border-blue-100 tabular-nums">
+        <span className="shrink-0 rounded-full border border-blue-100 bg-white px-2 py-0.5 text-[11px] text-[#1772f6] tabular-nums">
           {source.voteUpCount} 赞同
         </span>
       </div>

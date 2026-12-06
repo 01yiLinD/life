@@ -1,0 +1,341 @@
+[
+  {
+    "id": "visit_parents",
+    "label": "陪父母吃顿家常饭",
+    "subtitle": "抽空回趟家或多通几次长电话，听他们聊聊近况",
+    "category": "family",
+    "visibleWhen": {
+      "age": [18, 54],
+      "tagsNone": ["parent_gone"]
+    },
+    "cooldownYears": 2,
+    "lean": { "others": 2, "away": -1 },
+    "outcomes": [
+      {
+        "when": { "tagsAll": ["left_hometown"] },
+        "weight": 55,
+        "delta": { "bonds": 5, "mood": 3, "wealth": -1 },
+        "addTags": ["cherished_parents"],
+        "log": "买票赶回{hometown}待了两天。父母嘴上嫌你乱花路费，却一早去菜市场买齐了你爱吃的菜，你第一次注意到他们倒水时手慢了一点。",
+        "kanshanComment": "离家远了之后，见一面是按次数倒着数的。这趟回去很值。"
+      },
+      {
+        "weight": 50,
+        "delta": { "bonds": 4, "mood": 2 },
+        "addTags": ["cherished_parents"],
+        "log": "周末拎着水果回家坐了一下午，顺手帮家里调好了手机字号、换了玄关那盏发暗的灯。",
+        "kanshanComment": "父母要的其实不多，你在沙发上坐一会儿，他们心里就踏实半年。"
+      },
+      {
+        "weight": 30,
+        "delta": { "bonds": 3, "mood": -1 },
+        "log": "饭桌上免不了又被念叨几句工作和生活节奏，你忍住没顶嘴，洗完碗还是陪他们看完了整集电视剧。",
+        "kanshanComment": "能忍住不拌嘴，说明你真的长成大人了。"
+      }
+    ]
+  },
+  {
+    "id": "parents_checkup",
+    "label": "带父母做全面体检",
+    "subtitle": "趁还来得及，盯着长辈把身体隐患排查一遍",
+    "category": "family",
+    "visibleWhen": {
+      "age": [29, 55],
+      "tagsNone": ["parent_gone"]
+    },
+    "requires": {
+      "stat": { "wealth": { "min": 28 } }
+    },
+    "requiresHint": "手头尚紧，需先稳住日常结余",
+    "cooldownYears": 4,
+    "lean": { "others": 2, "risk": -1 },
+    "outcomes": [
+      {
+        "weight": 65,
+        "delta": { "bonds": 5, "mood": 3, "wealth": -3 },
+        "addTags": ["cherished_parents"],
+        "log": "软磨硬泡劝动总说「自己没毛病」的父母去医院查了一遍，早早把两项慢病小指标管住了，一家人都松了口气。",
+        "kanshanComment": "中年人最大的福气，就是父母的体检单上没有吓人的字眼。"
+      },
+      {
+        "weight": 35,
+        "delta": { "bonds": 4, "mood": 1, "wealth": -2 },
+        "addTags": ["cherished_parents"],
+        "log": "陪着跑了一整天科室，听医生细细叮嘱饮食忌口，回家把药盒按早晚贴上标签才放心。",
+        "kanshanComment": "小时候他们牵着你挂号，现在换你拿着单子在走廊前面带路了。"
+      }
+    ]
+  },
+  {
+    "id": "family_outing",
+    "label": "带伴侣家人出门散心",
+    "subtitle": "把工作群静音一天，陪身边最亲近的人去吹吹风",
+    "category": "family",
+    "visibleWhen": {
+      "tagsAny": ["married", "has_kid"]
+    },
+    "requires": {
+      "stat": { "wealth": { "min": 20 } }
+    },
+    "requiresHint": "手头吃紧，先顾好眼下开销",
+    "cooldownYears": 2,
+    "lean": { "others": 2 },
+    "outcomes": [
+      {
+        "weight": 60,
+        "delta": { "bonds": 5, "mood": 4, "wealth": -2 },
+        "log": "关掉消息提醒，带着家里人去郊外待了一整天。返程时后座传来均匀的呼吸声，后视镜里的晚霞很安静。",
+        "kanshanComment": "日子再忙，也得留几天这种「什么正事都没干」的周末。"
+      },
+      {
+        "weight": 40,
+        "delta": { "bonds": 4, "mood": 2, "wealth": -1 },
+        "log": "半路遇上堵车改了计划，干脆在路边小镇找了家热气腾腾的馆子，一家人边吃边聊反而比去景点更尽兴。",
+        "kanshanComment": "去哪儿其实没那么要紧，要紧的是车里坐着谁。"
+      }
+    ]
+  },
+  {
+    "id": "meet_old_friends",
+    "label": "约老朋友出来小聚",
+    "subtitle": "联系那个很久没见、但一直留在通讯录里的人",
+    "category": "family",
+    "visibleWhen": {
+      "age": [20, 60]
+    },
+    "cooldownYears": 3,
+    "lean": { "others": 1 },
+    "outcomes": [
+      {
+        "weight": 65,
+        "delta": { "bonds": 4, "mood": 3, "wealth": -1 },
+        "log": "和许久未见的老友在小馆子坐到打烊。大家都没活成二十岁时吹牛的样子，但碰杯那一刻还是当年的默契。",
+        "kanshanComment": "能在你面前卸下近况滤镜的人，留一个算一个。"
+      },
+      {
+        "weight": 35,
+        "delta": { "bonds": 3, "mood": 1, "wealth": -1 },
+        "log": "好不容易凑出时间吃顿饭，席间各自回了几个消息，聊起这些年的起伏，散场时在地铁口挥了挥手。",
+        "kanshanComment": "成年人的友谊不用天天浇水，确认彼此还在好好生活就够了。"
+      }
+    ]
+  },
+  {
+    "id": "budget_wander",
+    "label": "买张慢车票去穷游",
+    "subtitle": "趁年轻背包去陌生的城市走走，花不了多少积蓄",
+    "category": "explore",
+    "visibleWhen": {
+      "age": [18, 29]
+    },
+    "requires": {
+      "stat": { "wealth": { "min": 15 } }
+    },
+    "requiresHint": "需要先留足眼下的基本生活费",
+    "cooldownYears": 2,
+    "lean": { "away": 2, "ideal": 2 },
+    "outcomes": [
+      {
+        "weight": 65,
+        "delta": { "mood": 5, "health": 2, "wealth": -2 },
+        "addTags": ["traveled_far"],
+        "log": "坐绿皮车去了趟没去过的城市，住青旅床位、早起钻进当地菜市场吃早点，回来时胸口堵着的闷气散了个干净。",
+        "kanshanComment": "二十多岁穷游看到的月亮，到了五十岁还会记起来。"
+      },
+      {
+        "weight": 35,
+        "delta": { "mood": 3, "ability": 1, "wealth": -2 },
+        "log": "路上赶上连绵阴雨，原定的地方没去成几个，在陌生车站屋檐下看了一下午人来人往，心倒静下来了。",
+        "kanshanComment": "出门走走本来就不是为了打卡，换口空气就算回本。"
+      }
+    ]
+  },
+  {
+    "id": "distant_travel",
+    "label": "攒下假期去远方旅行",
+    "subtitle": "暂时离开熟悉的轨道，去山海或远城换一种空气",
+    "category": "explore",
+    "visibleWhen": {
+      "age": [25, 60]
+    },
+    "requires": {
+      "stat": { "wealth": { "min": 36 } }
+    },
+    "requiresHint": "需要积蓄稍微宽裕些才能从容远行",
+    "cooldownYears": 3,
+    "lean": { "away": 2, "ideal": 2, "risk": 1 },
+    "outcomes": [
+      {
+        "weight": 55,
+        "delta": { "mood": 7, "health": 3, "wealth": -4 },
+        "addTags": ["traveled_far"],
+        "log": "把攒下的假期连起来去了趟远方。站在开阔的山海与长风面前，过去一年困住你的得失忽然缩得很小。",
+        "kanshanComment": "世界很大这件事，光在手机里刷没用，得亲自把脚踩在别的土地上才信。"
+      },
+      {
+        "when": { "tagsAny": ["married", "cherished_parents"] },
+        "weight": 30,
+        "delta": { "mood": 5, "bonds": 5, "wealth": -5 },
+        "addTags": ["traveled_far"],
+        "log": "带着重要的人一起出了趟远门。看着他们在陌生风景前认真拍照的样子，你觉得平时省吃俭用攒下的底气有了着落。",
+        "kanshanComment": "共同攒下一段离开日常的记忆，比买什么礼物都耐放。"
+      },
+      {
+        "weight": 25,
+        "delta": { "mood": 4, "health": -1, "wealth": -4 },
+        "log": "舟车劳顿加上换了水土，回来缓了两天才倒回日常作息，但相册里多了几张每次翻到都会嘴角上扬的照片。",
+        "kanshanComment": "身体累一点，脑子轻一点，这笔交换划算。"
+      }
+    ]
+  },
+  {
+    "id": "steady_saving",
+    "label": "稳健储蓄与定投配置",
+    "subtitle": "梳理账目、砍掉冲动消费，慢慢垫厚财务安全感",
+    "category": "wealth",
+    "visibleWhen": {
+      "age": [22, 60]
+    },
+    "requires": {
+      "stat": { "wealth": { "min": 22 } }
+    },
+    "requiresHint": "眼下收支刚够维持，尚无余粮打理",
+    "cooldownYears": 3,
+    "lean": { "risk": -2, "ideal": -1 },
+    "outcomes": [
+      {
+        "weight": 68,
+        "weightBy": { "ability": 0.25 },
+        "delta": { "wealth": 4, "mood": 1 },
+        "addTags": ["steady_saver"],
+        "log": "把结余按比例放进稳健配置里，关掉了几个诱导消费的软件。年底盘点时，手里的底气肉眼可见地厚了一层。",
+        "kanshanComment": "慢慢变富听着不性感，但在风暴来的时候最管用。"
+      },
+      {
+        "weight": 32,
+        "delta": { "wealth": 2, "mood": 1 },
+        "addTags": ["steady_saver"],
+        "log": "利率和行情都温吞如水，没赚到什么惊喜，但整整齐齐的账本让你夜里睡得很踏实。",
+        "kanshanComment": "守住本金不折腾，本身就已经跑赢很多人了。"
+      }
+    ]
+  },
+  {
+    "id": "bold_invest",
+    "label": "拿出余钱尝试进取投资",
+    "subtitle": "承担一定波动去搏更高回报，结果取决于眼光与周期",
+    "category": "wealth",
+    "visibleWhen": {
+      "age": [23, 56]
+    },
+    "requires": {
+      "stat": { "wealth": { "min": 42 } }
+    },
+    "requiresHint": "至少达到「小有积蓄」再触碰高波动投资",
+    "cooldownYears": 3,
+    "lean": { "risk": 3, "ideal": -2 },
+    "outcomes": [
+      {
+        "weight": 32,
+        "weightBy": { "ability": 0.45 },
+        "delta": { "wealth": 8, "mood": 3 },
+        "log": "认真研究了一轮标的没去追高，赶上顺风周期后克制地分批落袋，给自己的财务底盘狠狠添了一块砖。",
+        "kanshanComment": "最难的不是看准，是赚到预期的时候居然真忍住了没贪。"
+      },
+      {
+        "weight": 38,
+        "delta": { "wealth": 2, "mood": -2, "health": -1 },
+        "log": "行情起起落落，大半年里闲下来就忍不住看走势，心神耗了不少，最终只收回来一点微薄收益。",
+        "kanshanComment": "盯盘耗掉的那点睡眠，折算下来其实挺贵的。"
+      },
+      {
+        "weight": 30,
+        "delta": { "wealth": -6, "mood": -4 },
+        "log": "高估了自己的判断，买在热闹处后遇上连续回撤，割肉离场交了一笔扎心的学费，好在没伤及生活根本。",
+        "kanshanComment": "市场专治各种自信。用余钱交学费，总好过押上身家。"
+      }
+    ]
+  },
+  {
+    "id": "skill_recharge",
+    "label": "业余充电打磨手艺",
+    "subtitle": "利用晚间或周末系统学一项新本事，攒自己的底牌",
+    "category": "self",
+    "visibleWhen": {
+      "age": [18, 46]
+    },
+    "requires": {
+      "stat": { "health": { "min": 32 } }
+    },
+    "requiresHint": "身体太疲惫时不宜再透支精力",
+    "cooldownYears": 2,
+    "lean": { "ideal": 1, "risk": 1 },
+    "outcomes": [
+      {
+        "weight": 65,
+        "weightBy": { "ability": 0.3 },
+        "delta": { "ability": 5, "mood": 1, "health": -2 },
+        "log": "把零碎的刷手机时间抠出来啃完了几块硬骨头，攒出一份随时能拿出手的能力底子，虽然累但心里不慌了。",
+        "kanshanComment": "工牌是公司借你的，长在自己身上的本事才是谁也收不走的。"
+      },
+      {
+        "weight": 35,
+        "delta": { "ability": 3, "mood": -1, "wealth": -1 },
+        "log": "报的资料和练习断断续续推进了大半，没有立竿见影的奇效，但看行业和问题的眼光清楚了不少。",
+        "kanshanComment": "学的东西很少当年就开花，别急，种子先埋下。"
+      }
+    ]
+  },
+  {
+    "id": "workout_recuperate",
+    "label": "规律运动与作息调理",
+    "subtitle": "早睡、慢跑、按时吃饭，把透支的身体底盘拉回来",
+    "category": "self",
+    "visibleWhen": {
+      "age": [19, 60]
+    },
+    "cooldownYears": 2,
+    "lean": { "risk": -1 },
+    "outcomes": [
+      {
+        "weight": 65,
+        "delta": { "health": 6, "mood": 3, "wealth": -1 },
+        "removeTags": ["overworked"],
+        "log": "把宵夜和熬夜戒掉大半，每周固定出门流三次汗。几个月后爬楼梯不再喘了，清晨醒来脑子也亮堂许多。",
+        "kanshanComment": "身体是最诚实的合伙人，你对它好三个月，它立刻给你好脸色。"
+      },
+      {
+        "weight": 35,
+        "delta": { "health": 4, "mood": 1 },
+        "removeTags": ["overworked"],
+        "log": "没追求高强度训练，只是坚持每天走路上班或饭后快走半小时，换季时身边人感冒一圈，你安然无恙。",
+        "kanshanComment": "能把早睡和散步坚持下来，就已经赢过大多数嘴上养生的人了。"
+      }
+    ]
+  },
+  {
+    "id": "quiet_hobby",
+    "label": "拾起一件无用的小爱好",
+    "subtitle": "做饭、养花、阅读或拍照，留一块不讲KPI的自留地",
+    "category": "self",
+    "visibleWhen": {
+      "age": [18, 60]
+    },
+    "cooldownYears": 2,
+    "lean": { "ideal": 2 },
+    "outcomes": [
+      {
+        "weight": 65,
+        "delta": { "mood": 5, "health": 1 },
+        "log": "周末不再报复性熬夜，开始认真研究几道家常菜、翻闲书、给窗台绿植换盆，屋子里渐渐有了笃定的生活气。",
+        "kanshanComment": "人总得有一两件「不为挣钱也不为晋升」的事，灵魂才不会干巴。"
+      },
+      {
+        "weight": 35,
+        "delta": { "mood": 3, "wealth": -1 },
+        "log": "兴冲冲置办了一套入门小工具，手艺还不算精，但专心捣鼓的那两个小时里，脑子里什么杂念都没有。",
+        "kanshanComment": "哪怕只是三分钟热度，那三分钟的快乐也是真金白银的。"
+      }
+    ]
+  }
+]
