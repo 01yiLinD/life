@@ -3,165 +3,381 @@
     "id": "early_career_civil_desk",
     "kind": "dilemma",
     "when": {
-      "age": [
-        24,
-        29
-      ],
-      "stages": [
-        "early_career"
-      ],
-      "tracks": [
-        "civil_service"
-      ]
+      "age": [23, 27],
+      "stages": ["early_career"],
+      "tracks": ["civil_service"]
     },
-    "weight": 65,
+    "weight": 78,
     "topicId": "stay_or_return",
-    "title": "基层窗口轮岗",
-    "body": "单位安排年轻干部轮岗：去基层窗口每天直面群众，或者留在综合办公室继续写材料。两边都算历练。",
+    "title": "基层驻点与综合办笔杆子",
+    "body": "试用期刚满，组织科征求年轻干部轮岗意向：可以报名下沉街道与乡镇窗口直面群众琐事，也可以留机关综合办跟着熬夜写材料，或者申请去清净的业务统计岗。",
     "choices": [
       {
         "id": "go_frontline",
-        "label": "主动报名去基层窗口历练一年",
-        "lean": {
-          "risk": 1,
-          "others": 2,
-          "ideal": 1
-        },
+        "label": "主动报名下沉基层窗口与驻点，先攒一身泥土气",
+        "lean": { "risk": 1, "others": 2, "ideal": 1 },
         "outcomes": [
           {
-            "weight": 65,
-            "weightBy": {
-              "bonds": 0.4
-            },
-            "delta": {
-              "ability": 4,
-              "bonds": 5,
-              "mood": 2,
-              "health": -2
-            },
-            "log": "在窗口帮老人办完业务听到那句谢谢时，你第一次觉得手里的工作落到了实处。"
+            "weight": 54,
+            "weightBy": { "bonds": 0.4, "health": 0.2 },
+            "delta": { "ability": 5, "bonds": 6, "mood": 3, "health": -2 },
+            "cashDeltaWan": 1.2,
+            "addTags": ["civil_grassroots"],
+            "log": "调解邻里漏水、帮独居老人办低保，一年跑下来皮肤晒黑了一圈，但考核表上拿到了实打实的优秀等次。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "ability": 2,
-              "mood": -4,
-              "health": -2
-            },
-            "log": "一连几周被情绪激动的办事人指着鼻子抱怨，下班坐上公交车你一句话都不想说。"
+            "weight": 26,
+            "delta": { "ability": 3, "bonds": 3, "mood": -1, "health": -2 },
+            "addTags": ["civil_grassroots"],
+            "log": "基层杂事千头万绪，周末常要配合网格巡查，好在和街坊混熟之后做事顺畅了不少。"
+          },
+          {
+            "weight": 20,
+            "delta": { "ability": 1, "mood": -5, "health": -4, "bonds": -2 },
+            "log": "遇上几起历史遗留投诉被情绪激动的办事人围着追问，你缺乏经验应对失据，被通报批评后整月失眠。"
           }
         ]
       },
       {
         "id": "stay_office",
-        "label": "留在综合办打磨材料与流程",
-        "lean": {
-          "risk": -1,
-          "ideal": -1
-        },
+        "label": "留在机关综合办熬材料，在领导眼皮底下练硬笔头",
+        "lean": { "risk": 0, "ideal": -1 },
         "outcomes": [
           {
-            "weight": 65,
-            "weightBy": {
-              "ability": 0.4
-            },
-            "delta": {
-              "ability": 4,
-              "wealth": 1,
-              "mood": 1
-            },
-            "log": "你把公文和汇报口径练得很熟，领导开会时开始习惯先问你的意见。"
+            "weight": 50,
+            "weightBy": { "ability": 0.45 },
+            "delta": { "ability": 6, "wealth": 2, "mood": 2, "health": -4 },
+            "addTags": ["civil_pen", "overworked"],
+            "log": "你把汇报提纲和调研报告打磨得滴水不漏，分管领导开会渐渐点名要你随行记录，只是夜里十点机关大楼常剩你一盏灯。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -3,
-              "health": -2
-            },
-            "log": "一稿改八遍成了常态，年底看着满屏的文件夹，偶尔会怀疑自己究竟产出了什么。"
+            "weight": 30,
+            "delta": { "ability": 3, "mood": -2, "health": -3 },
+            "addTags": ["civil_pen"],
+            "log": "一稿改八遍成了家常便饭，文字功底扎实了不少，但颈椎和睡眠也早早亮起了黄灯。"
+          },
+          {
+            "weight": 20,
+            "delta": { "mood": -5, "health": -4, "bonds": -2 },
+            "addTags": ["overworked"],
+            "log": "赶急件连轴转了三天，却在关键数据口径上出了笔误，在全处例会上做了检讨，心里憋闷了很久。"
+          }
+        ]
+      },
+      {
+        "id": "pick_quiet_archive",
+        "label": "选业务单一的档案统计岗，守住准点下班的生活节奏",
+        "lean": { "risk": -2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 62,
+            "delta": { "health": 3, "mood": 4, "bonds": 3, "ability": -1 },
+            "log": "五点半准时关电脑去逛菜市场，同事关系简单温和，你把体制内最珍贵的安稳感握在了手里。"
+          },
+          {
+            "weight": 38,
+            "delta": { "mood": -3, "ability": -2, "wealth": -1 },
+            "log": "清闲归清闲，看到同期进单位的年轻人陆续进了重点专班名单，你看着一成不变的报表偶尔也会心慌。"
           }
         ]
       }
     ]
   },
   {
-    "id": "thirties_civil_transfer",
+    "id": "early_career_civil_secondment",
     "kind": "dilemma",
     "when": {
-      "age": [
-        30,
-        37
-      ],
-      "stages": [
-        "thirties"
-      ],
-      "tracks": [
-        "civil_service"
-      ]
+      "age": [25, 29],
+      "stages": ["early_career"],
+      "tracks": ["civil_service"]
     },
-    "weight": 65,
-    "topicId": "stay_or_return",
-    "title": "离家更近的调动机会",
-    "body": "系统内有个新岗位通勤能省下一半时间，方便照顾家里，但日常事务琐碎得多，晋升空间也更窄。",
+    "weight": 72,
+    "topicId": "quit_or_hop",
+    "title": "上级部门的一纸借调函",
+    "body": "上级机关专项办发来借调商请函，点名想抽调年轻骨干去干一年。老前辈私下提醒你：借调干得好能开眼界甚至留用，干不好就是“两头不靠”的免费劳力。",
     "choices": [
       {
-        "id": "apply_transfer",
-        "label": "申请调动，把通勤时间还给生活",
-        "lean": {
-          "others": 2,
-          "risk": -1
-        },
+        "id": "accept_secondment",
+        "label": "接下借调去上级机关见世面，搏一把遴选留用机会",
+        "lean": { "risk": 2, "away": 1, "ideal": 1 },
         "outcomes": [
           {
-            "weight": 70,
-            "delta": {
-              "bonds": 5,
-              "health": 4,
-              "mood": 3,
-              "ability": -1
-            },
-            "log": "每天多出一个多小时在家吃晚饭，人没那么紧绷了，虽偶有杂事也还扛得住。"
+            "weight": 48,
+            "weightBy": { "ability": 0.45, "bonds": 0.25 },
+            "delta": { "ability": 6, "wealth": 3, "mood": 4, "health": -3 },
+            "cashDeltaWan": 2.5,
+            "addTags": ["civil_pen"],
+            "log": "你在专项办扛下了几场跨部门协调硬仗，期满后顺利通过公开遴选留在了更高平台，视野豁然开朗。"
           },
           {
             "weight": 30,
-            "delta": {
-              "bonds": 2,
-              "mood": -3,
-              "health": 1
-            },
-            "log": "确实离家近了，但新科室人际微妙、杂活缠身，你花了大半年才适应过来。"
+            "delta": { "ability": 4, "bonds": 2, "health": -3, "mood": -1 },
+            "log": "上级编制卡得极严没能直接留用，但带着上级部门的嘉奖函回原单位后，领导对你的分量高看了一眼。"
+          },
+          {
+            "weight": 22,
+            "delta": { "ability": 1, "mood": -6, "bonds": -4, "health": -4 },
+            "addTags": ["overworked"],
+            "log": "借调一延再延干了快两年脏活累活，没留成不说，回原单位发现原来的岗位早已被新人顶替，处境颇为尴尬。"
           }
         ]
       },
       {
-        "id": "stay_current_post",
-        "label": "留在熟悉的业务口，再冲一冲职级",
-        "lean": {
-          "risk": 1,
-          "others": -1
-        },
+        "id": "stay_original_unit",
+        "label": "婉拒借调，踏踏实实守在原单位攒资历排队",
+        "lean": { "risk": -1, "others": 1 },
         "outcomes": [
           {
-            "weight": 55,
-            "weightBy": {
-              "ability": 0.4,
-              "bonds": 0.3
-            },
-            "delta": {
-              "wealth": 3,
-              "ability": 3,
-              "mood": 2,
-              "health": -2
-            },
-            "log": "留在熟悉的平台踩中了提拔节点，辛苦没白费，但接送家人的事还得靠家里多搭手。"
+            "weight": 64,
+            "delta": { "bonds": 4, "mood": 2, "health": 2, "ability": 1 },
+            "log": "处长很满意你“心定不浮躁”，把科室日常统筹交给你盯，你在原单位的根基扎得更稳了。"
           },
           {
-            "weight": 45,
-            "delta": {
-              "mood": -2,
-              "health": -2
-            },
-            "log": "职级排期又往后顺延了一轮，早高峰堵在高架上时，你偶尔会想起那个离家近的岗位。"
+            "weight": 36,
+            "delta": { "mood": -3, "ability": -1 },
+            "log": "日子按部就班，但看着借调回来的同事在业务会上侃侃而谈新政策，你多少觉得圈子窄了些。"
+          }
+        ]
+      },
+      {
+        "id": "short_term_support",
+        "label": "和原领导约好只支援三个月阶段攻坚，到期准时归队",
+        "lean": { "risk": 0, "others": 2 },
+        "outcomes": [
+          {
+            "weight": 58,
+            "weightBy": { "bonds": 0.4 },
+            "delta": { "ability": 4, "bonds": 4, "mood": 2, "health": -2 },
+            "log": "你把分寸拿捏得极稳，既帮上级救了急、攒了人脉，也没耽误原单位的年度考评。"
+          },
+          {
+            "weight": 42,
+            "delta": { "ability": 2, "health": -3, "mood": -2 },
+            "log": "两边工作在交接月叠在一起，你白天跑上级专班、晚上回原科室销账，好不容易才喘过气。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_civil_promotion_knot",
+    "kind": "milestone",
+    "when": {
+      "age": [32, 36],
+      "stages": ["thirties"],
+      "tracks": ["civil_service"]
+    },
+    "weight": 90,
+    "topicId": "stay_or_return",
+    "title": "三十五岁前的提拔台阶",
+    "body": "单位空出两个中层实职名额，竞争的同批人里有四个资历相仿。大家心里都清楚，在体制内过了三十五岁这班车，后面大概率就是按年限慢慢走职级了。",
+    "choices": [
+      {
+        "id": "compete_for_lead",
+        "label": "主动挑起年度最难的重点考核专项，全力冲这一步实职",
+        "lean": { "risk": 2, "ideal": 1, "others": -1 },
+        "outcomes": [
+          {
+            "when": { "tagsAny": ["civil_grassroots", "civil_pen"] },
+            "weight": 58,
+            "weightBy": { "ability": 0.45, "bonds": 0.35 },
+            "delta": { "ability": 5, "wealth": 5, "mood": 6, "health": -3 },
+            "cashDeltaWan": 4,
+            "addTags": ["civil_promoted"],
+            "log": "既有早年基层或综合办的硬底子，又把重点专项拿下了第一，公示栏贴出名字那天，你知道这几年的苦没白吃。"
+          },
+          {
+            "weight": 34,
+            "weightBy": { "ability": 0.4, "bonds": 0.3 },
+            "delta": { "ability": 4, "wealth": 4, "mood": 4, "health": -4 },
+            "cashDeltaWan": 3,
+            "addTags": ["civil_promoted", "overworked"],
+            "log": "民主测评和考察谈话一路涉险过关，肩上担子瞬间重了一倍，手机从此二十四小时不敢静音。"
+          },
+          {
+            "weight": 38,
+            "delta": { "mood": -7, "health": -4, "bonds": -2, "ability": 2 },
+            "log": "忙前忙后拼了一整年，最后名额按资排辈给了早进单位两年的老同志。看着公示名单，你在楼道里吹了很久的冷风。"
+          }
+        ]
+      },
+      {
+        "id": "step_aside_for_home",
+        "label": "不争实职风口，换去离家近、只走职级序列的清净科室",
+        "lean": { "risk": -2, "others": 2 },
+        "outcomes": [
+          {
+            "weight": 68,
+            "delta": { "bonds": 6, "health": 4, "mood": 4, "ability": -1 },
+            "log": "你主动退出了白热化竞争，如愿调去离家十五分钟的科室。少了一点头衔，每天傍晚却能稳稳接家人下班放学。"
+          },
+          {
+            "weight": 32,
+            "delta": { "bonds": 2, "mood": -3, "health": 1 },
+            "log": "虽然不用再熬夜迎检，但看着当年一起入职的同伴开始主持会议，心里偶尔还是会泛起一丝落差。"
+          }
+        ]
+      },
+      {
+        "id": "cross_dept_transfer",
+        "label": "跳出原单位论资排辈的泥潭，报名跨系统调任新设机构",
+        "lean": { "risk": 2, "away": 1, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 50,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "ability": 5, "wealth": 4, "mood": 4, "bonds": -2 },
+            "cashDeltaWan": 3,
+            "addTags": ["civil_promoted"],
+            "log": "新设机构缺熟手、人事包袱轻，你过去半年就挑起了业务大梁，顺利兑现了职级晋升。"
+          },
+          {
+            "weight": 50,
+            "delta": { "ability": 2, "mood": -4, "health": -3, "bonds": -3 },
+            "log": "新单位职责边界尚未理顺，人手少任务急，你花了整整一年才在新圈子里重新站稳脚跟。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_civil_redline",
+    "kind": "dilemma",
+    "when": {
+      "age": [30, 37],
+      "stages": ["thirties"],
+      "tracks": ["civil_service"]
+    },
+    "weight": 68,
+    "topicId": "stay_or_return",
+    "title": "饭桌上的招呼与审批红线",
+    "body": "一位帮过你家小忙的远房长辈组了个饭局，席间替一家材料不全的企业递话，希望你在经手的验收流程里“先签个字，后面再补手续”。",
+    "choices": [
+      {
+        "id": "strictly_by_book",
+        "label": "当场把政策红线摆在明面，宁可得罪熟人也绝不违规签字",
+        "lean": { "ideal": 3, "risk": -2, "others": -2 },
+        "outcomes": [
+          {
+            "weight": 72,
+            "delta": { "mood": 5, "health": 2, "bonds": -2, "ability": 2 },
+            "log": "长辈脸色挂不住冷落了你大半年；直到次年专项审计查出同类违规案例严肃追责，家里人才后怕地夸你清醒。"
+          },
+          {
+            "weight": 28,
+            "delta": { "mood": -1, "bonds": -5, "ability": 1 },
+            "log": "饭局不欢而散，亲戚间传了几句你“当了小官六亲不认”的闲话，但你每晚躺下都睡得心安理得。"
+          }
+        ]
+      },
+      {
+        "id": "guide_compliance",
+        "label": "拒收任何心意，但耐心列出合规补正清单，公事公办上会留痕",
+        "lean": { "ideal": 2, "others": 1, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 64,
+            "weightBy": { "ability": 0.35, "bonds": 0.3 },
+            "delta": { "ability": 4, "bonds": 3, "mood": 4 },
+            "log": "你既守死了程序底线，又帮对方指明了合法整改路径。事情办妥虽然慢了半个月，两边都挑不出半点毛病。"
+          },
+          {
+            "weight": 36,
+            "delta": { "ability": 2, "mood": -2, "health": -1 },
+            "log": "对方嫌补手续太折腾中途放弃了，你白费了一番口舌解释政策，好在全程按制度留了档。"
+          }
+        ]
+      },
+      {
+        "id": "vague_compromise",
+        "label": "碍于长辈情面口头答应缓一缓，默许对方先走简易通道",
+        "lean": { "risk": 3, "ideal": -3, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 35,
+            "delta": { "bonds": 2, "mood": -3, "health": -2 },
+            "log": "对方后来总算把材料补齐了，没出大事，但那几个月每次听到纪检巡察四个字你后背都会冒冷汗。"
+          },
+          {
+            "weight": 65,
+            "delta": { "wealth": -5, "mood": -10, "ability": -4, "health": -5 },
+            "cashDeltaWan": -6,
+            "removeTags": ["civil_promoted"],
+            "log": "半年后交叉抽检揪出了这笔程序瑕疵，你因审核把关不严背了处分、取消当年评优与绩效奖金，一记重锤敲醒了后半生。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_civil_reform",
+    "kind": "dilemma",
+    "when": {
+      "age": [38, 46],
+      "stages": ["midlife"],
+      "tracks": ["civil_service"]
+    },
+    "weight": 72,
+    "topicId": "midlife_layoff",
+    "title": "机构改革与分流安置",
+    "body": "新一轮机构改革方案落地，原部门职能整合拆分：一条路是去新组建的攻坚专班啃历史遗留难案，一条路是平调下属参公事业单位，也可以转评专业技术职称序列。",
+    "choices": [
+      {
+        "id": "take_tough_taskforce",
+        "label": "去新组建的重点专班挑大梁，在硬仗里稳住核心身位",
+        "lean": { "risk": 2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 52,
+            "weightBy": { "ability": 0.45 },
+            "delta": { "wealth": 5, "ability": 4, "mood": 4, "health": -4 },
+            "cashDeltaWan": 4.5,
+            "addTags": ["civil_promoted"],
+            "log": "人到中年你依然啃下了几块陈年硬骨头，改革定岗后顺理成章晋升了一级调研职级，津贴稳稳涨了一截。"
+          },
+          {
+            "weight": 48,
+            "delta": { "wealth": 1, "health": -6, "mood": -4 },
+            "addTags": ["overworked"],
+            "log": "专班协调阻力极大，四十多岁的身体连轴熬夜明显吃不消，好不容易结项后你主动申请调回常规岗喘口气。"
+          }
+        ]
+      },
+      {
+        "id": "move_to_affiliated",
+        "label": "顺势平调下属公益事业单位，把后半程重心收回家庭",
+        "lean": { "risk": -2, "others": 2 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "delta": { "health": 4, "bonds": 5, "mood": 4, "wealth": -1 },
+            "addTags": ["civil_second_line"],
+            "log": "新单位远离核心考核风暴眼，作息规律得像钟表。你把多出来的精力用来照顾老人孩子，气色肉眼可见地好起来。"
+          },
+          {
+            "weight": 30,
+            "delta": { "mood": -2, "wealth": -2, "bonds": 2 },
+            "addTags": ["civil_second_line"],
+            "log": "绩效奖金比原机关少了一小块，话语权也淡了，但再也不用半夜接紧急报送电话。"
+          }
+        ]
+      },
+      {
+        "id": "switch_tech_rank",
+        "label": "不挤行政独木桥，凭业务积累转走专业技术职称通道",
+        "lean": { "risk": 0, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 62,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "ability": 4, "wealth": 4, "mood": 5, "health": 1 },
+            "cashDeltaWan": 3.5,
+            "log": "你把十几年经手的业务案例整理成课题评上了副高职称，待遇看齐中层正职，还免去了复杂的人事周旋。"
+          },
+          {
+            "weight": 38,
+            "delta": { "ability": 2, "mood": -3, "health": -2 },
+            "log": "人到中年重新备考评审论文并不轻松，卡在名额线上第二年才补评通过。"
           }
         ]
       }
@@ -171,78 +387,140 @@
     "id": "midlife_civil_care",
     "kind": "dilemma",
     "when": {
-      "age": [
-        38,
-        49
-      ],
-      "stages": [
-        "midlife"
-      ],
-      "tracks": [
-        "civil_service"
-      ]
+      "age": [41, 49],
+      "stages": ["midlife"],
+      "tracks": ["civil_service"]
     },
     "weight": 65,
     "topicId": "parent_illness",
     "title": "请假条与陪诊单",
-    "body": "家里老人复查碰上单位专项检查，请假怕给科室添麻烦，不请又放心不下老人独自在医院排队。",
+    "body": "家里老人住院复查恰好撞上年度上级督查迎检周，请公休假怕给科室添乱，不请又放心不下老人独自在走廊排队。",
     "choices": [
       {
         "id": "take_leave_care",
-        "label": "坦诚向领导请假，提前交接好材料",
-        "lean": {
-          "others": 2,
-          "risk": 1
-        },
+        "label": "提前两晚把迎检台账理清移交，坦诚向领导请假陪护",
+        "lean": { "others": 2, "risk": 1 },
         "outcomes": [
           {
-            "weight": 70,
-            "weightBy": {
-              "bonds": 0.4
-            },
-            "delta": {
-              "bonds": 6,
-              "mood": 3,
-              "health": -1
-            },
-            "log": "你提前两晚把台账理清交给同事，领导爽快批了假，陪完老人心里踏实多了。"
+            "weight": 68,
+            "weightBy": { "bonds": 0.4 },
+            "delta": { "bonds": 6, "mood": 4, "health": -1 },
+            "log": "台账目录标得清清楚楚，领导爽快批了陪护假，同事也主动替你顶了现场答询，人情是平时一分分攒出来的。"
           },
           {
-            "weight": 30,
-            "delta": {
-              "bonds": 4,
-              "mood": -2,
-              "health": -2
-            },
-            "log": "人去了医院，手机却一直响个不停，回来后连着加了三天班才把欠账补齐。"
+            "weight": 32,
+            "delta": { "bonds": 4, "mood": -2, "health": -3 },
+            "log": "人在医院陪检，工作手机却响个不停，回来后连着补了三天总结材料才把进度追平。"
           }
         ]
       },
       {
         "id": "coordinate_family",
-        "label": "请亲属或专业陪诊先顶一天，忙完再补陪",
-        "lean": {
-          "risk": -1,
-          "ideal": -1
-        },
+        "label": "出钱请专业陪诊员与亲属先顶白天，下班再赶去医院守夜",
+        "lean": { "risk": -1, "ideal": -1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "wealth": -2,
-              "bonds": 2,
-              "mood": 1
-            },
-            "log": "花钱请了靠谱的陪诊员全程拍照同步，工作没耽误，周末你又回家做了顿热饭。"
+            "weight": 64,
+            "delta": { "wealth": -2, "bonds": 3, "mood": 1, "health": -2 },
+            "cashDeltaWan": -1.8,
+            "log": "专业陪诊员全程拍照同步检查单，迎检零失误过关，傍晚你拎着热粥赶到病房时老人正安心吃晚饭。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "wealth": -2,
-              "bonds": -2,
-              "mood": -3
-            },
-            "log": "老人在电话里嘴上说没事，挂完电话后你看着窗外，还是觉得亏欠了家里。"
+            "weight": 36,
+            "delta": { "wealth": -2, "bonds": -2, "mood": -3 },
+            "cashDeltaWan": -1.8,
+            "log": "老人在电话里嘴上说着不耽误你公家事，挂完电话后你看着满桌迎检卷宗，心里还是空落落的。"
+          }
+        ]
+      },
+      {
+        "id": "remote_hospital_hallway",
+        "label": "背着笔记本电脑去医院走廊边排队边改材料，两头硬扛",
+        "lean": { "risk": 1, "others": 1, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 45,
+            "delta": { "bonds": 4, "ability": 2, "health": -6, "mood": -2 },
+            "addTags": ["overworked"],
+            "log": "蹲在CT室门口用手机热点发完了最后一版汇总表，两边都没掉链子，只是回家倒在沙发上连手指都不想动。"
+          },
+          {
+            "weight": 55,
+            "delta": { "bonds": 1, "health": -8, "mood": -5 },
+            "addTags": ["overworked"],
+            "log": "两边分心导致叫号过号、材料也漏改了一处，一场重感冒紧跟着找上门，让你彻底明白人不能当铁打的使。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "late_civil_second_line",
+    "kind": "dilemma",
+    "when": {
+      "age": [52, 59],
+      "stages": ["late"],
+      "tracks": ["civil_service"]
+    },
+    "weight": 74,
+    "topicId": "retire_or_return",
+    "title": "退居二线的保温杯",
+    "body": "过了五十二岁，单位按惯例把一线审批与急难重担交棒给年轻中层。办公桌上清静了下来，你重新拥有了完整的晨昏与双休。",
+    "choices": [
+      {
+        "id": "mentor_juniors",
+        "label": "欣然退居二线，不抢功不添乱，专心带带刚进门的年轻人",
+        "lean": { "others": 2, "ideal": 1, "risk": -2 },
+        "outcomes": [
+          {
+            "weight": 76,
+            "delta": { "mood": 7, "bonds": 6, "health": 4 },
+            "addTags": ["civil_second_line"],
+            "log": "你把几十年摸透的流程暗礁写成小册子留给后辈，年轻人敬重你通透温和，临近退休的这几年舒展而体面。"
+          },
+          {
+            "weight": 24,
+            "delta": { "mood": 2, "health": 3, "bonds": 1 },
+            "addTags": ["civil_second_line"],
+            "log": "茶水泡开看报纸的日子很安逸，只是刚从忙碌中心退下来的头半年，偶尔会有种不被需要的失落。"
+          }
+        ]
+      },
+      {
+        "id": "finish_livelihood_project",
+        "label": "主动请缨盯完手头最后一项跨年民生改造工程，站好最后一班岗",
+        "lean": { "ideal": 3, "others": 2, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 62,
+            "weightBy": { "health": 0.4, "ability": 0.3 },
+            "delta": { "mood": 8, "ability": 3, "bonds": 4, "health": -3 },
+            "cashDeltaWan": 2.5,
+            "log": "老旧小区加装电梯和管网改造在你手里一户户跑通。竣工那天路过楼下树荫，你觉得这辈子这碗公家饭吃得踏实。"
+          },
+          {
+            "weight": 38,
+            "delta": { "mood": 1, "health": -6, "bonds": 2 },
+            "log": "跑工地盯验收耗了不少老骨头精力，血压一度飙高，好在工程平顺收尾，你也安心交出了接力棒。"
+          }
+        ]
+      },
+      {
+        "id": "community_mediation",
+        "label": "报名去街道公益政策咨询室轮值，用半生经验帮街坊顺气解难",
+        "lean": { "others": 3, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "delta": { "bonds": 7, "mood": 6, "health": 2 },
+            "addTags": ["civil_second_line"],
+            "log": "每周去坐两个半天，把生硬条文翻译成家常话帮邻里解疙瘩，还没正式退休就已经提前找到了晚年的生活支点。"
+          },
+          {
+            "weight": 30,
+            "delta": { "bonds": 3, "mood": 1, "health": -1 },
+            "addTags": ["civil_second_line"],
+            "log": "家长里短偶尔也磨嘴皮子，后来你学会了量力而行，把日子调到了最舒服的慢档。"
           }
         ]
       }

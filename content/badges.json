@@ -83,6 +83,58 @@
     }
   },
   {
+    "id": "ivory_tower_light",
+    "name": "桃李春风",
+    "description": "熬过青年科研冷板凳与非升即走大考，守住了三尺讲台与纯粹真问题",
+    "priority": 89,
+    "when": {
+      "tracks": ["academia"],
+      "tagsAll": ["tenure_secured"],
+      "stat": {
+        "mood": { "min": 56 }
+      }
+    }
+  },
+  {
+    "id": "pillar_of_service",
+    "name": "一方烟火守夜人",
+    "description": "在体制内既守住了清白红线，又踏踏实实办成了几件落到实处的民生小事",
+    "priority": 87,
+    "when": {
+      "tracks": ["civil_service"],
+      "tagsAny": ["civil_promoted", "civil_grassroots"],
+      "stat": {
+        "mood": { "min": 56 }
+      }
+    }
+  },
+  {
+    "id": "small_town_sage",
+    "name": "小城自在翁",
+    "description": "回乡发展不背沉重房债、盘活小城营生，把平凡烟火过得富足而松弛",
+    "priority": 87,
+    "when": {
+      "tracks": ["small_town"],
+      "tagsAll": ["town_asset"],
+      "stat": {
+        "mood": { "min": 58 }
+      }
+    }
+  },
+  {
+    "id": "self_made_captain",
+    "name": "一人千军",
+    "description": "不靠任何单位工牌，在风浪里建起自己的客户护城河，一辈子自己给自己兜底",
+    "priority": 87,
+    "when": {
+      "tracks": ["freelance"],
+      "tagsAny": ["client_moat", "biz_expanded"],
+      "stat": {
+        "wealth": { "min": 50 }
+      }
+    }
+  },
+  {
     "id": "ocean_crosser",
     "name": "漂洋过海",
     "description": "曾拖着行李箱跨越时区与语言，在异国他乡独自开荒闯荡",

@@ -1,95 +1,488 @@
 [
   {
+    "id": "early_career_overseas_visa",
+    "kind": "milestone",
+    "when": {
+      "age": [23, 28],
+      "stages": ["early_career"],
+      "tracks": ["overseas"]
+    },
+    "weight": 92,
+    "topicId": "quit_or_hop",
+    "title": "工签抽签与六十天倒计时",
+    "body": "在异国职场站稳的第一道坎不是能力，而是身份。毕业实习签证即将到期，年度工作签证中签率不到三成，留给你的缓冲窗口按天倒数。",
+    "choices": [
+      {
+        "id": "sprint_sponsor_tier1",
+        "label": "海投三百份简历死磕愿意担保工签与跨国兜底的头部雇主",
+        "lean": { "risk": 2, "away": 2, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 54,
+            "weightBy": { "ability": 0.55 },
+            "delta": { "wealth": 9, "ability": 6, "mood": 6, "health": -3 },
+            "cashDeltaWan": 14,
+            "addTags": ["visa_secured"],
+            "log": "连闯六轮全英文硬核面试拿下了头部大厂录用并一举抽中工签！汇率折算后的丰厚起薪让你第一年就攒下了人生第一桶金。"
+          },
+          {
+            "weight": 26,
+            "delta": { "wealth": 5, "ability": 4, "mood": 1, "health": -4 },
+            "cashDeltaWan": 7,
+            "addTags": ["visa_secured", "overworked"],
+            "log": "首轮抽签未中，好在雇主愿意把你外派去欧洲或加拿大分部过渡一年保住身份，折腾了大半个地球总算留了下来。"
+          },
+          {
+            "weight": 20,
+            "delta": { "wealth": -3, "mood": -6, "bonds": 4 },
+            "removeTags": ["went_overseas"],
+            "addTags": ["corp_backbone"],
+            "setTrack": "regular_corp",
+            "log": "抽签落空又赶上当地缩招冻结担保，你在倒计时第五十天打包行李坦然飞回国内入职外企，异国一梦虽短却练出了一身硬本事。"
+          }
+        ]
+      },
+      {
+        "id": "pivot_friendly_country",
+        "label": "不死磕单一高门槛国家，主动申请签证友好的欧洲/亚太国际港岗位",
+        "lean": { "away": 2, "risk": 0, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 66,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "wealth": 6, "mood": 6, "health": 3, "ability": 3 },
+            "cashDeltaWan": 9,
+            "addTags": ["visa_secured"],
+            "log": "新城市不用抽签折磨，每年二十天带薪年假雷打不动，飞回国内探亲也近了一半航程，你意外解锁了最舒服的海外解法。"
+          },
+          {
+            "weight": 34,
+            "delta": { "wealth": 2, "mood": -2, "bonds": -2 },
+            "cashDeltaWan": 3,
+            "addTags": ["visa_secured"],
+            "log": "身份稳稳落地，只是高税收扣完后攒钱速度不如北美同学凶猛，二外日常沟通也花了大半年才顺溜。"
+          }
+        ]
+      },
+      {
+        "id": "cash_degree_return_early",
+        "label": "不愿被一纸签证绑架青春，趁海归应届身份直接回国冲头部offer",
+        "lean": { "away": -3, "others": 2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "wealth": 6, "bonds": 7, "mood": 4, "ability": 3 },
+            "cashDeltaWan": 8,
+            "removeTags": ["went_overseas"],
+            "addTags": ["ever_bigtech"],
+            "setTrack": "bigtech",
+            "log": "赶上海归秋招绿色通道，你顺利入职国内头部科技公司落户一线，既兑现了留学履历，周末又能随时见到家人老友。"
+          },
+          {
+            "weight": 40,
+            "delta": { "bonds": 5, "mood": -2, "wealth": 1 },
+            "removeTags": ["went_overseas"],
+            "setTrack": "regular_corp",
+            "log": "回国起薪比海外折算少了一截，需要几年慢慢收回留学学费成本，但一碗地道热汤面下肚时心安理得。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "early_career_overseas_solitude",
+    "kind": "dilemma",
+    "when": {
+      "age": [25, 29],
+      "stages": ["early_career"],
+      "tracks": ["overseas"]
+    },
+    "weight": 72,
+    "topicId": "campus_love",
+    "title": "除夕夜的八小时时差",
+    "body": "国内朋友圈刷满年夜饭和烟花的时候，你窗外正是异国周三清冷的工作日黄昏。冰箱里只有速冻水饺，孤独感在没有熟人根系的土地上格外清晰。",
+    "choices": [
+      {
+        "id": "build_expat_community",
+        "label": "主动张罗同城华人与校友的周末徒步聚餐局，在异乡种下新根系",
+        "lean": { "others": 3, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 68,
+            "weightBy": { "bonds": 0.45 },
+            "delta": { "bonds": 7, "mood": 6, "health": 3, "wealth": -1 },
+            "log": "从五六个人的火锅局变成十几人的过节固定搭子，搬家搭手、生病送药有了照应，异国公寓终于有了家的温度。"
+          },
+          {
+            "weight": 32,
+            "delta": { "bonds": 2, "mood": 0 },
+            "log": "海外人员流动快，刚处熟的朋友隔年又换了城市，你渐渐学会了享受君子之交的松弛与独处。"
+          }
+        ]
+      },
+      {
+        "id": "immerse_local_culture",
+        "label": "跳出舒适圈加入当地冲浪滑雪或公益社团，真正打开跨文化视野",
+        "lean": { "away": 2, "ideal": 3, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "ability": 0.35 },
+            "delta": { "mood": 7, "health": 5, "ability": 4, "bonds": 3 },
+            "addTags": ["traveled_far"],
+            "log": "不再把自己活成一座孤岛后，语言俚语和职场默契突飞猛进，你真正领略到了换一种活法看世界的辽阔。"
+          },
+          {
+            "weight": 40,
+            "delta": { "mood": 1, "ability": 2, "bonds": -1 },
+            "log": "聊天气和运动很愉快，但深层文化背景的隔阂依然存在，好在你的内心早已修炼得足够强大自足。"
+          }
+        ]
+      },
+      {
+        "id": "save_fire_fund_hard",
+        "label": "把孤独化成攒钱动力，极简生活全力定投积累提前财务自由底盘",
+        "lean": { "risk": -1, "ideal": -2 },
+        "outcomes": [
+          {
+            "weight": 66,
+            "delta": { "wealth": 9, "mood": 1, "bonds": -3, "health": -1 },
+            "cashDeltaWan": 16,
+            "addTags": ["steady_saver"],
+            "log": "自己带饭、不乱消费，赚汇率差攒钱的速度惊人——看着账户里突破百万元人民币大关的数字，焦虑被稳稳抚平。"
+          },
+          {
+            "weight": 34,
+            "delta": { "wealth": 5, "mood": -5, "bonds": -4 },
+            "cashDeltaWan": 9,
+            "log": "钱攒下了一大笔，但长期封闭独居让你变得越来越沉默寡言，雨季连周阴天时情绪低落了好一阵。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "thirties_overseas_roots",
     "kind": "dilemma",
     "when": {
-      "age": [
-        30,
-        37
-      ],
-      "stages": [
-        "thirties"
-      ],
-      "tracks": [
-        "overseas"
-      ]
+      "age": [30, 36],
+      "stages": ["thirties"],
+      "tracks": ["overseas"]
     },
-    "weight": 92,
+    "weight": 88,
     "topicId": "stay_or_return",
-    "title": "异国长居，还是归国回乡",
-    "body": "在海外熬过了最难的适应期，长期居留的窗口就在眼前；可每次视频电话里，国内父母的头发都比上次更白了一点，一万公里的时差横在中间。",
+    "title": "永久居留卡，还是归国回乡",
+    "body": "熬过了最难的适应期，海外长期居留绿卡就在眼前；可每次视频通话里，国内父母眼角的皱纹都比上次更深了一点，一万公里的时差横在人生正中间。",
     "choices": [
       {
         "id": "settle_abroad",
-        "label": "办下长期身份留在海外，守住这边的生活边界",
-        "lean": {
-          "away": 3,
-          "others": -2,
-          "ideal": 1
-        },
+        "label": "办下永居身份在当地置业安家，守住清爽分明的工作生活边界",
+        "lean": { "away": 3, "others": -2, "ideal": 1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "wealth": 9,
-              "mood": 5,
-              "health": 3,
-              "bonds": -6
-            },
-            "log": "你在异国安了家，工作与生活的边界清爽分明，只是每年春节成了日历上最安静的一天。"
+            "weight": 64,
+            "delta": { "wealth": 9, "mood": 6, "health": 4, "bonds": -5 },
+            "cashDeltaWan": 14,
+            "addTags": ["pr_settled"],
+            "log": "拿到永居卡那天再也不用看雇主签证脸色，工作五点准时落锁，只是每年春节依然是日历上最安静的一天。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "wealth": 6,
-              "mood": -2,
-              "bonds": -7
-            },
-            "log": "收入与福利都很稳，但职场隐形天花板与故乡渐行渐远的距离感，偶尔会在深夜泛上来。"
+            "weight": 36,
+            "delta": { "wealth": 6, "mood": -2, "bonds": -7 },
+            "cashDeltaWan": 8,
+            "addTags": ["pr_settled"],
+            "log": "收入福利都很体面，但双亲渐老却远隔重洋的牵挂，成了午夜梦醒时心底最软的一块隐痛。"
           }
         ]
       },
       {
         "id": "return_china",
-        "label": "趁三十出头带着海外履历回国，离父母更近一些",
-        "lean": {
-          "away": -3,
-          "others": 3,
-          "risk": 1
-        },
+        "label": "趁三十出头带着海外资深履历与厚实积蓄归国，回到父母高铁圈内",
+        "lean": { "away": -3, "others": 3, "risk": 1 },
         "outcomes": [
           {
-            "weight": 60,
-            "weightBy": {
-              "ability": 0.5
-            },
-            "delta": {
-              "bonds": 10,
-              "wealth": 4,
-              "ability": 3,
-              "health": -3
-            },
-            "removeTags": [
-              "went_overseas"
-            ],
-            "addTags": [
-              "ever_bigtech"
-            ],
+            "weight": 58,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "bonds": 10, "wealth": 5, "ability": 3, "health": -3 },
+            "cashDeltaWan": 10,
+            "removeTags": ["went_overseas"],
+            "addTags": ["ever_bigtech", "bt_manager"],
             "setTrack": "bigtech",
-            "log": "你退掉了异国公寓飞回国内，虽然重新卷进了快节奏职场，但周末坐高铁就能吃到家里的热饭。"
+            "log": "你把异国积蓄换成国内稳稳的首付，入职头部企业跨国业务线。虽然节奏变快了，但周末推门就能喝到父母煲的热汤。"
           },
           {
-            "weight": 40,
-            "delta": {
-              "bonds": 8,
-              "mood": -3,
-              "wealth": -2
-            },
-            "removeTags": [
-              "went_overseas"
-            ],
+            "weight": 42,
+            "delta": { "bonds": 8, "mood": -3, "wealth": 0 },
+            "removeTags": ["went_overseas"],
+            "addTags": ["corp_backbone"],
             "setTrack": "regular_corp",
-            "log": "回国后花了大半年重新适应国内的汇报节奏与人情往来，落差不小，但父母脸上的笑容多了很多。"
+            "log": "回国后花了大半年重新适应国内密集的微信工作群与汇报文化，落差不小，好在父母脸上的笑容肉眼可见地多了。"
+          }
+        ]
+      },
+      {
+        "id": "digital_nomad_bridge",
+        "label": "拿下永居后换一份允许跨国远程的岗位，每年春秋回国陪父母小住两月",
+        "requires": {
+          "stat": { "ability": { "min": 58 } }
+        },
+        "requiresHint": "需要足够强的专业议价力（能力 ≥ 58）才能谈下跨国远程约",
+        "lean": { "ideal": 2, "others": 2, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 62,
+            "weightBy": { "ability": 0.45 },
+            "delta": { "mood": 8, "bonds": 5, "wealth": 6, "health": 1 },
+            "cashDeltaWan": 10,
+            "addTags": ["pr_settled"],
+            "log": "赚着外币薪水、每年回国住满六十天陪父母逛菜场，虽然偶尔要熬夜开跨时区例会，但你几乎拼出了两全其美的最优解。"
+          },
+          {
+            "weight": 38,
+            "delta": { "wealth": 3, "health": -4, "mood": 1, "bonds": 3 },
+            "cashDeltaWan": 4,
+            "addTags": ["pr_settled", "overworked"],
+            "log": "回国探亲期间凌晨两点爬起来对齐海外进度着实折腾生物钟，但能亲手给父母过生日依然很值。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_overseas_ceiling",
+    "kind": "dilemma",
+    "when": {
+      "age": [38, 45],
+      "stages": ["midlife"],
+      "tracks": ["overseas"]
+    },
+    "weight": 72,
+    "topicId": "midlife_layoff",
+    "title": "异国职场的玻璃天花板",
+    "body": "人到中年，你发现身边的第一代移民大多停在了资深技术骨干层，再往上走的管理席位几乎被母语抱团的高管垄断；与此同时跨国裁员潮也刮到了你的部门。",
+    "choices": [
+      {
+        "id": "guard_senior_ic_wlb",
+        "label": "不硬撞高管政治南墙，凭硬核技术稳坐高薪资深专家岗，把精力留给生活",
+        "lean": { "risk": -2, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "wealth": 7, "health": 4, "mood": 6, "bonds": 3 },
+            "cashDeltaWan": 12,
+            "removeTags": ["layoff_risk"],
+            "log": "海外职场不卡三十五岁红线，五十岁的资深工程师照样受人尊敬。你放下了头衔执念，把花园和帆船爱好经营得有声有色。"
+          },
+          {
+            "weight": 30,
+            "delta": { "wealth": 3, "mood": 0, "ability": 1 },
+            "cashDeltaWan": 5,
+            "log": "躲过了管理层清洗风波，只是看着当年带出来的本地下属反过来成了你的汇报上级，心里淡淡一笑置之。"
+          }
+        ]
+      },
+      {
+        "id": "lead_apac_bridge_team",
+        "label": "发挥双语跨文化稀缺优势，主动请缨接管亚太与出海业务线破局",
+        "lean": { "risk": 2, "ideal": 1, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 54,
+            "weightBy": { "ability": 0.45, "bonds": 0.3 },
+            "delta": { "wealth": 13, "ability": 5, "mood": 6, "health": -4 },
+            "cashDeltaWan": 24,
+            "removeTags": ["layoff_risk"],
+            "addTags": ["pr_settled"],
+            "log": "你成了总部与中国供应链之间无可替代的桥梁，一举打破玻璃天花板升任跨区总监，年包再上一个大台阶。"
+          },
+          {
+            "weight": 46,
+            "delta": { "wealth": 3, "health": -6, "mood": -4 },
+            "cashDeltaWan": 4,
+            "addTags": ["overworked"],
+            "log": "两头时差连轴开会加上跨国长途飞行让腰椎频频抗议，干满两年攒够履历后你主动转回了常规岗。"
+          }
+        ]
+      },
+      {
+        "id": "cross_border_consulting",
+        "label": "拿优厚裁员补偿包出走，创立服务中国企业出海合规与本地化的独立咨询社",
+        "lean": { "risk": 3, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 52,
+            "weightBy": { "ability": 0.5, "bonds": 0.35 },
+            "delta": { "wealth": 14, "ability": 5, "mood": 7, "health": -2 },
+            "cashDeltaWan": 26,
+            "removeTags": ["layoff_risk"],
+            "addTags": ["client_moat"],
+            "setTrack": "freelance",
+            "log": "踩中了国内企业出海大潮！你熟悉的当地法规渠道成了抢手稀缺品，自己做老板后收入与时间双双自由。"
+          },
+          {
+            "weight": 48,
+            "delta": { "wealth": -5, "mood": -5, "health": -3 },
+            "cashDeltaWan": -10,
+            "log": "跨境回款周期长、客源开拓慢，消耗掉遣散包后你重新回到了当地大中型企业稳稳上班。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_overseas_midnight_call",
+    "kind": "dilemma",
+    "when": {
+      "age": [41, 49],
+      "stages": ["midlife"],
+      "tracks": ["overseas"]
+    },
+    "weight": 80,
+    "topicId": "parent_illness",
+    "title": "凌晨三点响起的国内越洋电话",
+    "body": "漂泊海外最怕的时刻终究来了：床头手机在异国凌晨三点骤然震动，国内亲属发来父母急病住院的消息。十几个小时的洲际航班，每一分钟都像一个世纪那么长。",
+    "choices": [
+      {
+        "id": "fly_back_immediately",
+        "label": "当场请无薪长假、买最快的当天全价机票直飞回国守在病床前",
+        "lean": { "others": 3, "away": -2, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 74,
+            "delta": { "bonds": 10, "mood": 3, "wealth": -5, "health": -3 },
+            "cashDeltaWan": -9,
+            "addTags": ["cherished_parents"],
+            "log": "跨越半个地球推开病房门握住老人手的那一刻，老人眼眶一下子红了。工作奖金少了大半，但你守住了这辈子最不能丢的底线。"
+          },
+          {
+            "weight": 26,
+            "delta": { "bonds": 7, "mood": -2, "wealth": -7, "health": -5 },
+            "cashDeltaWan": -13,
+            "addTags": ["cherished_parents", "parent_ill"],
+            "log": "倒着十二小时时差在医院陪护了一个月把老人安顿稳当，回程飞机上看着云海，第一次严肃动了提前归国养老的念头。"
+          }
+        ]
+      },
+      {
+        "id": "sponsor_parents_over",
+        "label": "等急性期平稳后，出资办妥长期探亲签与医疗险接父母来身边调养",
+        "requires": {
+          "stat": { "wealth": { "min": 48 } }
+        },
+        "requiresHint": "需要宽裕的海外资产底盘（物质 ≥ 48）承担跨国商保与照护成本",
+        "lean": { "others": 2, "risk": 0 },
+        "outcomes": [
+          {
+            "weight": 56,
+            "delta": { "bonds": 8, "mood": 5, "wealth": -7, "health": -1 },
+            "cashDeltaWan": -14,
+            "addTags": ["cherished_parents"],
+            "log": "父母在你的后院晒着太阳调养了大半年，虽然高昂商业医疗险花销不菲，但一家人久违地吃上了半年团圆晚饭。"
+          },
+          {
+            "weight": 44,
+            "delta": { "bonds": 3, "mood": -3, "wealth": -6 },
+            "cashDeltaWan": -11,
+            "log": "老人在国外语言不通、连买包顺口咸菜都难，住了三个月实在闷得慌，还是坚持飞回了熟悉的老街老邻里身边。"
+          }
+        ]
+      },
+      {
+        "id": "remote_fund_best_care",
+        "label": "手头跨国项目正卡死线无法脱身，立刻打回大笔专款请顶尖护工与亲属代劳，月底再回",
+        "lean": { "others": -2, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 50,
+            "delta": { "wealth": -6, "bonds": 1, "mood": -4, "health": -2 },
+            "cashDeltaWan": -12,
+            "addTags": ["parent_ill"],
+            "log": "钱到位让医疗条件无可挑剔，月底赶回去时老人已顺利出院，只是视频里老人那句“你忙你的不用管我”像根细刺扎在心里。"
+          },
+          {
+            "weight": 50,
+            "delta": { "wealth": -6, "bonds": -6, "mood": -9, "health": -4 },
+            "cashDeltaWan": -12,
+            "addTags": ["parent_ill"],
+            "log": "手术室外没有子女签字的孤单成了老人嘴上不提的心结，拿着保住的项目奖金，你在深夜书房枯坐到天亮。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "late_overseas_twilight",
+    "kind": "dilemma",
+    "when": {
+      "age": [51, 59],
+      "stages": ["late"],
+      "tracks": ["overseas"]
+    },
+    "weight": 76,
+    "topicId": "retire_or_return",
+    "title": "半生异乡客的归途与晚风",
+    "body": "五十多岁，当年拖着两只行李箱出国闯荡的青年已近花甲。海外账户里的养老金厚实稳妥，但舌尖上的乡愁与老友都在大洋彼岸。",
+    "choices": [
+      {
+        "id": "peaceful_garden_abroad",
+        "label": "留在打拼了半辈子的安静社区，侍弄花园、自驾国家公园安度晚年",
+        "lean": { "away": 2, "ideal": 2, "risk": -2 },
+        "outcomes": [
+          {
+            "weight": 74,
+            "delta": { "health": 6, "mood": 7, "wealth": 4, "bonds": 2 },
+            "cashDeltaWan": 8,
+            "log": "医疗养老保障健全，邻里温和有礼。你在异国亲手建起的生活秩序里，平静舒展地迎来了人生的秋天。"
+          },
+          {
+            "weight": 26,
+            "delta": { "health": 3, "mood": 1, "bonds": -3 },
+            "log": "环境干净优美得像明信片，只是冬夜天黑得太早时，偶尔会无比想念国内楼下吵吵嚷嚷的夜市烟火。"
+          }
+        ]
+      },
+      {
+        "id": "leaf_falls_to_roots",
+        "label": "把海外资产转为稳健收租配置，带着半生积蓄回到故土养老定居",
+        "lean": { "away": -3, "others": 3, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 76,
+            "delta": { "bonds": 9, "mood": 8, "health": 4, "wealth": 5 },
+            "cashDeltaWan": 12,
+            "removeTags": ["went_overseas"],
+            "setTrack": "small_town",
+            "log": "用海外半生攒下的汇率红利在宜居老城安了舒适的家，看病方便、故交在侧，出走半生终于稳稳落回了大地。"
+          },
+          {
+            "weight": 24,
+            "delta": { "bonds": 5, "mood": 2, "health": 2 },
+            "removeTags": ["went_overseas"],
+            "setTrack": "small_town",
+            "log": "重新办妥国内医保与手机支付花了一阵子适应，和发小在茶馆坐下的那一刻，几十年的距离瞬间消融。"
+          }
+        ]
+      },
+      {
+        "id": "two_hemispheres_bird",
+        "label": "两边各留一处小窝，做春夏在海外看海、秋冬回国访友的自在候鸟",
+        "lean": { "ideal": 3, "away": 1, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 72,
+            "weightBy": { "health": 0.4 },
+            "delta": { "mood": 9, "bonds": 6, "health": 3, "wealth": -2 },
+            "cashDeltaWan": -4,
+            "addTags": ["traveled_far"],
+            "log": "既享受了海外的清净自然，又没错过故乡的桂花与老友重逢，把漂泊一生的时差活成了双倍的风景。"
+          },
+          {
+            "weight": 28,
+            "delta": { "mood": 3, "health": -3, "wealth": -3 },
+            "cashDeltaWan": -6,
+            "log": "上了岁数跨洋长途飞行有些吃力，飞了三年后你渐渐延长了在故乡停驻的日子。"
           }
         ]
       }

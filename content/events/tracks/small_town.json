@@ -3,77 +3,148 @@
     "id": "early_career_town_boundary",
     "kind": "dilemma",
     "when": {
-      "age": [
-        24,
-        29
-      ],
-      "stages": [
-        "early_career"
-      ],
-      "tracks": [
-        "small_town"
-      ]
+      "age": [23, 28],
+      "stages": ["early_career"],
+      "tracks": ["small_town"]
     },
-    "weight": 65,
+    "weight": 76,
     "topicId": "stay_or_return",
-    "title": "熟人介绍的“帮忙”",
-    "body": "亲戚在饭桌上撮合你帮他朋友做一单专业活，嘴上说着“都是自己人，好处少不了”，却始终不提具体报酬。",
+    "title": "熟人饭桌上的“顺手帮忙”",
+    "body": "回到小城没多久，亲戚在饭桌上热络地撮合你帮他生意伙伴做一单专业活，嘴上说着“都是自家孩子，以后少不了照顾你”，却绝口不提报酬。",
     "choices": [
       {
         "id": "quote_clearly",
-        "label": "礼貌把工作量和费用先说清楚",
-        "lean": {
-          "others": -1,
-          "ideal": -1
-        },
+        "label": "笑着把亲情和生意分开，礼貌开出一份打折但清晰的报价单",
+        "lean": { "others": -1, "ideal": 1, "risk": 1 },
         "outcomes": [
           {
-            "weight": 60,
-            "weightBy": {
-              "ability": 0.4
-            },
-            "delta": {
-              "wealth": 4,
-              "ability": 2,
-              "mood": 2,
-              "bonds": -1
-            },
-            "log": "丑话说在前头反而省心，对方爽快付了定金，你也第一次在熟人圈立住了规矩。"
+            "weight": 58,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "wealth": 4, "ability": 3, "mood": 3, "bonds": -1 },
+            "cashDeltaWan": 2.5,
+            "addTags": ["town_reputation"],
+            "log": "丑话说在前面反而省了扯皮，对方痛快结了款，你也在熟人圈里立住了“活好但有规矩”的体面。"
           },
           {
-            "weight": 40,
-            "delta": {
-              "mood": -2,
-              "bonds": -4
-            },
-            "log": "对方笑着说“再看看”，事后亲戚私下念叨你太见外，小城的人情边界果然不好拿捏。"
+            "weight": 42,
+            "delta": { "mood": -2, "bonds": -4 },
+            "log": "对方打着哈哈没再下文，亲戚背后念叨你读书读得太较真，小城的人情分寸果然是一门慢功课。"
+          }
+        ]
+      },
+      {
+        "id": "invest_key_favor",
+        "label": "看准对方在本地的能量，干脆漂亮地免费帮这一次忙换长期人情",
+        "lean": { "others": 2, "ideal": -1, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 54,
+            "weightBy": { "bonds": 0.45 },
+            "delta": { "bonds": 6, "wealth": 3, "mood": 3, "health": -2 },
+            "cashDeltaWan": 2,
+            "addTags": ["town_reputation"],
+            "log": "这单人情没白送——半年后对方主动给你介绍了两单正经付费业务，帮你在本地稳稳打开了局面。"
+          },
+          {
+            "weight": 46,
+            "delta": { "mood": -5, "health": -3, "bonds": -1 },
+            "log": "有了第一次免费就有第二次理所当然，接连白忙活几个周末后，你终于看清白嫖的人永远喂不熟。"
           }
         ]
       },
       {
         "id": "decline_politely",
-        "label": "以工作忙为由婉拒，不搅进人情账",
-        "lean": {
-          "risk": -1,
-          "others": -1
-        },
+        "label": "推说单位近期加班抽不开身，彻底不沾熟人经济",
+        "lean": { "risk": -2, "others": -1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "mood": 3,
-              "health": 2,
-              "bonds": -1
-            },
-            "log": "你借口年底项目紧推掉了，省下两个周末，也免去一场可能扯皮的烂尾账。"
+            "weight": 68,
+            "delta": { "mood": 3, "health": 2, "bonds": -1 },
+            "log": "省下了两个清净周末，也避开了一笔十有八九烂尾的人情糊涂账。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "mood": -1,
-              "bonds": -3
-            },
-            "log": "饭桌气氛冷了几分钟，好在过年再见时大家都默契地没再提这茬。"
+            "weight": 32,
+            "delta": { "mood": -2, "bonds": -3 },
+            "log": "饭桌气氛冷了三分钟，此后家里的热闹局渐渐少叫你，清净之余也略显孤单。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "early_career_town_circle",
+    "kind": "dilemma",
+    "when": {
+      "age": [25, 29],
+      "stages": ["early_career"],
+      "tracks": ["small_town"]
+    },
+    "weight": 70,
+    "topicId": "stay_or_return",
+    "title": "春节同学会上的参照系",
+    "body": "过年大学室友聚会，留在一线城市的人聊着翻倍的年终奖和行业风口，你在小城拿着温和却一眼望得到头的月薪，夜里开车回家的路格外安静。",
+    "choices": [
+      {
+        "id": "cherish_low_cost_life",
+        "label": "算清自己的净结余与睡眠账，不被别人的坐标系带乱节奏",
+        "lean": { "risk": -2, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 72,
+            "delta": { "mood": 6, "health": 3, "wealth": 3, "bonds": 3 },
+            "cashDeltaWan": 2.5,
+            "addTags": ["steady_saver"],
+            "log": "不交一线高房租、每天吃家里热饭，年底一算账，你的实际存款竟然不比大城市月光的老同学少。"
+          },
+          {
+            "weight": 28,
+            "delta": { "mood": 1, "wealth": 2 },
+            "cashDeltaWan": 1.5,
+            "log": "日子安稳顺遂，只是刷到昔日同窗出差看世界的动态时，心里偶尔会掠过一丝微小的波澜。"
+          }
+        ]
+      },
+      {
+        "id": "bridge_info_gap",
+        "label": "利用信息差把大城市验证过的新模式搬回本地，利用下班时间试水",
+        "lean": { "risk": 1, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 56,
+            "weightBy": { "ability": 0.45 },
+            "delta": { "wealth": 6, "ability": 4, "mood": 5, "health": -2 },
+            "cashDeltaWan": 5.5,
+            "addTags": ["town_reputation", "town_asset"],
+            "log": "降维打击在小城意外好用！你做的本地生活新媒体与团购号很快攒起一批铁杆街坊，每月多出一份工资。"
+          },
+          {
+            "weight": 44,
+            "delta": { "wealth": -2, "mood": -3, "health": -2 },
+            "cashDeltaWan": -2,
+            "log": "小城消费习惯比预想保守，折腾了小半年只赚回一点烟火经验，好在试错成本极低。"
+          }
+        ]
+      },
+      {
+        "id": "pack_for_big_city_again",
+        "label": "心里那团火还没灭，趁不到三十岁辞职再闯一次大城市",
+        "lean": { "away": 3, "risk": 3, "others": -2 },
+        "outcomes": [
+          {
+            "weight": 48,
+            "weightBy": { "ability": 0.55 },
+            "delta": { "ability": 5, "wealth": 5, "mood": 4, "bonds": -4, "health": -2 },
+            "cashDeltaWan": 4,
+            "addTags": ["left_hometown"],
+            "setTrack": "regular_corp",
+            "log": "带着攒下的小笔底金重返大城市落脚，虽然重新挤上了早高峰地铁，但你庆幸没给自己留“要是当年试过就好了”的遗憾。"
+          },
+          {
+            "weight": 52,
+            "delta": { "wealth": -5, "mood": -5, "bonds": -2 },
+            "cashDeltaWan": -5,
+            "setTrack": "gap",
+            "log": "小城履历在一线HR眼里折价明显，高昂押金和连番碰壁给你浇了一盆冷水，进退两难地卡在了过渡期。"
           }
         ]
       }
@@ -83,86 +154,389 @@
     "id": "thirties_town_shop",
     "kind": "dilemma",
     "when": {
-      "age": [
-        30,
-        37
-      ],
-      "stages": [
-        "thirties"
-      ],
-      "tracks": [
-        "small_town"
-      ]
+      "age": [30, 36],
+      "stages": ["thirties"],
+      "tracks": ["small_town"]
     },
-    "weight": 65,
+    "weight": 74,
     "topicId": "side_hustle",
-    "title": "街角的店面转让",
-    "body": "熟悉的店主打算把生意转出去，地段你天天路过，但真实毛利和淡季损耗外人看不清。接手得掏出一笔积蓄。",
+    "title": "老街旺铺与小城副业",
+    "body": "中学门口一家经营多年的社区老店老板准备随子女去外地养老，有意把带稳定客源的店面盘出来。在小城想突破死工资天花板，这种机会几年才遇上一回。",
     "choices": [
       {
-        "id": "test_shop",
-        "label": "先跟着盯半个月账，合适就盘下来",
+        "id": "test_and_buy_shop",
+        "label": "蹲守半个月摸清淡旺季真实流水，稳妥盘下来请店员打理",
         "requires": {
-          "stat": {
-            "wealth": {
-              "min": 28
-            }
-          }
+          "stat": { "wealth": { "min": 28 } }
         },
-        "requiresHint": "至少需要一定积蓄（物质 ≥ 28）才能考虑盘店",
-        "lean": {
-          "risk": 2,
-          "ideal": 1
-        },
+        "requiresHint": "至少需要一定积蓄（物质 ≥ 28）才能承担转让费与周转金",
+        "lean": { "risk": 2, "ideal": 1 },
         "outcomes": [
           {
-            "weight": 55,
-            "weightBy": {
-              "ability": 0.5
-            },
-            "delta": {
-              "wealth": 7,
-              "ability": 4,
-              "health": -3,
-              "mood": 2
-            },
-            "setTrack": "freelance",
-            "log": "你算清了房租和熟客复购才动手，小店撑过了头三个月，慢慢成了稳当的营生。"
+            "weight": 56,
+            "weightBy": { "ability": 0.45, "bonds": 0.25 },
+            "delta": { "wealth": 9, "ability": 4, "mood": 5, "health": -2 },
+            "cashDeltaWan": 8,
+            "addTags": ["town_asset"],
+            "log": "算清房租与复购率才出手，小店半年回本，从此主业保稳、副业生金，你在小城彻底实现了财务松弛。"
           },
           {
-            "weight": 45,
-            "delta": {
-              "wealth": -8,
-              "mood": -4,
-              "ability": 2
-            },
-            "log": "盘下来才发现淡季流水远不如转让前好看，撑了半年及时转手，交了一笔实在的学费。"
+            "weight": 44,
+            "delta": { "wealth": -7, "mood": -5, "health": -3 },
+            "cashDeltaWan": -11,
+            "log": "低估了周边新开连锁店的冲击，苦撑大半年后折价转手，交了一笔让人警醒的实体学费。"
+          }
+        ]
+      },
+      {
+        "id": "co_invest_minor_share",
+        "label": "只出三成资金与懂行的靠谱朋友合伙参股，不辞主业分担风险",
+        "requires": {
+          "stat": { "wealth": { "min": 20 } }
+        },
+        "requiresHint": "需要少量闲置余钱（物质 ≥ 20）参与合股",
+        "lean": { "risk": 0, "others": 2 },
+        "outcomes": [
+          {
+            "weight": 62,
+            "weightBy": { "bonds": 0.4 },
+            "delta": { "wealth": 5, "bonds": 4, "mood": 4 },
+            "cashDeltaWan": 4.5,
+            "addTags": ["town_asset"],
+            "log": "白纸黑字签清分红账目，朋友盯日常经营、你管账务推广，每年年底稳稳多拿一笔分红红包。"
+          },
+          {
+            "weight": 38,
+            "delta": { "wealth": -3, "bonds": -4, "mood": -3 },
+            "cashDeltaWan": -4,
+            "log": "生意不温不火还因进货账目生了嫌隙，退股拿回大半本金后，你明白了合伙生意最考验人性。"
           }
         ]
       },
       {
         "id": "keep_day_job",
-        "label": "不动积蓄，安心守着现有工作",
-        "lean": {
-          "risk": -2,
-          "ideal": -1
-        },
+        "label": "不动存款不碰实体，老老实实吃利息守好清闲主业",
+        "lean": { "risk": -2, "ideal": -1 },
         "outcomes": [
           {
             "weight": 70,
-            "delta": {
-              "mood": 2,
-              "health": 2,
-              "wealth": 1
-            },
-            "log": "你把那笔存款继续留在卡里，后来听说接手小店的人换了两茬，心里暗暗庆幸。"
+            "delta": { "mood": 3, "health": 2, "wealth": 2 },
+            "cashDeltaWan": 1.5,
+            "log": "你把存款转成了稳健定期。次年那条街修路围挡了大半年，看着接手的人焦头烂额，你庆幸自己够克制。"
           },
           {
             "weight": 30,
-            "delta": {
-              "mood": -2
-            },
-            "log": "路过那家重新装修后生意红火的小店时，你偶尔还是会想，如果当初试一把会怎样。"
+            "delta": { "mood": -2 },
+            "log": "后来路过那家翻新后排起长队的小店时，心里偶尔也会嘀咕一句当初是不是太保守了。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_town_matchmaking",
+    "kind": "dilemma",
+    "when": {
+      "age": [30, 37],
+      "stages": ["thirties"],
+      "tracks": ["small_town"]
+    },
+    "weight": 66,
+    "topicId": "empty_nest",
+    "title": "一座没有秘密的小城",
+    "body": "在小城生活到三十多岁，去趟超市能遇见三个熟人。亲戚热衷于打听你的家底与私生活，连周末几点起床都会变成茶余饭后的谈资。",
+    "choices": [
+      {
+        "id": "buy_quiet_nest",
+        "label": "在新区买或租一套独立居所，与原生大家族保持“一碗汤的距离”",
+        "lean": { "ideal": 2, "others": 0, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 72,
+            "delta": { "mood": 6, "bonds": 3, "health": 3, "wealth": -2 },
+            "cashDeltaWan": -3,
+            "log": "既能周末十分钟车程回家吃饭，关上门又是完全属于自己的清净天地，你在小城找到了最舒服的呼吸感。"
+          },
+          {
+            "weight": 28,
+            "delta": { "mood": 2, "wealth": -3, "bonds": -1 },
+            "cashDeltaWan": -4,
+            "log": "父母起初嘀咕你有家不住乱花钱，直到常来你这儿清静喝茶后，也渐渐认同了这份分寸。"
+          }
+        ]
+      },
+      {
+        "id": "embrace_warm_clan",
+        "label": "坦然融入小城烟火人情网，红白喜事热心搭手换一城熟人照应",
+        "lean": { "others": 3, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 66,
+            "weightBy": { "bonds": 0.45 },
+            "delta": { "bonds": 8, "mood": 4, "wealth": -1 },
+            "addTags": ["town_reputation"],
+            "log": "虽然少了点隐私边界，但家里大事小情只要喊一嗓子就有半条街熟人帮忙搭把手，这种踏实感大城市给不了。"
+          },
+          {
+            "weight": 34,
+            "delta": { "bonds": 3, "mood": -4, "wealth": -2 },
+            "cashDeltaWan": -2,
+            "log": "扎堆的随礼人情账和推不掉的饭局耗掉了不少周末，偶尔你也会怀念谁也不认识谁的大街。"
+          }
+        ]
+      },
+      {
+        "id": "build_hobby_tribe",
+        "label": "屏蔽七大姑八大姨的闲话，只和城里三五个志趣相投的朋友深交",
+        "lean": { "ideal": 3, "others": -1 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "delta": { "mood": 6, "health": 2, "bonds": 3 },
+            "log": "你们组了固定的羽毛球与读书局，在小城喧嚣的人情世故之外，守住了一小片清爽的精神绿洲。"
+          },
+          {
+            "weight": 30,
+            "delta": { "mood": 1, "bonds": -2 },
+            "log": "长辈觉得你性子有点独，但你自己知道日子是过给自己的，耳根清净比什么都强。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_town_edu_gap",
+    "kind": "dilemma",
+    "when": {
+      "age": [38, 46],
+      "stages": ["midlife"],
+      "tracks": ["small_town"],
+      "tagsAll": ["has_kid"]
+    },
+    "weight": 74,
+    "topicId": "marriage_child",
+    "title": "县城中学与省城的起跑线",
+    "body": "回乡最舒服的是自己，最纠结的却是下一代。看着本地中学近年收缩的升学率，身边不少条件尚可的家庭开始往省会买房或租房陪读。",
+    "choices": [
+      {
+        "id": "accompany_calm_growth",
+        "label": "不折腾全家搬迁，把省下的学区房巨款化作高质量陪伴与眼界旅行",
+        "lean": { "others": 2, "ideal": 2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 66,
+            "weightBy": { "bonds": 0.4, "ability": 0.3 },
+            "delta": { "bonds": 7, "mood": 5, "health": 2, "wealth": -2 },
+            "cashDeltaWan": -3,
+            "log": "没有名校鸡娃的窒息焦虑，你每天陪孩子运动夜读、寒暑假带出去看世界，孩子性格阳光舒展，成绩也稳居前列。"
+          },
+          {
+            "weight": 34,
+            "delta": { "bonds": 3, "mood": -3 },
+            "log": "孩子身心很健康，只是遇到竞赛和前沿资源匮乏时，你心里偶尔还是会对小城的教育天花板叹口气。"
+          }
+        ]
+      },
+      {
+        "id": "provincial_edu_invest",
+        "label": "咬牙在省会置换一套小户型或周末两地跑，托举孩子去更大平台",
+        "requires": {
+          "stat": { "wealth": { "min": 38 } }
+        },
+        "requiresHint": "需要较厚实的家庭积蓄（物质 ≥ 38）支撑省会陪读或置业",
+        "lean": { "risk": 2, "away": 2, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 54,
+            "delta": { "bonds": 4, "mood": 4, "wealth": -9, "health": -3 },
+            "cashDeltaWan": -18,
+            "log": "两城奔波辛苦了几年，看着孩子在更开阔的视野里找到热爱，你觉得半生在小城攒下的余粮花在了刀刃上。"
+          },
+          {
+            "weight": 46,
+            "delta": { "wealth": -11, "mood": -5, "health": -4, "bonds": -2 },
+            "cashDeltaWan": -22,
+            "log": "花光积蓄挤进高压名校圈，孩子却因水土不服倍感压抑，全家跟着紧绷了整整三年。"
+          }
+        ]
+      },
+      {
+        "id": "send_boarding_school",
+        "label": "送孩子去市里封闭式重点寄宿学校，每两周接回家一次",
+        "lean": { "risk": 1, "others": -1 },
+        "outcomes": [
+          {
+            "weight": 55,
+            "delta": { "ability": 2, "wealth": -4, "bonds": -2, "mood": 1 },
+            "cashDeltaWan": -6,
+            "log": "寄宿锻炼出了很强的独立自理能力，学业稳稳过关，只是每次周日下午送回校门口时家里总冷清得让人鼻酸。"
+          },
+          {
+            "weight": 45,
+            "delta": { "wealth": -4, "bonds": -6, "mood": -4 },
+            "cashDeltaWan": -6,
+            "log": "青春期缺少朝夕沟通，孩子和家里的话越来越少，等察觉到疏离时已经隔了一层看不见的墙。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_town_hospital_bed",
+    "kind": "dilemma",
+    "when": {
+      "age": [40, 49],
+      "stages": ["midlife"],
+      "tracks": ["small_town"]
+    },
+    "weight": 72,
+    "topicId": "parent_illness",
+    "title": "十分钟车程的尽孝红利",
+    "body": "父母年纪上来后慢病发作住院。远在一线的表兄妹还在抢高铁票请年假，你下班骑电动车十分钟已经拎着保温桶站在了病房床头。",
+    "choices": [
+      {
+        "id": "daily_soup_accompany",
+        "label": "每天下班顺路送热饭陪聊一小时，把照护融进从容日常",
+        "lean": { "others": 3, "away": -2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 78,
+            "delta": { "bonds": 9, "mood": 6, "health": 1, "wealth": -2 },
+            "cashDeltaWan": -2,
+            "addTags": ["cherished_parents"],
+            "log": "不用辞职也不用天价护工，老人看着你天天在跟前心气极顺，恢复得比同病房老人都快。这一刻你无比庆幸当年回了家。"
+          },
+          {
+            "weight": 22,
+            "delta": { "bonds": 6, "mood": 1, "health": -3, "wealth": -2 },
+            "cashDeltaWan": -2.5,
+            "addTags": ["cherished_parents"],
+            "log": "家和医院两点一线跑了一个多月有些疲惫，但没留半点子欲养而亲不待的亏欠。"
+          }
+        ]
+      },
+      {
+        "id": "refer_provincial_expert",
+        "label": "动用本地积攒的熟人医生渠道，精准转诊省城三甲把手术做彻底",
+        "lean": { "others": 2, "risk": 0 },
+        "outcomes": [
+          {
+            "when": { "tagsAny": ["town_reputation", "town_asset"] },
+            "weight": 72,
+            "delta": { "bonds": 8, "mood": 6, "wealth": -4, "health": -1 },
+            "cashDeltaWan": -5,
+            "addTags": ["cherished_parents"],
+            "log": "老同学在科室帮你少走了所有冤枉路，一周办妥微创出院回乡静养，人脉与积蓄双双兜住了底。"
+          },
+          {
+            "weight": 55,
+            "delta": { "bonds": 6, "mood": 2, "wealth": -6, "health": -3 },
+            "cashDeltaWan": -8,
+            "addTags": ["cherished_parents"],
+            "log": "带着父母去省城大医院折腾了两周顺利康复，虽然花掉一笔存款，但全家人的心稳稳落了地。"
+          },
+          {
+            "weight": 35,
+            "delta": { "bonds": 3, "wealth": -8, "mood": -5, "health": -3 },
+            "cashDeltaWan": -11,
+            "addTags": ["parent_ill"],
+            "log": "省城异地就医报销比例折损加上自费耗材，让你切身体会到小城温和工资在面对大病账单时的紧巴。"
+          }
+        ]
+      },
+      {
+        "id": "share_duty_relatives",
+        "label": "召集家族亲属排好轮值表，有钱出钱有力出力不独自硬撑",
+        "lean": { "others": 1, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 64,
+            "delta": { "bonds": 5, "health": 1, "mood": 3, "wealth": -2 },
+            "cashDeltaWan": -2,
+            "log": "你把账目和排班理得明明白白，没让自己累垮，也把一大家子的心拢在了一起。"
+          },
+          {
+            "weight": 36,
+            "delta": { "bonds": -2, "mood": -3, "health": -2 },
+            "log": "轮班表定得容易执行难，难免有人推三阻四，最后还是你多担了大半，看透了不少亲情冷暖。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "late_town_courtyard",
+    "kind": "dilemma",
+    "when": {
+      "age": [51, 59],
+      "stages": ["late"],
+      "tracks": ["small_town"]
+    },
+    "weight": 74,
+    "topicId": "retire_or_return",
+    "title": "小城院落里的慢暮年",
+    "body": "五十多岁，当年留在大城市的同学还在算房贷尾款和退休搬去哪儿，你早已在熟悉的小城屋檐下过上了散步买菜、午后晒太阳的日子。",
+    "choices": [
+      {
+        "id": "tend_garden_and_tea",
+        "label": "把自家露台或小院拾掇出来种菜养花，给老友留一张随时喝茶的桌子",
+        "lean": { "ideal": 2, "others": 2, "risk": -2 },
+        "outcomes": [
+          {
+            "weight": 80,
+            "delta": { "mood": 9, "health": 5, "bonds": 6 },
+            "log": "春摘香椿秋晒柿饼，三两老友踱步过来下棋品茗。没有惊涛骇浪的一生，在晚年结出了最甘甜饱满的果实。"
+          },
+          {
+            "weight": 20,
+            "delta": { "mood": 4, "health": 3, "bonds": 2 },
+            "log": "侍弄花草偶尔累得腰酸，看着满院生机盎然的绿意，心里比什么时候都踏实。"
+          }
+        ]
+      },
+      {
+        "id": "handover_town_shop",
+        "label": "把手里经营多年的小生意租股给靠谱晚辈，做旱涝保收的甩手掌柜",
+        "visibleWhen": {
+          "tagsAll": ["town_asset"]
+        },
+        "lean": { "risk": -1, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 76,
+            "delta": { "wealth": 6, "mood": 7, "health": 4, "bonds": 4 },
+            "cashDeltaWan": 7,
+            "log": "不用再早起盯进货盘账，每季固定收一笔租金分红，既有钱花又有闲，活成了全城同龄人最羡慕的模样。"
+          },
+          {
+            "weight": 24,
+            "delta": { "wealth": 2, "mood": 2, "health": 2 },
+            "cashDeltaWan": 2.5,
+            "log": "晚辈经营不如你当年精细，分红薄了些，但换回了彻彻底底的清闲自在。"
+          }
+        ]
+      },
+      {
+        "id": "seasonal_sojourn_travel",
+        "label": "趁小城生活开销极低，每年冬天带着伴侣去南方暖城旅居两个月",
+        "requires": {
+          "stat": { "wealth": { "min": 32 } }
+        },
+        "requiresHint": "需要小有余粮（物质 ≥ 32）支撑候鸟旅居",
+        "lean": { "away": 2, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 74,
+            "delta": { "mood": 8, "health": 5, "bonds": 4, "wealth": -2 },
+            "cashDeltaWan": -2.5,
+            "addTags": ["traveled_far"],
+            "log": "年轻时回乡落脚，老了反倒乘着高铁看遍了山海。既有随时能回的老窝，又看过了辽阔天地。"
+          },
+          {
+            "weight": 26,
+            "delta": { "mood": 3, "health": 1, "wealth": -3 },
+            "cashDeltaWan": -3.5,
+            "log": "在异地短租吃不惯菜口，住了一个月还是想念老家街口的早点摊，笑着提前买了返程票。"
           }
         ]
       }

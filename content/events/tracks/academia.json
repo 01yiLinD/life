@@ -1,90 +1,452 @@
 [
   {
+    "id": "early_career_acad_postdoc",
+    "kind": "dilemma",
+    "when": {
+      "age": [25, 30],
+      "stages": ["early_career"],
+      "tracks": ["academia"]
+    },
+    "weight": 80,
+    "topicId": "kaoyan_or_job",
+    "title": "象牙塔起步：靠大树还是自己开荒",
+    "body": "刚踏进高校与科研院所做青年学者，微薄的起薪连同龄大厂同学的一半都不到。摆在面前的是加入学术大牛的大课题组背行政杂活，还是自己独立啃冷门真问题。",
+    "choices": [
+      {
+        "id": "join_big_pi_group",
+        "label": "并入学术大牛团队，分担报销结题杂务换取仪器资源与发刊署名护航",
+        "lean": { "risk": -1, "others": 2, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 58,
+            "weightBy": { "bonds": 0.4, "ability": 0.3 },
+            "delta": { "ability": 5, "bonds": 5, "wealth": 2, "mood": 2, "health": -2 },
+            "cashDeltaWan": 2,
+            "addTags": ["nsfc_funded"],
+            "log": "大组实验设备充足、前辈指点到位，虽然多写了无数份项目汇报材料，但第一项青年基金顺风顺水拿了下来。"
+          },
+          {
+            "weight": 42,
+            "delta": { "ability": 2, "mood": -5, "health": -4, "bonds": -1 },
+            "addTags": ["overworked"],
+            "log": "无休止的会务接待和横向杂活挤占了全部科研整块时间，看着迟迟发不出独立一作论文，你在深夜实验室倍感窒息。"
+          }
+        ]
+      },
+      {
+        "id": "independent_cold_bench",
+        "label": "婉拒依附，哪怕经费捉襟见肘也坚持独立开辟原创小方向",
+        "lean": { "ideal": 3, "risk": 2, "others": -1 },
+        "outcomes": [
+          {
+            "weight": 50,
+            "weightBy": { "ability": 0.55 },
+            "delta": { "ability": 8, "mood": 5, "wealth": -1, "health": -2 },
+            "addTags": ["craft_master", "nsfc_funded"],
+            "log": "熬过头两年无人问津的寂寞期，一篇扎实的代表作在顶刊发表并获批国自然青年基金，你在学界立住了独立名号。"
+          },
+          {
+            "weight": 50,
+            "delta": { "ability": 4, "wealth": -3, "mood": -5, "health": -3 },
+            "cashDeltaWan": -2,
+            "log": "单打独斗缺设备缺人手，实验屡屡卡壳、审稿人意见尖锐，清贫与发刊倒计时像两座大山压在胸口。"
+          }
+        ]
+      },
+      {
+        "id": "visiting_scholar_abroad",
+        "label": "申请公派或联合培养去海外顶尖实验室访学一年，借势破局",
+        "lean": { "away": 2, "ideal": 2, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 56,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "ability": 7, "mood": 4, "bonds": -2, "wealth": 1 },
+            "addTags": ["nsfc_funded", "ever_overseas"],
+            "log": "一年的高密度国际合作帮你打通了方法论任督二脉，带着两篇高质量合作成果归国，考核底气一下子足了。"
+          },
+          {
+            "weight": 44,
+            "delta": { "ability": 3, "mood": -3, "bonds": -3, "wealth": -2 },
+            "cashDeltaWan": -3,
+            "log": "异国实验室水土不服加上课题交接断档，补贴勉强够租房吃饭，紧赶慢赶才没耽误国内考核周期。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_acad_grant",
+    "kind": "dilemma",
+    "when": {
+      "age": [30, 34],
+      "stages": ["thirties"],
+      "tracks": ["academia"]
+    },
+    "weight": 74,
+    "topicId": "overtime_health",
+    "title": "三月基金本子与柴米油盐",
+    "body": "每年开春都是高校青椒的渡劫季：一边是决定晋升生死的国家级基金申请书最后冲刺，一边是捉襟见肘的青年教师工资单与家里嗷嗷待哺的开销。",
+    "choices": [
+      {
+        "id": "all_in_nsfc_book",
+        "label": "推掉一切外快杂事，闭关三个月逐字死磕科学问题冲刺面上基金",
+        "lean": { "ideal": 3, "risk": 2 },
+        "outcomes": [
+          {
+            "weight": 54,
+            "weightBy": { "ability": 0.55 },
+            "delta": { "ability": 6, "mood": 6, "wealth": 3, "health": -3 },
+            "cashDeltaWan": 4,
+            "addTags": ["nsfc_funded"],
+            "log": "八月放榜邮件弹出“获批资助”四个字那天，你在办公室长舒一口气——未来四年的科研口粮和晋升硬通货稳了。"
+          },
+          {
+            "weight": 46,
+            "delta": { "ability": 2, "mood": -6, "health": -4 },
+            "addTags": ["overworked"],
+            "log": "本子改了十几稿仍因一票B评遗憾落选，看着空荡荡的科研绩效栏，只能在秋夜操场走了一圈又一圈重头再来。"
+          }
+        ]
+      },
+      {
+        "id": "take_enterprise_project",
+        "label": "先接两单企业横向研发课题，把实验室经费和家庭钱袋子垫厚",
+        "lean": { "ideal": -1, "risk": 0, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 64,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "wealth": 8, "ability": 3, "mood": 3, "health": -2 },
+            "cashDeltaWan": 10,
+            "log": "企业结题爽快，到账的横向科研提成一下子解了家里的燃眉之急，让你终于不用再为柴米油盐脸红。"
+          },
+          {
+            "weight": 36,
+            "delta": { "wealth": 3, "ability": 0, "mood": -3, "health": -3 },
+            "cashDeltaWan": 3,
+            "log": "钱是赚到了一点，但企业工程交付占满了全年时间，纵向论文指标颗粒无收，离长聘红线又紧了一分。"
+          }
+        ]
+      },
+      {
+        "id": "steady_teaching_papers",
+        "label": "稳扎稳打做好精品本科教学，搭配稳妥二区论文凑齐保底工分",
+        "lean": { "risk": -2, "others": 2 },
+        "outcomes": [
+          {
+            "weight": 66,
+            "delta": { "bonds": 5, "mood": 4, "ability": 3, "health": 1 },
+            "log": "学生评教拿了全院第一，虽然科研不算拔尖，但扎实的教学口碑在院里赢得了极好的印象分。"
+          },
+          {
+            "weight": 34,
+            "delta": { "mood": -3, "ability": 1 },
+            "log": "课时排得满满当当，年终科研考核只勉强擦线及格，听闻学校又要提高职称门槛时心头一紧。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_acad_tenure_trial",
+    "kind": "milestone",
+    "when": {
+      "age": [35, 37],
+      "stages": ["thirties"],
+      "tracks": ["academia"]
+    },
+    "weight": 96,
+    "topicId": "midlife_layoff",
+    "title": "六年大考：非升即走终审答辩",
+    "body": "聘期第六年的终审答辩日到了。会议室长桌对面坐着十一位学术委员会委员，十五分钟PPT陈述，决定你是留校转入终身长聘序列，还是在三十六岁这年收拾书箱离开。",
+    "choices": [
+      {
+        "id": "fight_for_tenure",
+        "label": "亮出六年全部代表作与基金成果，正面硬闯长聘副教授答辩",
+        "lean": { "ideal": 3, "risk": 2 },
+        "outcomes": [
+          {
+            "when": { "tagsAny": ["nsfc_funded", "craft_master"] },
+            "weight": 66,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "wealth": 9, "ability": 6, "mood": 9, "health": -2 },
+            "cashDeltaWan": 8,
+            "addTags": ["tenure_secured"],
+            "log": "全票通过！签下长聘合同走出行政楼那一刻，压在心头整整六年的石头轰然落地，你终于赢回了做慢学问的自由。"
+          },
+          {
+            "weight": 38,
+            "weightBy": { "ability": 0.45 },
+            "delta": { "wealth": 7, "ability": 5, "mood": 7, "health": -4 },
+            "cashDeltaWan": 6,
+            "addTags": ["tenure_secured", "overworked"],
+            "log": "以一票优势惊险压线过关！熬白的几根鬓发换来了终身教职的铁饭碗，年薪包与安家补贴也终于兑现跳升。"
+          },
+          {
+            "weight": 42,
+            "delta": { "wealth": -3, "mood": -8, "health": -3, "ability": 2 },
+            "setTrack": "regular_corp",
+            "log": "同批神仙打架名额缩减，你以微弱劣势落选长聘。擦干眼泪转投企业研发岗后，却意外发现外面的薪水比学校宽裕得多。"
+          }
+        ]
+      },
+      {
+        "id": "transfer_teaching_track",
+        "label": "不等残酷独木桥宣判，主动申请转入实验教辅岗或省属稳妥高校",
+        "lean": { "risk": -2, "ideal": 0, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 74,
+            "delta": { "health": 5, "mood": 5, "bonds": 4, "wealth": 3 },
+            "cashDeltaWan": 4,
+            "addTags": ["tenure_secured"],
+            "log": "退一步换去省属高校直接拿到了编制与安家费，脱离顶刊内卷绞肉机后，你重新找回了教书育人的纯粹快乐。"
+          },
+          {
+            "weight": 26,
+            "delta": { "mood": 0, "ability": -2, "health": 3 },
+            "addTags": ["tenure_secured"],
+            "log": "转入教辅编制稳住了饭碗和寒暑假，只是偶尔整理旧实验数据时，会对当年未竟的学术野心轻轻叹息。"
+          }
+        ]
+      },
+      {
+        "id": "jump_to_industry_lab",
+        "label": "看透象牙塔内卷，带着博士履历主动跳槽头部科技企业研究院",
+        "lean": { "risk": 2, "ideal": -2, "away": 1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "wealth": 13, "ability": 4, "mood": 5, "health": -3 },
+            "cashDeltaWan": 18,
+            "addTags": ["ever_bigtech", "bt_principal_ic"],
+            "setTrack": "bigtech",
+            "log": "工业界对你的深厚理论功底开出了三倍于高校的年薪包，家庭账本一夜翻身，你也开启了将论文写进产品的新半生。"
+          },
+          {
+            "weight": 40,
+            "delta": { "wealth": 6, "mood": -2, "health": -3 },
+            "cashDeltaWan": 8,
+            "addTags": ["corp_backbone"],
+            "setTrack": "regular_corp",
+            "log": "顺利入职实业龙头担任首席研发专家，虽然少了寒暑假，但再也不用每年春天为几万块基金经费发愁。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "midlife_academic_tenure",
     "kind": "dilemma",
     "echoHint": "✦ 往日伏笔回响：早年甘坐学术冷板凳的长期积累迎来收获",
     "when": {
-      "age": [
-        39,
-        48
-      ],
-      "stages": [
-        "midlife"
-      ],
-      "tracks": [
-        "academia"
-      ]
+      "age": [39, 46],
+      "stages": ["midlife"],
+      "tracks": ["academia"]
     },
-    "weight": 88,
+    "weight": 82,
     "topicId": "side_hustle",
     "title": "冷板凳坐热之后",
-    "body": "当当年进大厂的同龄人开始为裁员失眠时，你深耕十余年的专业方向评上了高级职称，企业界也频频邀你担任外部技术顾问。",
+    "body": "当早年进大厂的同龄人开始为裁员失眠时，高校职业越老越醇的复利期终于到来：你评上了正高职称，企业界频频递来顾问橄榄枝，院里也询问你愿不愿挑行政副职。",
     "choices": [
       {
         "id": "focus_pure_research",
-        "label": "守住书斋讲台，专心带学生做真正留得下的研究",
-        "lean": {
-          "ideal": 3,
-          "others": 2,
-          "risk": -1
-        },
+        "label": "守住纯粹书斋与讲台，不沾行政应酬，专心带学生做传世研究",
+        "lean": { "ideal": 3, "others": 2, "risk": -1 },
         "outcomes": [
           {
-            "weight": 80,
-            "delta": {
-              "mood": 9,
-              "ability": 5,
-              "bonds": 5,
-              "wealth": 5
-            },
-            "addTags": [
-              "craft_master"
-            ],
-            "log": "脱离了早年的考核焦虑，你在讲台和书桌之间找到了最舒展的节奏，带出的几届学生常回来看你。"
+            "weight": 78,
+            "delta": { "mood": 9, "ability": 5, "bonds": 5, "wealth": 5 },
+            "cashDeltaWan": 6,
+            "addTags": ["craft_master", "tenure_secured"],
+            "log": "彻底脱离考核焦虑后，你在林荫校园的书桌前进入了学术创造力最舒展的黄金十年，每年寒暑假雷打不动陪家人远行。"
           },
           {
-            "weight": 20,
-            "delta": {
-              "mood": 4,
-              "ability": 3,
-              "wealth": 3
-            },
-            "log": "行政杂务偶尔还是会打断研究，但这份越老越醇厚的笃定感让你格外知足。"
+            "weight": 22,
+            "delta": { "mood": 4, "ability": 3, "wealth": 3 },
+            "cashDeltaWan": 3,
+            "addTags": ["tenure_secured"],
+            "log": "推掉了热闹头衔，科研经费够花不富余，但这份心无旁骛的清贵与自在千金难买。"
           }
         ]
       },
       {
         "id": "combine_industry",
-        "label": "兼顾产学研转化，把十几年积累落地变现",
-        "lean": {
-          "ideal": -1,
-          "risk": 1
-        },
+        "label": "推动实验室十年积累的核心专利产学研转化，把知识变成真金白银",
+        "lean": { "ideal": 0, "risk": 2 },
+        "outcomes": [
+          {
+            "weight": 66,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "wealth": 15, "ability": 4, "mood": 6, "health": -3 },
+            "cashDeltaWan": 28,
+            "addTags": ["craft_master", "tenure_secured"],
+            "log": "两项关键技术成功作价入股与授权落地！你前半生清贫坐冷板凳攒下的壁垒，一次性兑现成了全家人后半生无忧的厚实底气。"
+          },
+          {
+            "weight": 34,
+            "delta": { "wealth": 5, "health": -4, "mood": -2 },
+            "cashDeltaWan": 6,
+            "log": "工厂中试与商务谈判远比发论文繁琐，忙没了两个寒暑假只收回小笔顾问费，你及时收心回到了熟悉的实验室。"
+          }
+        ]
+      },
+      {
+        "id": "take_dean_admin",
+        "label": "接下学院分管科研副院长担子，为学科建设和年轻学者撑一把伞",
+        "lean": { "others": 2, "ideal": 1, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 58,
+            "weightBy": { "bonds": 0.45 },
+            "delta": { "bonds": 7, "wealth": 6, "mood": 4, "health": -4 },
+            "cashDeltaWan": 7,
+            "addTags": ["tenure_secured"],
+            "log": "你废除了几项折腾青椒的形式主义考核，帮院里争下了重点实验室牌子，成了全院师生真心信服的领路人。"
+          },
+          {
+            "weight": 42,
+            "delta": { "wealth": 3, "health": -5, "mood": -4, "ability": -2 },
+            "addTags": ["overworked"],
+            "log": "无穷无尽的签字开会彻底吞噬了你看文献的傍晚，任期一满你立刻坚辞行政职务，逃回了自己的实验室。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_acad_mentorship",
+    "kind": "dilemma",
+    "when": {
+      "age": [43, 49],
+      "stages": ["midlife"],
+      "tracks": ["academia"]
+    },
+    "weight": 66,
+    "topicId": "campus_love",
+    "title": "课题组研究生的深夜长信",
+    "body": "组里一位很用功但家境拮据的硕博生实验卡壳半年，情绪濒临崩溃发来长信想退学。与此同时你手头的重点项目正急需人手赶结题指标。",
+    "choices": [
+      {
+        "id": "support_and_redesign",
+        "label": "先批他两周假并发一笔助研津贴安顿生活，亲自动手帮他重构保底课题",
+        "lean": { "others": 3, "ideal": 2, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 76,
+            "delta": { "bonds": 8, "mood": 7, "health": -1, "wealth": -1 },
+            "log": "学生缓过一口气后爆发出惊人韧劲，一年后顺利答辩找到好工作。此后十几年每逢教师节，你都会收到他发来的长长问候。"
+          },
+          {
+            "weight": 24,
+            "delta": { "bonds": 4, "mood": 2, "health": -2 },
+            "log": "你多熬了几个夜帮他把毕业小论文兜过了盲审。少了一篇顶刊，却救回了一个年轻人摇摇欲坠的自信。"
+          }
+        ]
+      },
+      {
+        "id": "shrink_elite_lab",
+        "label": "温和帮他办妥硕士转出止损，从此缩减课题组规模只精带两三门生",
+        "lean": { "risk": -2, "ideal": 1 },
         "outcomes": [
           {
             "weight": 70,
-            "weightBy": {
-              "ability": 0.5
-            },
-            "delta": {
-              "wealth": 14,
-              "ability": 4,
-              "mood": 5,
-              "health": -3
-            },
-            "addTags": [
-              "craft_master"
-            ],
-            "log": "两项成果顺利转化落地，把你前半生清贫攒下的专业壁垒一次性兑现成了丰厚的家庭底气。"
+            "delta": { "mood": 5, "health": 3, "bonds": 3 },
+            "log": "不盲目扩招当“学术包工头”后，每个学生你都能每周面对面深聊一小时，师门氛围清朗得像一家人。"
           },
           {
             "weight": 30,
-            "delta": {
-              "wealth": 6,
-              "health": -4,
-              "mood": -1
-            },
-            "log": "两边兼顾让你忙得连寒暑假都没了，进账宽裕不少，只是看书的清净时间少了大半。"
+            "delta": { "mood": 1, "ability": -1 },
+            "log": "人手精简后大项目申请少了点体量优势，但再也不用为十几号人的毕业去向整夜操心。"
+          }
+        ]
+      },
+      {
+        "id": "strict_push_standard",
+        "label": "坚持学术高标准不松口，严厉督促他咬牙顶过这道科研鬼门关",
+        "lean": { "ideal": 1, "others": -2, "risk": 2 },
+        "outcomes": [
+          {
+            "weight": 44,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "ability": 4, "wealth": 3, "bonds": -2, "mood": 1 },
+            "log": "高压之下他居然真的啃通了关键瓶颈发出好文章，只是毕业吃散伙饭时敬你的酒里敬畏多过了亲近。"
+          },
+          {
+            "weight": 56,
+            "delta": { "bonds": -7, "mood": -6, "health": -2 },
+            "log": "弦终究崩断了，学生办理退学黯然离校，学院找你谈话复盘，那张空出来的工位让你良久难以释怀。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "late_acad_emeritus",
+    "kind": "dilemma",
+    "when": {
+      "age": [51, 59],
+      "stages": ["late"],
+      "tracks": ["academia"]
+    },
+    "weight": 74,
+    "topicId": "retire_or_return",
+    "title": "银杏道与最后一门基础课",
+    "body": "五十多岁，两鬓染霜的你成了院里的资深老教授。年轻时争过的帽子与影响因子都已看淡，校园秋天的银杏叶一年年落满台阶。",
+    "choices": [
+      {
+        "id": "write_open_textbook",
+        "label": "推掉挂名评审，花三年心血把毕生讲义写成一本通透易懂的公开教材",
+        "lean": { "ideal": 3, "others": 3, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 80,
+            "delta": { "mood": 9, "bonds": 7, "ability": 4, "health": 3 },
+            "addTags": ["craft_master"],
+            "log": "教材免费公开后被几十所高校学子传阅，陌生年轻人写邮件感谢你帮他们跨过了入门门槛，这是学者最体面的丰碑。"
+          },
+          {
+            "weight": 20,
+            "delta": { "mood": 5, "health": 1, "bonds": 3 },
+            "log": "逐字校订手稿耗了不少老花眼精力，捧着墨香四溢的样书站在讲台上，半生无憾。"
+          }
+        ]
+      },
+      {
+        "id": "industry_chief_scientist",
+        "label": "受邀兼任行业龙头企业的外部首席科学顾问，带年轻博士生做真落地",
+        "lean": { "risk": 1, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 68,
+            "delta": { "wealth": 10, "bonds": 5, "mood": 6, "health": 1 },
+            "cashDeltaWan": 16,
+            "log": "既给门下毕业生铺好了高薪就业通道，也给自己攒下了极其优渥的晚年资金池，学界业界两头从容。"
+          },
+          {
+            "weight": 32,
+            "delta": { "wealth": 4, "health": -3, "mood": 1 },
+            "cashDeltaWan": 6,
+            "log": "出差开了几次技术论证会觉得舟车劳顿，干满两年顾问期后你笑着辞去头衔，专心回校晒太阳。"
+          }
+        ]
+      },
+      {
+        "id": "teach_freshmen_only",
+        "label": "把课题组平稳交棒给青年骨干，只留一门大一新生导论课，悠游林泉",
+        "lean": { "risk": -2, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 82,
+            "delta": { "health": 6, "mood": 8, "bonds": 5 },
+            "log": "每周只上两节早课，看着台下一双双十八岁清澈发亮的眼睛，就像看见了四十年前刚刚推开校门的自己。"
+          },
+          {
+            "weight": 18,
+            "delta": { "health": 4, "mood": 4 },
+            "log": "彻底没有了结题DDL的催促，你背着相机走遍了祖国山川，把学者晚年活成了神仙日子。"
           }
         ]
       }

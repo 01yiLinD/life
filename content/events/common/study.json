@@ -395,14 +395,14 @@
         "requires": {
           "stat": {
             "wealth": {
-              "min": 40
+              "min": 34
             },
             "ability": {
               "min": 48
             }
           }
         },
-        "requiresHint": "需要家庭具备一定积蓄底盘（≥40）且个人能力达标（≥48）",
+        "requiresHint": "需要家庭具备一定积蓄底盘（≥34）且个人能力达标（≥48）",
         "lean": {
           "away": 3,
           "risk": 2,

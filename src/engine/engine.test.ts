@@ -15,12 +15,13 @@ import {
   getEligibleMilestones,
   getAvailableChoices,
   getCalendarYear,
+  isTrackExclusiveEvent,
   performLifeAction,
   resolveChoice,
   rollOrigin,
   validateAllocation,
 } from './index';
-import type { Origin } from './types';
+import type { LifeState, Origin } from './types';
 
 describe('content schema & integrity', () => {
   it('loads all content files with valid references', () => {
@@ -747,5 +748,102 @@ describe('gaokao score, university tier, study region, and major selection', () 
     expect(ensureFinanceState(nextElite).breakdown.livingWan).toBeGreaterThan(
       ensureFinanceState(nextLocal).breakdown.livingWan,
     );
+  });
+
+  it('provides full-lifecycle exclusive event pools (>= 6 events across all 4 adult stages) for all 7 adult career tracks', () => {
+    const adultTracks = [
+      'bigtech',
+      'civil_service',
+      'regular_corp',
+      'freelance',
+      'small_town',
+      'academia',
+      'overseas',
+    ];
+    const adultStages = ['early_career', 'thirties', 'midlife', 'late'] as const;
+
+    for (const trackId of adultTracks) {
+      const exclusive = content.events.filter(
+        (ev) =>
+          isTrackExclusiveEvent(ev, trackId) ||
+          (trackId === 'bigtech' && ev.id.startsWith('bigtech_') && ev.when.tracks?.includes('bigtech')),
+      );
+      expect(exclusive.length).toBeGreaterThanOrEqual(6);
+      for (const st of adultStages) {
+        const hasStage = exclusive.some((ev) => ev.when.stages?.includes(st));
+        expect(hasStage, `Track ${trackId} missing stage ${st}`).toBe(true);
+      }
+      for (const ev of exclusive) {
+        expect(ev.choices.length).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it('links career progression tags to annual finance income and unlocks track-specific common choices', () => {
+    const base = createInitialLifeState({
+      seed: 901,
+      name: '职业账本测试',
+      origin: {
+        hometown: 'county',
+        family: 'normal',
+        familyTag: 'only_child',
+        cohort: 2018,
+        gender: 'm',
+      },
+      allocation: { health: 3, ability: 3, mood: 3, bonds: 3 },
+      content,
+    });
+
+    const tagChecks: Array<[string, string, number]> = [
+      ['civil_service', 'civil_promoted', 34],
+      ['regular_corp', 'corp_backbone', 34],
+      ['small_town', 'town_asset', 34],
+      ['freelance', 'client_moat', 34],
+      ['academia', 'tenure_secured', 36],
+      ['overseas', 'pr_settled', 34],
+    ];
+
+    for (const [track, tag, age] of tagChecks) {
+      const plain = advanceYear(
+        { ...base, age, stage: 'thirties', track },
+        content,
+        createRng(77),
+      ).state;
+      const promoted = advanceYear(
+        { ...base, age, stage: 'thirties', track, tags: [...base.tags, tag] },
+        content,
+        createRng(77),
+      ).state;
+      expect(
+        ensureFinanceState(promoted).lastIncomeWan,
+        `Tag ${tag} on ${track} should boost annual income`,
+      ).toBeGreaterThan(ensureFinanceState(plain).lastIncomeWan + 2);
+    }
+
+    // Small-town full buy unlocks only on small_town and grants debt-free homeowner
+    const buyHouseEvent = content.events.find((e) => e.id === 'thirties_buy_house')!;
+    const townBuyer: LifeState = {
+      ...base,
+      age: 32,
+      stage: 'thirties',
+      track: 'small_town',
+      stats: { ...base.stats, wealth: 52 },
+      finance: { ...ensureFinanceState(base), cashWan: 60 },
+    };
+    const availIds = getAvailableChoices(townBuyer, buyHouseEvent).map((c) => c.choice.id);
+    expect(availIds).toContain('small_town_full_buy');
+    expect(availIds).not.toContain('bigtech_benefit_buy');
+
+    const bought = resolveChoice(
+      townBuyer,
+      buyHouseEvent,
+      'small_town_full_buy',
+      content,
+      createRng(12),
+    ).state;
+    expect(bought.tags).toContain('homeowner');
+    expect(bought.tags).not.toContain('mortgage');
+    expect(ensureFinanceState(bought).debtWan).toBe(0);
+    expect(ensureFinanceState(bought).assetWan).toBeGreaterThanOrEqual(80);
   });
 });

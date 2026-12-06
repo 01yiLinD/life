@@ -11,12 +11,12 @@
 
 - 内容规模：
   - 5 个人生阶段（content/stages.json，18–60 岁，而立/中年 maxDilemmas=4、暮年 maxDilemmas=3）
-  - 10 条人生轨道（content/tracks.json）
-  - 63 个事件（通用包 38 个 + 轨道专属包 25 个）
+  - 10 条人生轨道（content/tracks.json，其中 7 条成年职业主线均已补齐青年→暮年全周期专属池）
+  - 90 个事件（通用包 38 个 + 轨道专属包 52 个）
   - 15 个知乎议题 / 42 条经接口溯源精选的真实高赞知乎回答（content/topics.json）
-  - 118 条年度白描（content/flavor.json）、11 项自主年度行动（content/actions.json）、16 枚人生印记徽章（content/badges.json）
+  - 136 条年度白描（content/flavor.json）、11 项自主年度行动（content/actions.json）、20 枚人生印记徽章（content/badges.json）
 - 验证状态：
-  - pnpm test：32/32 通过（src/engine/engine.test.ts 23 项 + src/llm/api.test.ts 9 项）
+  - pnpm test：34/34 通过（src/engine/engine.test.ts 25 项 + src/llm/api.test.ts 9 项）
   - pnpm typecheck：0 报错
   - pnpm build：编译、Lint、静态页生成全部 0 警告 0 报错通过
 - 本地环境（.env.local，仅记录配置状态不含密钥）：
@@ -76,10 +76,7 @@
 ------------------------------------------------------------
 四、待办清单与下一个智能体建议推进方向
 
-1. 横向扩充其余轨道专属事件包（按 bigtech.json 样板标准）：
-   - 优先补齐主力职业：civil_service（现 3 个）、freelance（现 4 个）、regular_corp（现 2 个）、small_town（现 2 个）；
-   - 再补齐特色路线：academia（现 1 个）、overseas（现 1 个）、grad_school（现 3 个）；
-   - 统一规范：覆盖全生命周期（含 50+ 暮年）、3–4 选项、真实失败分支、跨阶段伏笔标签、真实万元金额、通用事件中注入该身份专属选项。
+1. [已完成] 横向扩充全部 7 大成年职业专属事件包（bigtech 9 / civil_service 7 / regular_corp 7 / freelance 7 / small_town 7 / academia 6 / overseas 6 + grad_school 3 = 52 个专属事件），全部打通 finance.ts 职业标签薪资联动、通用大事（买房/副业/父母住院/退休）身份专属选项与职业宿命 milestone。
 2. 升级日常「刘看山人生提示」（src/engine/whispers.ts）：
    - 现状：12 句整岁语录和 4 句状态预警写死，每阶段仅 4–5 句且未引入每局 seed 扰动，也未感知新加的高考/现金流/负债/房贷状态。
    - 建议：扩充文案库 3–4 倍 + 引入 seed 去重轮换 + 接入财务/房贷/过劳/空窗/高考起点等境遇提醒。

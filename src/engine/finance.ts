@@ -283,28 +283,56 @@ export function advanceYearlyFinance(
       if (nextTags.has('bt_core_owner')) baseIncome += 2;
       break;
     }
-    case 'civil_service':
+    case 'civil_service': {
       baseIncome = 9.5 * (1 + abilityMod * 0.16) * Math.min(1.4, seniority);
+      if (nextTags.has('civil_promoted')) baseIncome += 4.2;
+      if (nextTags.has('civil_pen')) baseIncome += 1.5;
+      if (nextTags.has('civil_second_line')) baseIncome = Math.max(8.5, baseIncome - 0.8);
       break;
-    case 'regular_corp':
+    }
+    case 'regular_corp': {
       baseIncome = 10 * (1 + abilityMod * 0.3) * Math.min(1.28, seniority);
+      if (nextTags.has('corp_backbone')) baseIncome += 4.5;
+      if (nextTags.has('corp_client_net')) baseIncome += 3.0;
+      if (nextTags.has('corp_steady_craft')) baseIncome += 1.8;
       break;
-    case 'small_town':
+    }
+    case 'small_town': {
       baseIncome = 6.8 * (1 + abilityMod * 0.22) * Math.min(1.2, seniority);
+      if (nextTags.has('town_asset')) baseIncome += 5.2;
+      if (nextTags.has('town_reputation')) baseIncome += 1.5;
       break;
+    }
     case 'freelance': {
-      // High variance: booming years vs drought years
-      const variance = 0.55 + rng.next() * 0.82;
-      baseIncome = 12.5 * (1 + abilityMod * 0.45 + bondsMod * 0.22) * variance;
+      // Moat stabilizes wild income swings; team expansion raises both upside and variance
+      const hasMoat = nextTags.has('client_moat');
+      const expanded = nextTags.has('biz_expanded');
+      const variance = expanded
+        ? 0.65 + rng.next() * 0.9
+        : hasMoat
+          ? 0.85 + rng.next() * 0.52
+          : 0.55 + rng.next() * 0.82;
+      let core = 12.5 * (1 + abilityMod * 0.45 + bondsMod * 0.22);
+      if (hasMoat) core += 4.5;
+      if (expanded) core += 7.5;
+      if (nextTags.has('biz_debt_scar') && !hasMoat) core = Math.max(6, core - 2.0);
+      baseIncome = core * variance;
       if (nextTags.has('craft_master')) baseIncome *= 1.18;
       break;
     }
-    case 'overseas':
+    case 'overseas': {
       baseIncome = 28 * (1 + abilityMod * 0.34) * Math.min(1.32, seniority);
+      if (nextTags.has('pr_settled')) baseIncome += 5.5;
+      else if (nextTags.has('visa_secured')) baseIncome += 2.5;
       break;
-    case 'academia':
-      baseIncome = (nextAge >= 38 ? 19 : 8.5) * (1 + abilityMod * 0.22);
+    }
+    case 'academia': {
+      const tenured = nextTags.has('tenure_secured') || nextAge >= 39;
+      baseIncome = (tenured ? 20.5 : 8.5) * (1 + abilityMod * 0.24);
+      if (!tenured && nextTags.has('nsfc_funded')) baseIncome += 3.2;
+      if (tenured && nextTags.has('craft_master')) baseIncome += 4.5;
       break;
+    }
     case 'gap':
     default:
       baseIncome = 0;

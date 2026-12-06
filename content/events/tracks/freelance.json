@@ -1,164 +1,225 @@
 [
   {
-    "id": "thirties_free_contract",
+    "id": "early_career_free_coldstart",
     "kind": "dilemma",
     "when": {
-      "age": [
-        30,
-        37
-      ],
-      "stages": [
-        "thirties"
-      ],
-      "tracks": [
-        "freelance"
-      ]
+      "age": [24, 33],
+      "stages": ["early_career", "thirties"],
+      "tracks": ["freelance"]
     },
-    "weight": 65,
+    "weight": 78,
     "topicId": "side_hustle",
-    "title": "一份排他长约",
-    "body": "老客户愿意签一年保底合同，但要求你不能再接同行单子。现金流稳当了，却也有点像变相回到坐班。",
+    "title": "离开工牌后的第一个冬天",
+    "body": "刚出来自己干，头两个月的新鲜感很快被房租水电冲淡。手里上一单尾款还没结，下个月的案源还没着落，真正的自由原来是自己替每一天兜底。",
     "choices": [
       {
-        "id": "sign_retainer",
-        "label": "签下长约，先换一年踏实收入",
-        "lean": {
-          "risk": -2,
-          "ideal": -1
-        },
+        "id": "take_small_gigs_first",
+        "label": "放下身段大小单通吃，先把每月现金流跑成正数",
+        "lean": { "risk": -1, "ideal": -1 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "wealth": 7,
-              "mood": 3,
-              "ability": 1
-            },
-            "log": "不用每个月到处找单子后，你终于有整块时间把交付质量提上一个台阶。"
+            "weight": 58,
+            "weightBy": { "ability": 0.35, "health": 0.25 },
+            "delta": { "wealth": 5, "ability": 3, "mood": 2, "health": -3 },
+            "cashDeltaWan": 4,
+            "log": "虽然接了不少琐碎小活，但看到账户余额不再往下掉的那一刻，你知道自己真的能靠手艺在社会上活下来了。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "wealth": 4,
-              "mood": -3,
-              "health": -2
-            },
-            "log": "客户仗着包年不断加需求，你一边干活一边意识到，把鸡蛋放进一个篮子还是太被动。"
+            "weight": 42,
+            "delta": { "wealth": 1, "health": -5, "mood": -4 },
+            "addTags": ["overworked"],
+            "log": "低价小单改稿改到凌晨两点，赚的钱刚够糊口，让你意识到一直做廉价劳力不是长久之计。"
           }
         ]
       },
       {
-        "id": "keep_multiple_clients",
-        "label": "拒绝排他条款，保留多客户池",
-        "lean": {
-          "risk": 2,
-          "ideal": 1
-        },
+        "id": "polish_flagship_case",
+        "label": "咬牙扛两个月低消费，打磨两套标杆案例死磕高客单价与私域口碑",
+        "lean": { "risk": 2, "ideal": 2 },
         "outcomes": [
           {
-            "weight": 60,
-            "weightBy": {
-              "ability": 0.5,
-              "bonds": 0.3
-            },
-            "delta": {
-              "wealth": 5,
-              "ability": 4,
-              "mood": 3
-            },
-            "log": "虽然少了保底，但口碑滚起来后，你手里的客户结构反而比以前更健康。"
+            "weight": 48,
+            "weightBy": { "ability": 0.55 },
+            "delta": { "ability": 6, "wealth": 7, "mood": 5, "health": -2 },
+            "cashDeltaWan": 7,
+            "addTags": ["client_moat"],
+            "log": "你公开发布的深度拆解案例在圈内火出了圈，优质甲方主动带着体面预算排期找上门，从此彻底告别了低价比稿。"
           },
           {
-            "weight": 40,
-            "delta": {
-              "wealth": -4,
-              "mood": -3
-            },
-            "log": "接下来有两个月出现空档期，看着零进账的账单，你不得不重新审视自己的抗风险底线。"
+            "weight": 52,
+            "delta": { "wealth": -6, "mood": -6, "ability": 3 },
+            "cashDeltaWan": -6,
+            "log": "作品打磨得很用心，但冷启动期声量寥寥，连吃三个月泡面消化完积蓄后，才艰难等到第一个识货的客户。"
+          }
+        ]
+      },
+      {
+        "id": "half_parttime_cushion",
+        "label": "找家熟人公司签每周两天的固定兼职顾问，保底之余再拓新客",
+        "lean": { "risk": -2, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 66,
+            "weightBy": { "bonds": 0.4 },
+            "delta": { "wealth": 4, "mood": 4, "bonds": 3, "ability": 2 },
+            "cashDeltaWan": 3.5,
+            "log": "两天兼职稳稳覆盖了房租和社保，剩下的时间接单不慌不忙，心态稳了，谈价格反而更有底气。"
+          },
+          {
+            "weight": 34,
+            "delta": { "wealth": 2, "mood": -2, "health": -2 },
+            "log": "兼职坐班常临时塞急活打断你自己的大单节奏，磨合了大半年才理顺时间边界。"
           }
         ]
       }
     ]
   },
   {
-    "id": "thirties_free_deposit",
+    "id": "early_career_free_tax_social",
     "kind": "dilemma",
     "when": {
-      "age": [
-        30,
-        37
-      ],
-      "stages": [
-        "thirties"
-      ],
-      "tracks": [
-        "freelance"
-      ]
+      "age": [25, 29],
+      "stages": ["early_career"],
+      "tracks": ["freelance"]
     },
-    "weight": 65,
+    "weight": 66,
     "topicId": "side_hustle",
-    "title": "新客户的付款条件",
-    "body": "一个大单子催你马上开工，但对方坚持全部验收后才结款。这个月手头正好没有别的进账。",
+    "title": "灵活就业的社保与公账",
+    "body": "没有单位代缴五险一金后，每月自己全额掏腰包交医保养老是一笔肉疼的固定支出；同时有企业大客户询问能不能签对公合同开专票。",
     "choices": [
       {
-        "id": "insist_milestone_pay",
-        "label": "坚持先付定金、按阶段结款",
-        "lean": {
-          "risk": -1,
-          "ideal": 1
-        },
+        "id": "register_proper_studio",
+        "label": "注册正规小微工作室、按月不断缴医社保，把底盘做干净",
+        "lean": { "risk": -2, "ideal": 1 },
         "outcomes": [
           {
-            "weight": 60,
-            "weightBy": {
-              "ability": 0.4
-            },
-            "delta": {
-              "wealth": 6,
-              "mood": 3,
-              "ability": 2
-            },
-            "log": "对方犹豫了一天还是按合同付了首款，守住底线反而让后面的沟通顺畅得多。"
+            "weight": 66,
+            "delta": { "wealth": 3, "ability": 3, "mood": 3 },
+            "cashDeltaWan": 2,
+            "addTags": ["client_moat"],
+            "log": "虽然多付了记账和社保成本，但能正规签对公合同开票后，预算充足的头部企业单子向你敞开了大门。"
           },
           {
-            "weight": 40,
-            "delta": {
-              "wealth": -2,
-              "mood": -2
-            },
-            "log": "客户转身找了更便宜的团队，你空了一周，但也避开了一笔可能拖成坏账的买卖。"
+            "weight": 34,
+            "delta": { "wealth": -2, "mood": -1, "health": 1 },
+            "cashDeltaWan": -2,
+            "log": "淡季看到每月准时划走的社保和代理记账费难免肉疼，但看病买药刷医保卡时心里踏实。"
           }
         ]
       },
       {
-        "id": "do_small_pilot",
-        "label": "先做一版付费小样，降低双方顾虑",
-        "lean": {
-          "risk": 1,
-          "others": 1
-        },
+        "id": "share_guild_hub",
+        "label": "和三位互补领域的独立同行合租共享工位，拼单分摊财税法务与客源",
+        "lean": { "others": 2, "risk": 0 },
         "outcomes": [
           {
-            "weight": 65,
-            "weightBy": {
-              "ability": 0.4
-            },
-            "delta": {
-              "wealth": 5,
-              "bonds": 3,
-              "ability": 2,
-              "health": -2
-            },
-            "log": "三天的小样打消了客户疑虑，不仅顺利签约，后来对方还给你介绍了新客户。"
+            "weight": 60,
+            "weightBy": { "bonds": 0.45 },
+            "delta": { "bonds": 6, "wealth": 5, "mood": 4, "ability": 2 },
+            "cashDeltaWan": 4.5,
+            "addTags": ["client_moat"],
+            "log": "设计师、技术与策划互相转介绍客户，你不仅摆脱了在家办公的孤独感，客单价还跟着水涨船高。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "wealth": 1,
-              "mood": -3,
-              "health": -2
-            },
-            "log": "小样交上去后对方迟迟没推进正单，你只收回一点辛苦费，学乖了以后不再轻易垫工。"
+            "weight": 40,
+            "delta": { "bonds": -2, "wealth": -2, "mood": -3 },
+            "cashDeltaWan": -2,
+            "log": "合租搭子里有人拖欠公摊水电还抢单，半年后好聚好散，你也学会了亲兄弟明算账。"
+          }
+        ]
+      },
+      {
+        "id": "cut_social_save_cash",
+        "label": "图眼下省钱先停掉社保只走个人私账，把现金全留手里周转",
+        "lean": { "risk": 2, "ideal": -2 },
+        "outcomes": [
+          {
+            "weight": 36,
+            "delta": { "wealth": 2, "mood": 0 },
+            "cashDeltaWan": 2,
+            "log": "眼下每个月确实少出了一笔钱，只是每次路过医院或看购房落户年限要求时心里有点发虚。"
+          },
+          {
+            "weight": 64,
+            "delta": { "wealth": -5, "mood": -6, "health": -3 },
+            "cashDeltaWan": -5.5,
+            "log": "不仅因为没法开公账发票丢了两个大客户，年底突发急性肠胃炎住院全额自费，省下的小钱一口气全吐了回去。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thirties_free_contract",
+    "kind": "dilemma",
+    "when": {
+      "age": [30, 35],
+      "stages": ["thirties"],
+      "tracks": ["freelance"]
+    },
+    "weight": 72,
+    "topicId": "side_hustle",
+    "title": "一份排他包年长约",
+    "body": "合作顺手的大客户提出签一年高额保底顾问约，条件是排他——期间不能再接同赛道任何单子。旱涝保收很诱人，但也意味着把身家绑在了一棵树上。",
+    "choices": [
+      {
+        "id": "sign_retainer",
+        "label": "签下全排他保底长约，先换一整年稳稳当当的家庭现金流",
+        "lean": { "risk": -2, "ideal": -1 },
+        "outcomes": [
+          {
+            "weight": 60,
+            "delta": { "wealth": 7, "mood": 3, "ability": 1 },
+            "cashDeltaWan": 8,
+            "log": "不用每个月焦虑找下家后，你终于有整块时间精进手艺，这一年攒下了买房或备荒的厚实本金。"
+          },
+          {
+            "weight": 40,
+            "delta": { "wealth": 3, "mood": -4, "health": -3 },
+            "cashDeltaWan": 3,
+            "addTags": ["overworked"],
+            "log": "甲方仗着包年把你当全职牛马半夜呼来喝去，年底对方换高管不再续约时，你才发现老客户渠道已经断了一年。"
+          }
+        ]
+      },
+      {
+        "id": "keep_multiple_clients",
+        "label": "婉拒排他买断，坚持“三七开”健康客户池与阶梯报价",
+        "lean": { "risk": 1, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 58,
+            "weightBy": { "ability": 0.5, "bonds": 0.3 },
+            "delta": { "wealth": 6, "ability": 4, "mood": 4 },
+            "cashDeltaWan": 6.5,
+            "addTags": ["client_moat"],
+            "log": "你用无可挑剔的交付留住了对方非排他合作，同时握着四五家复购老客，真正建起了不怕单点爆雷的护城河。"
+          },
+          {
+            "weight": 42,
+            "delta": { "wealth": -4, "mood": -4 },
+            "cashDeltaWan": -4,
+            "log": "大客户转头签了全职团队，接下来一个季度出现订单青黄不接，看着账单让你惊出一身冷汗。"
+          }
+        ]
+      },
+      {
+        "id": "half_retainer_build_ip",
+        "label": "降两成报价谈下非排他半包，腾出精力把服务沉淀成标准化数字产品",
+        "lean": { "risk": 2, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 48,
+            "weightBy": { "ability": 0.55 },
+            "delta": { "wealth": 9, "ability": 5, "mood": 5, "health": -2 },
+            "cashDeltaWan": 10,
+            "addTags": ["client_moat", "craft_master"],
+            "log": "半包收入兜住了生活底线，你打磨出的行业模板库与课程开始持续带来非工时复利，第一次不再只靠出卖时间赚钱。"
+          },
+          {
+            "weight": 52,
+            "delta": { "wealth": 1, "health": -4, "mood": -3 },
+            "log": "高估了业余精力，产品做了半截没溅起水花，好在半包顾问费保住了基本盘没亏本。"
           }
         ]
       }
@@ -168,199 +229,327 @@
     "id": "thirties_scale_or_steady",
     "kind": "dilemma",
     "when": {
-      "age": [
-        32,
-        37
-      ],
-      "stages": [
-        "thirties"
-      ],
-      "tracks": [
-        "freelance"
-      ]
+      "age": [33, 37],
+      "stages": ["thirties"],
+      "tracks": ["freelance"]
     },
-    "weight": 65,
+    "weight": 76,
     "topicId": "side_hustle",
     "title": "小生意迎来放大窗口",
-    "body": "手里的业务口碑不错，订单开始接不过来。你可以借一笔钱租办公室招人扩大规模，或者守住小而美，甚至趁行情好谈一次并购退出。",
+    "body": "手里的业务口碑滚了起来，单子多到一个人熬通宵也接不完。是租场地招兵买马冲成正规公司，还是提价守住“一人精品店”，或者趁高点并入大机构套现？",
     "choices": [
       {
         "id": "expand_team",
-        "label": "加杠杆招人扩团队，冲一把更大的盘子",
+        "label": "租办公室招团队放大盘子，从手艺人跨向小老板",
         "requires": {
-          "stat": {
-            "wealth": {
-              "min": 35
-            }
-          }
+          "stat": { "wealth": { "min": 35 } }
         },
-        "requiresHint": "需要一定资金底气（物质 ≥ 35）才能承担固定人力成本",
-        "lean": {
-          "risk": 3,
-          "ideal": 1
-        },
+        "requiresHint": "需要一定资金底盘（物质 ≥ 35）承担房租与固定发薪成本",
+        "lean": { "risk": 3, "ideal": 1 },
         "outcomes": [
           {
-            "weight": 50,
-            "weightBy": {
-              "ability": 0.6,
-              "bonds": 0.3
-            },
-            "delta": {
-              "wealth": 14,
-              "ability": 5,
-              "mood": 4,
-              "health": -4
-            },
-            "log": "熬过头半年的管理磨合后，团队跑出稳定复购，你的收入迈上了一个全新台阶。"
+            "weight": 48,
+            "weightBy": { "ability": 0.55, "bonds": 0.35 },
+            "delta": { "wealth": 14, "ability": 5, "mood": 5, "health": -4 },
+            "cashDeltaWan": 22,
+            "addTags": ["biz_expanded", "client_moat"],
+            "log": "熬过头半年的招人磨合与管理阵痛后，八人小团队跑出了稳定高毛利闭环，你的年净结余迈上了全新量级。"
           },
           {
-            "weight": 50,
-            "delta": {
-              "wealth": -12,
-              "mood": -6,
-              "health": -4,
-              "ability": 3
-            },
-            "log": "固定工资和房租像沙漏一样往下漏，撑了一年不得不裁员收缩，切身体会了现金流的残酷。"
+            "weight": 52,
+            "delta": { "wealth": -12, "mood": -7, "health": -5, "ability": 2 },
+            "cashDeltaWan": -28,
+            "addTags": ["biz_debt_scar", "overworked"],
+            "log": "每月五号发工资和房租像催命符一样准时，遇上大客户砍预算，苦撑一年亏掉大半积蓄才含泪裁员退租。"
           }
         ]
       },
       {
         "id": "stay_boutique",
-        "label": "不盲目扩张，提单价守住“小而美”的高利润",
-        "lean": {
-          "risk": -2,
-          "ideal": 2
-        },
+        "label": "坚决不雇全职背包袱，主动涨价 40% 只服务最懂行的少数客户",
+        "lean": { "risk": -2, "ideal": 2 },
         "outcomes": [
           {
-            "weight": 75,
-            "delta": {
-              "wealth": 6,
-              "mood": 5,
-              "health": 3
-            },
-            "log": "你只服务少数懂行的老客户，没有房租和发薪焦虑，赚得不多不少，日子却很自由。"
+            "weight": 72,
+            "weightBy": { "ability": 0.35 },
+            "delta": { "wealth": 7, "mood": 6, "health": 3 },
+            "cashDeltaWan": 9,
+            "addTags": ["client_moat", "craft_master"],
+            "log": "筛掉了爱压价的消耗型客户后，工作量减了三分之一，净收入反而更高。无债无员工的松弛感千金不换。"
           },
           {
-            "weight": 25,
-            "delta": {
-              "wealth": 2,
-              "mood": -1
-            },
-            "log": "安稳是安稳，只是看着当年一起起步的同行做大了规模，心里难免泛起一点波澜。"
+            "weight": 28,
+            "delta": { "wealth": 2, "mood": -1 },
+            "cashDeltaWan": 2,
+            "log": "提价吓跑了一半老客，磨合了一阵才重新稳住档期，看着同行扩张做大偶尔也会心痒一下。"
           }
         ]
       },
       {
         "id": "merge_and_cashout",
-        "label": "和行业大团队谈合作并入，趁高点落袋为安",
-        "lean": {
-          "risk": -1,
-          "ideal": -2
-        },
+        "label": "与成熟大机构谈业务并入，趁行情最高点拿一笔并购落袋款",
+        "lean": { "risk": -1, "ideal": -2 },
         "outcomes": [
           {
-            "weight": 65,
-            "delta": {
-              "wealth": 10,
-              "health": 2,
-              "mood": 2
-            },
+            "weight": 62,
+            "delta": { "wealth": 11, "health": 3, "mood": 3 },
+            "cashDeltaWan": 26,
+            "addTags": ["corp_backbone"],
             "setTrack": "regular_corp",
-            "log": "拿到一笔实在的并购款后你转任业务顾问，卸下了每天睁眼算账的紧绷感。"
+            "log": "一笔实打实的现金入账厚垫了家庭底盘，你转任合并后的业务合伙顾问，卸下了每天睁眼算流水的紧绷感。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "wealth": 5,
-              "mood": -3
-            },
+            "weight": 38,
+            "delta": { "wealth": 5, "mood": -4, "bonds": -2 },
+            "cashDeltaWan": 11,
             "setTrack": "regular_corp",
-            "log": "并入大公司后流程处处受限，你拿到尾款后开始怀念当年自己说了算的痛快。"
+            "log": "对赌条款卡得很严，并入大公司后层层审批让你束手束脚，拿完首期款后时常怀念单干时的痛快。"
           }
         ]
       }
     ]
   },
   {
-    "id": "midlife_free_partner",
+    "id": "midlife_free_partner_split",
     "kind": "dilemma",
     "when": {
-      "age": [
-        38,
-        49
-      ],
-      "stages": [
-        "midlife"
-      ],
-      "tracks": [
-        "freelance"
-      ]
+      "age": [38, 45],
+      "stages": ["midlife"],
+      "tracks": ["freelance"]
     },
-    "weight": 65,
-    "topicId": "side_hustle",
-    "title": "一个人接不完的单子",
-    "body": "两个大项目撞在同一周交付，靠自己通宵肯定扛不住。拉一位靠谱同行分包，意味着要让出一半利润和部分话语权。",
+    "weight": 74,
+    "topicId": "midlife_layoff",
+    "title": "行业退潮时的坏账与去留",
+    "body": "下游预算普遍缩水，最大的一笔三十万项目尾款被甲方一拖再拖，合作搭档也在此时提出想分家各奔东西。",
     "choices": [
       {
-        "id": "partner_up",
-        "label": "找同行分工协作，试着不再单打独斗",
-        "lean": {
-          "others": 2,
-          "risk": 1
-        },
+        "id": "cut_bleeding_fast",
+        "label": "果断打折和解收回七成现金、精简全部固定开销，轻装过冬",
+        "lean": { "risk": -2, "ideal": -1 },
         "outcomes": [
           {
-            "weight": 65,
-            "weightBy": {
-              "bonds": 0.4
-            },
-            "delta": {
-              "wealth": 5,
-              "bonds": 5,
-              "health": 2,
-              "ability": 2
-            },
-            "log": "你们提前写清了权责和分成，两单都按时交付，你也第一次有了能互相托底的搭档。"
+            "weight": 68,
+            "weightBy": { "ability": 0.35 },
+            "delta": { "wealth": 3, "mood": 3, "health": 2 },
+            "cashDeltaWan": 6,
+            "removeTags": ["biz_expanded"],
+            "addTags": ["survived_crisis"],
+            "log": "少赚一点换回了真金白银落袋，退掉昂贵办公间改回精干协作后，你在寒冬里活得比谁都稳。"
           },
           {
-            "weight": 35,
-            "delta": {
-              "wealth": 1,
-              "mood": -4,
-              "bonds": -2
-            },
-            "log": "对方交付标准和你想的有偏差，最后两天你不得不亲自返工，赚的钱全贴在了情绪上。"
+            "weight": 32,
+            "delta": { "wealth": -3, "mood": -2 },
+            "cashDeltaWan": -4,
+            "removeTags": ["biz_expanded"],
+            "log": "打折让利加上清退违约金让你肉疼了一阵，但至少没让窟窿烧到家里的保命钱。"
           }
         ]
       },
       {
-        "id": "scale_down",
-        "label": "主动推掉一单，保住口碑和身体",
-        "lean": {
-          "risk": -1,
-          "ideal": 1
-        },
+        "id": "sue_and_pivot",
+        "label": "走法律保全硬追欠款，同时把业务转向抗周期的刚需小B端",
+        "lean": { "risk": 1, "ideal": 2 },
         "outcomes": [
           {
-            "weight": 70,
-            "delta": {
-              "health": 4,
-              "mood": 3,
-              "wealth": -2
-            },
-            "log": "你把精力集中在更有把握的那个项目上，客户很满意，也没把自己熬垮。"
+            "weight": 54,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "wealth": 6, "ability": 4, "mood": 3, "health": -3 },
+            "cashDeltaWan": 11,
+            "addTags": ["client_moat", "survived_crisis"],
+            "log": "诉前财产保全一招制敌追回了全款，新切入的刚需维护业务虽然单子小但续费极稳。"
           },
           {
-            "weight": 30,
-            "delta": {
-              "wealth": -4,
-              "mood": -2,
-              "health": 2
-            },
-            "log": "推掉的那位老客户后来转去了别家，看着当月账单，你安慰自己至少睡了个好觉。"
+            "weight": 46,
+            "delta": { "wealth": -6, "mood": -5, "health": -4 },
+            "cashDeltaWan": -9,
+            "log": "官司赢了但执行拉锯了一年半，律师费和精力搭进去不少，那段日子头发白了一小撮。"
+          }
+        ]
+      },
+      {
+        "id": "borrow_bridge_gamble",
+        "label": "不甘心缩盘子，借一笔经营贷垫资硬扛等明年行情回暖",
+        "lean": { "risk": 3, "ideal": -2 },
+        "outcomes": [
+          {
+            "weight": 32,
+            "weightBy": { "ability": 0.45 },
+            "delta": { "wealth": 11, "mood": 5, "health": -4 },
+            "cashDeltaWan": 18,
+            "log": "熬走了一批撑不住的竞争对手后，次年春天的反弹订单全涌向了还在场的你，险中求胜翻了身。"
+          },
+          {
+            "weight": 68,
+            "delta": { "wealth": -14, "mood": -9, "health": -6, "bonds": -3 },
+            "cashDeltaWan": -24,
+            "debtDeltaWan": 15,
+            "addTags": ["biz_debt_scar", "overworked"],
+            "log": "行情并没有如期回暖，经营贷本息叠着旧坏账把现金流彻底击穿，你花了三年才把这口深坑慢慢填平。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midlife_free_ai_shift",
+    "kind": "dilemma",
+    "when": {
+      "age": [41, 49],
+      "stages": ["midlife"],
+      "tracks": ["freelance"]
+    },
+    "weight": 66,
+    "topicId": "side_hustle",
+    "title": "新工具冲击下的老手艺",
+    "body": "新一代自动化工具把基础执行类外包的市场报价腰斩了一半。二十多岁的年轻人敢报地板价通宵赶工，你赖以生存的老手艺迎来了分水岭。",
+    "choices": [
+      {
+        "id": "upgrade_to_advisor",
+        "label": "不再卖纯执行工时，转型卖“方案诊断 + 关键把关”的高阶顾问",
+        "lean": { "ideal": 2, "risk": 1 },
+        "outcomes": [
+          {
+            "when": { "tagsAny": ["client_moat", "craft_master"] },
+            "weight": 66,
+            "weightBy": { "ability": 0.45 },
+            "delta": { "wealth": 8, "ability": 4, "mood": 6, "health": 2 },
+            "cashDeltaWan": 10,
+            "log": "工具越便宜，懂避坑、能为结果拍板的老行家反而越稀缺。你成功把阅历变成了谁也压不了价的壁垒。"
+          },
+          {
+            "weight": 44,
+            "weightBy": { "ability": 0.4 },
+            "delta": { "wealth": 5, "ability": 3, "mood": 3 },
+            "cashDeltaWan": 5,
+            "addTags": ["client_moat"],
+            "log": "虽然砍掉了低端走量单，但留下的几家长期顾问客户足够让你体面从容地赚取脑力溢价。"
+          },
+          {
+            "weight": 36,
+            "delta": { "wealth": -4, "mood": -4 },
+            "cashDeltaWan": -4,
+            "log": "中小客户更看重便宜能用，纯顾问模式推广得颇为吃力，你不得不重新打包交付方案。"
+          }
+        ]
+      },
+      {
+        "id": "embrace_tools_double_speed",
+        "label": "放下老师傅身段学透新工具流，用十倍速度降维打击",
+        "lean": { "risk": 0, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 62,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "ability": 5, "wealth": 6, "mood": 4, "health": -1 },
+            "cashDeltaWan": 7,
+            "log": "新工具配上你二十年的老辣审美，过去一周的活现在两天交稿且品质碾压，订单利润率不降反升。"
+          },
+          {
+            "weight": 38,
+            "delta": { "ability": 2, "mood": -2, "health": -3 },
+            "log": "四十多岁通宵啃新工作流着实费眼费神，好在没被时代甩下车，保住了手里的饭碗。"
+          }
+        ]
+      },
+      {
+        "id": "compete_on_old_price",
+        "label": "跟着市场降价走量，靠老熟人惯性多撑几年",
+        "lean": { "risk": -1, "ideal": -2 },
+        "outcomes": [
+          {
+            "weight": 40,
+            "delta": { "wealth": 0, "health": -4, "mood": -3 },
+            "log": "单量勉强保住了，只是干着比年轻时多一倍的活才换回同样的收入，心里清楚这不是长久之计。"
+          },
+          {
+            "weight": 60,
+            "delta": { "wealth": -6, "health": -6, "mood": -6 },
+            "cashDeltaWan": -7,
+            "addTags": ["overworked"],
+            "log": "陷入低价内卷泥潭后身心俱疲，连老客户也渐渐流失，被迫停下来痛苦重整。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "late_free_pension",
+    "kind": "dilemma",
+    "when": {
+      "age": [51, 59],
+      "stages": ["late"],
+      "tracks": ["freelance"]
+    },
+    "weight": 76,
+    "topicId": "retire_or_return",
+    "title": "自由人的五十岁养老账",
+    "body": "没有大厂期权也没有体制内高额退休金，自由了一辈子的你到了五十多岁，开始认真给“干不动活的那一天”做最后一道财务与生活安排。",
+    "choices": [
+      {
+        "id": "agency_royalty_model",
+        "label": "把溢出客源转包给靠谱年轻同行抽佣把关，配齐商业养老年金",
+        "lean": { "risk": -2, "others": 2, "ideal": 1 },
+        "outcomes": [
+          {
+            "when": { "tagsAny": ["client_moat", "biz_expanded", "craft_master"] },
+            "weight": 72,
+            "delta": { "wealth": 7, "mood": 7, "health": 4, "bonds": 4 },
+            "cashDeltaWan": 9,
+            "log": "半辈子攒下的信誉成了最好的养老金：你只负责终审把关，年轻人干活分账，日子闲适且每月进账不断。"
+          },
+          {
+            "weight": 55,
+            "delta": { "wealth": 4, "mood": 5, "health": 3 },
+            "cashDeltaWan": 4,
+            "log": "把大块存款锁进稳健年金与国债后，看着每月自动到账的现金流，你彻底放下了对老无所依的担忧。"
+          },
+          {
+            "weight": 35,
+            "delta": { "wealth": 0, "mood": -2, "bonds": -1 },
+            "log": "带的年轻同行羽翼丰满后私下绕开了你直接签单，你看淡地笑了笑，收拢余粮安心过清简日子。"
+          }
+        ]
+      },
+      {
+        "id": "four_orders_a_year",
+        "label": "进入“一年只接四单慢活”的半隐居状态，春夏出门看世界",
+        "lean": { "ideal": 3, "away": 1, "risk": -1 },
+        "outcomes": [
+          {
+            "weight": 74,
+            "delta": { "mood": 8, "health": 5, "wealth": 1 },
+            "addTags": ["traveled_far"],
+            "log": "有单位的同龄人还在等六十岁退休令，你已经提前兑现了时间自由——只在喜欢的季节接几单老朋友的活。"
+          },
+          {
+            "weight": 26,
+            "delta": { "mood": 2, "health": 3, "wealth": -3 },
+            "cashDeltaWan": -3,
+            "log": "推掉急单后进账薄了不少，但每天睡到自然醒去早市挑新鲜蔬菜的日子实在太养人了。"
+          }
+        ]
+      },
+      {
+        "id": "open_neighborhood_shop",
+        "label": "拿出一笔积蓄在社区街角开间带手艺属性的小铺子，图个热闹晚年",
+        "requires": {
+          "stat": { "wealth": { "min": 38 } }
+        },
+        "requiresHint": "需要一定养老余钱（物质 ≥ 38）支撑开店投入",
+        "lean": { "risk": 2, "others": 2 },
+        "outcomes": [
+          {
+            "weight": 54,
+            "weightBy": { "bonds": 0.4 },
+            "delta": { "mood": 7, "bonds": 6, "wealth": 3, "health": 1 },
+            "cashDeltaWan": 4,
+            "log": "小铺子成了街坊老友落脚喝茶的据点，不图暴利反而细水长流，五十多岁的日子过得热气腾腾。"
+          },
+          {
+            "weight": 46,
+            "delta": { "wealth": -7, "mood": -4, "health": -3 },
+            "cashDeltaWan": -12,
+            "log": "守店比想象中拴人，站久了腰腿吃不消，亏了一点装修钱盘出去后，你决定还是无事一身轻最好。"
           }
         ]
       }

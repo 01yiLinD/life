@@ -190,6 +190,70 @@
             "log": "刚好在高点加杠杆上了车，半年后房价回调叠加部门奖金缩水。大额月供和公司服务期借款双双勒紧脖子，你夜里开始频繁惊醒。"
           }
         ]
+      },
+      {
+        "id": "civil_provident_buy",
+        "label": "用足单位双边高额公积金与低息政策贷，稳稳拿下通勤便利的刚需盘",
+        "visibleWhen": {
+          "tracks": ["civil_service", "academia"]
+        },
+        "requires": {
+          "stat": { "wealth": { "min": 28 } }
+        },
+        "requiresHint": "需要一定首付积蓄（物质 ≥ 28）启动置业",
+        "lean": { "risk": -2, "away": -1 },
+        "outcomes": [
+          {
+            "weight": 76,
+            "delta": { "wealth": -5, "mood": 7, "bonds": 6, "health": 2 },
+            "cashDeltaWan": -36,
+            "debtDeltaWan": 95,
+            "assetDeltaWan": 165,
+            "addTags": ["homeowner", "mortgage"],
+            "log": "每月单位缴存的高额公积金几乎覆盖了八成月供，不用节衣缩食就住进了踏实的新家，体制与高校的隐形福利在这一刻具象化了。"
+          },
+          {
+            "weight": 24,
+            "delta": { "wealth": -8, "mood": 2, "bonds": 3 },
+            "cashDeltaWan": -45,
+            "debtDeltaWan": 110,
+            "assetDeltaWan": 165,
+            "addTags": ["homeowner", "mortgage"],
+            "log": "装修杂项略超了些预算，好在工作稳定不怕断供，日子很快回到了从容的正轨。"
+          }
+        ]
+      },
+      {
+        "id": "small_town_full_buy",
+        "label": "趁小城房价亲民，凑齐积蓄一次性全款拿下宽敞三居室，不背三十年房债",
+        "visibleWhen": {
+          "tracks": ["small_town"]
+        },
+        "requires": {
+          "stat": { "wealth": { "min": 30 } }
+        },
+        "requiresHint": "需要攒下小城置业底金（物质 ≥ 30）",
+        "lean": { "risk": -2, "away": -2, "others": 1 },
+        "outcomes": [
+          {
+            "weight": 78,
+            "delta": { "wealth": -6, "mood": 9, "bonds": 6, "health": 4 },
+            "cashDeltaWan": -48,
+            "debtDeltaWan": 0,
+            "assetDeltaWan": 88,
+            "addTags": ["homeowner"],
+            "log": "当大城市同龄人用一套老破小首付背上百万长债时，你在小城直接拿下了南北通透的大三居，无债一身轻的睡眠格外香甜。"
+          },
+          {
+            "weight": 22,
+            "delta": { "wealth": -8, "mood": 3, "bonds": 4 },
+            "cashDeltaWan": -54,
+            "debtDeltaWan": 0,
+            "assetDeltaWan": 82,
+            "addTags": ["homeowner"],
+            "log": "小城房产没什么暴涨空间，但自住舒适宽敞、每月零月供，手里的工资花一分是一分。"
+          }
+        ]
       }
     ]
   },
@@ -497,6 +561,52 @@
               "health": -4
             },
             "log": "熬了大半年上线却几乎没人愿意付费，更糟的是白天精力不济在主业出了线上纰漏，绩效被往下压了一档，得不偿失。"
+          }
+        ]
+      },
+      {
+        "id": "civil_exam_or_writing",
+        "label": "严守公职禁商红线，利用晚间撰写合规专业稿件或备考跨级公开遴选",
+        "visibleWhen": {
+          "tracks": ["civil_service"]
+        },
+        "lean": { "risk": -2, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 66,
+            "weightBy": { "ability": 0.45 },
+            "delta": { "ability": 5, "wealth": 4, "mood": 5 },
+            "cashDeltaWan": 3.5,
+            "addTags": ["civil_pen"],
+            "log": "完全合规的书稿版税不仅添了一笔干净零花钱，扎实的政策研究功底还在次年评优遴选中帮了你的大忙。"
+          },
+          {
+            "weight": 34,
+            "delta": { "ability": 2, "mood": 1, "health": -2 },
+            "log": "投稿审稿周期漫长，稿酬不算丰厚，但比起身边因违规兼职被通报问责的案例，你庆幸自己守住了清白。"
+          }
+        ]
+      },
+      {
+        "id": "acad_industry_consult",
+        "label": "依托高校科研积累，通过学校正规渠道承接企业关键工艺诊断课题",
+        "visibleWhen": {
+          "tracks": ["academia"]
+        },
+        "lean": { "risk": 0, "ideal": 1 },
+        "outcomes": [
+          {
+            "weight": 68,
+            "weightBy": { "ability": 0.5 },
+            "delta": { "wealth": 8, "ability": 4, "mood": 5, "health": -2 },
+            "cashDeltaWan": 12,
+            "log": "困扰工厂半年的良率难题被你两周实验揪出根因，结题绩效光明正大打入工资卡，解了青年学者囊中羞涩之困。"
+          },
+          {
+            "weight": 32,
+            "delta": { "wealth": 2, "health": -3, "mood": -2 },
+            "cashDeltaWan": 3,
+            "log": "企业需求反复变更，结题报销手续又繁琐，好在多少补贴了些家用。"
           }
         ]
       }

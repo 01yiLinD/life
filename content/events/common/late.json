@@ -308,6 +308,28 @@
             "log": "对方只是借你的老牌大厂履历撑门面融资，真到了关键决策根本不听劝。后来项目爆雷欠薪，连带你攒了半辈子的名声都受了波及。"
           }
         ]
+      },
+      {
+        "id": "civil_acad_grace_retire",
+        "label": "依托足额退休金、职业年金与公费医疗保障，从容开启书画游学的慢晚年",
+        "visibleWhen": {
+          "tracks": ["civil_service", "academia"]
+        },
+        "lean": { "risk": -2, "ideal": 2 },
+        "outcomes": [
+          {
+            "weight": 82,
+            "delta": { "mood": 9, "health": 6, "wealth": 4, "bonds": 5 },
+            "cashDeltaWan": 5,
+            "log": "年轻时羡慕过别人的高薪弹性，临到六十岁看着旱涝保收的退休待遇与医疗兜底，前半生耐住的寂寞稳稳开了花。"
+          },
+          {
+            "weight": 18,
+            "delta": { "mood": 4, "health": 3, "wealth": 2 },
+            "cashDeltaWan": 2,
+            "log": "退休手续办得妥帖省心，花了一个季度才慢慢戒掉早上七点看日程表的职业惯性。"
+          }
+        ]
       }
     ]
   },

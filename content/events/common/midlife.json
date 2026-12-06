@@ -381,6 +381,55 @@
             "log": "因为发现得早没受大罪，术后恢复比同病房病友快得多，你悬着的心总算落回肚子里。"
           }
         ]
+      },
+      {
+        "id": "local_proximity_care",
+        "label": "发挥离家近与体制/本地熟人网络优势，下班顺路送汤陪护、找准对口专家",
+        "visibleWhen": {
+          "tracks": ["small_town", "civil_service"]
+        },
+        "lean": { "others": 3, "risk": -2 },
+        "outcomes": [
+          {
+            "weight": 78,
+            "weightBy": { "bonds": 0.35 },
+            "delta": { "bonds": 8, "mood": 4, "wealth": -2, "health": -1 },
+            "cashDeltaWan": -2.5,
+            "addTags": ["cherished_parents"],
+            "log": "不必请长假扣薪也不用天价护工，你每天傍晚准时出现在床头，老人心情舒畅恢复极快，在场病友羡慕不已。"
+          },
+          {
+            "weight": 22,
+            "delta": { "bonds": 5, "mood": 0, "wealth": -4, "health": -3 },
+            "cashDeltaWan": -4,
+            "addTags": ["parent_ill"],
+            "log": "虽然免去了异地奔波之苦，慢病后续调理仍是一场持久战，好在一家人守在一处心里不慌。"
+          }
+        ]
+      },
+      {
+        "id": "overseas_transocean_rush",
+        "label": "连夜抢购全价洲际机票飞回国内手术室外签字，哪怕耽搁海外晋升窗口",
+        "visibleWhen": {
+          "tracks": ["overseas"]
+        },
+        "lean": { "others": 3, "away": -2, "risk": 1 },
+        "outcomes": [
+          {
+            "weight": 70,
+            "delta": { "bonds": 9, "mood": 2, "wealth": -6, "health": -4 },
+            "cashDeltaWan": -10,
+            "addTags": ["cherished_parents"],
+            "log": "倒着时差连飞十六小时赶在进手术室前握住了父母的手。昂贵机票与搁置的项目在平安面前都不值一提。"
+          },
+          {
+            "weight": 30,
+            "delta": { "bonds": 6, "mood": -4, "wealth": -8, "health": -5 },
+            "cashDeltaWan": -14,
+            "addTags": ["parent_ill", "cherished_parents"],
+            "log": "陪护一个月稳住病情后不得不飞回保工作，机场安检口回头看父母送别的身影，是远行者最酸楚的一课。"
+          }
+        ]
       }
     ]
   },
